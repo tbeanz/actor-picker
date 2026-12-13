@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="manifest.json"><title>Actor Couch Picker</title><style>
+body{margin:0;background:#0d1117;color:#e6edf3;font-family:-apple-system,sans-serif;
+padding:calc(env(safe-area-inset-top) + 16px) 12px 40px}
+.top{position:sticky;top:0;background:#0d1117;padding:8px 0;z-index:9;border-bottom:1px solid #30363d}
+.tabs,.bar{display:flex;gap:6px;overflow-x:auto;padding:6px 0}
+button,input{background:#161b22;color:#e6edf3;border:1px solid #30363d;border-radius:8px;padding:8px 10px;font-size:14px;white-space:nowrap}
+button.act{background:#238636;border-color:#2ea043;font-weight:600}
+.card{display:flex;gap:12px;background:#161b22;border:1px solid #30363d;border-radius:12px;padding:10px;margin:10px 0}
+.card img{width:64px;height:96px;object-fit:cover;border-radius:8px;background:#21262d}
+.meta{flex:1;min-width:0}.meta h3{margin:0 0 4px;font-size:16px}.sub{font-size:12px;color:#8b949e}
+.btns{display:flex;gap:6px;margin-top:8px}.y{background:#238636}.n{background:#da3633}.s{background:#30363d}
+</style></head><body><div class="top"><div id="stat">Loading...</div>
+<div class="tabs" id="tabs"></div><div class="bar"><input id="q" placeholder="Search or add actor..." oninput="render()">
+<button onclick="addCustom()">+ Add</button><button id="flt" onclick="toggleFlt()">Undecided</button>
+<button class="n" onclick="bulkNo()">Mark Rest NO</button>
+<button onclick="exportAll()">Export JSON</button><button onclick="impBtn()">Restore</button>
+<input type="file" id="imp" hidden onchange="importAll(event)"></div></div><div id="list"></div>
+<script>
+let DATA={},LABELS=[],ST=JSON.parse(localStorage.getItem("actor_st")||"{}"),CUR="0",ONLY_UND=true;
+function save(){localStorage.setItem("actor_st",JSON.stringify(ST));render();}
+function vote(k,v,name,tid){ST[k]={v,name,tid:tid||null};save();}
+function toggleFlt(){ONLY_UND=!ONLY_UND;document.getElementById("flt").textContent=ONLY_UND?"Undecided":"Show All";render();}
+function bulkNo(){const arr=(DATA[CUR]||[]).filter(x=>!ST[x.key]||(ST[x.key].v!=="yes"&&ST[x.key].v!=="no"));
+if(!arr.length)return;if(!confirm(`Mark all ${arr.length} remaining actors in this tab as NO?`))return;
+arr.forEach(x=>{ST[x.key]={v:"no",name:x.name,tid:x.tmdb_id||null};});save();}
+function addCustom(){const n=document.getElementById("q").value.trim();if(!n)return;
+const k=n.toLowerCase();ST[k]={v:"yes",name:n,tid:null};document.getElementById("q").value="";save();}
+function exportAll(){const yes=Object.values(ST).filter(x=>x.v==="yes");
+const blob=new Blob([JSON.stringify({approved_yes:yes,full_state:ST},null,2)],{type:"application/json"});
+const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="approved_actors.json";a.click();}
+function impBtn(){document.getElementById("imp").click();}
+function importAll(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();
+r.onload=()=>{const d=JSON.parse(r.result);ST=d.full_state||d;save();};r.readAsText(f);}
+function render(){const q=document.getElementById("q").value.trim().toLowerCase();
+const yesN=Object.values(ST).filter(x=>x.v==="yes").length;
+const decN=Object.values(ST).filter(x=>x.v==="yes"||x.v==="no").length;
+const remN=(DATA[CUR]||[]).filter(x=>!ST[x.key]||(ST[x.key].v!=="yes"&&ST[x.key].v!=="no")).length;
+document.getElementById("stat").textContent=`YES: ${yesN} | Decided: ${decN} | Left in Tab: ${remN}`;
+document.getElementById("tabs").innerHTML=LABELS.map((n,i)=>`<button class="${CUR==i?'act':''}" onclick="CUR='${i}';render()">${n}</button>`).join("");
+let arr=DATA[CUR]||[];if(q){arr=Object.values(DATA).flat().filter(x=>x.name.toLowerCase().includes(q));}
+else if(ONLY_UND){arr=arr.filter(x=>!ST[x.key]||(ST[x.key].v!=="yes"&&ST[x.key].v!=="no"));}
+document.getElementById("list").innerHTML=arr.slice(0,150).map(x=>{const cur=ST[x.key]?.v||"";
+return `<div class="card"><img src="${x.img||''}" alt=""><div class="meta"><h3>${x.name} (${x.title_count} titles)</h3>
+<div class="sub">Watched: ${x.titles.join(", ")}</div><div class="btns">
+<button class="y" onclick="vote('${x.key.replace(/'/g,"\'")}','yes','${x.name.replace(/'/g,"\'")}',${x.tmdb_id||'null'})">${cur==='yes'?'[YES]':'YES'}</button>
+<button class="n" onclick="vote('${x.key.replace(/'/g,"\'")}','no','${x.name.replace(/'/g,"\'")}',${x.tmdb_id||'null'})">${cur==='no'?'[NO]':'NO'}</button>
+<button class="s" onclick="vote('${x.key.replace(/'/g,"\'")}','skip','${x.name.replace(/'/g,"\'")}',${x.tmdb_id||'null'})">${cur==='skip'?'[Skip]':'Skip'}</button>
+</div></div></div>`;}).join("");}
+fetch("actor_data.json").then(r=>r.json()).then(d=>{DATA=d.stages;LABELS=d.labels;render();});
+</script></body></html>
