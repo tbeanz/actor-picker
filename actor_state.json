@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T00:00:00Z",
+  "updated_at": "2026-12-14T17:56:57.627Z",
   "approved_yes": [
     {
       "v": "yes",
@@ -218,7 +218,7 @@
     },
     {
       "v": "yes",
-      "name": "Zo\u00eb Kravitz",
+      "name": "Zoë Kravitz",
       "tid": 37153
     },
     {
@@ -443,12 +443,12 @@
     },
     {
       "v": "yes",
-      "name": "Chlo\u00eb Grace Moretz",
+      "name": "Chloë Grace Moretz",
       "tid": 56734
     },
     {
       "v": "yes",
-      "name": "Eiza Gonz\u00e1lez",
+      "name": "Eiza González",
       "tid": 1222992
     },
     {
@@ -1038,7 +1038,7 @@
     },
     {
       "v": "yes",
-      "name": "Alexander Skarsg\u00e5rd",
+      "name": "Alexander Skarsgård",
       "tid": 28846
     },
     {
@@ -1053,7 +1053,7 @@
     },
     {
       "v": "yes",
-      "name": "L\u00e9a Seydoux",
+      "name": "Léa Seydoux",
       "tid": 121529
     },
     {
@@ -1363,7 +1363,7 @@
     },
     {
       "v": "yes",
-      "name": "Stellan Skarsg\u00e5rd",
+      "name": "Stellan Skarsgård",
       "tid": 1640
     },
     {
@@ -1373,7 +1373,7 @@
     },
     {
       "v": "yes",
-      "name": "Miguel \u00c1ngel Silvestre",
+      "name": "Miguel Ángel Silvestre",
       "tid": 121689
     },
     {
@@ -1488,7 +1488,7 @@
     },
     {
       "v": "yes",
-      "name": "Janelle Mon\u00e1e",
+      "name": "Janelle Monáe",
       "tid": 1005852
     },
     {
@@ -1948,13 +1948,58 @@
     },
     {
       "v": "yes",
-      "name": "Nany Gonz\u00e1lez",
+      "name": "Nany González",
       "tid": 3785378
     },
     {
       "v": "yes",
       "name": "Wes Bergmann",
       "tid": 1946111
+    },
+    {
+      "v": "yes",
+      "name": "Dylan O'Brien",
+      "tid": 527393
+    },
+    {
+      "v": "yes",
+      "name": "Lupita Nyong'o",
+      "tid": 1267329
+    },
+    {
+      "v": "yes",
+      "name": "Vincent D'Onofrio",
+      "tid": 7132
+    },
+    {
+      "v": "yes",
+      "name": "Jack O'Connell",
+      "tid": 85065
+    },
+    {
+      "v": "yes",
+      "name": "Josh O'Connor",
+      "tid": 1206334
+    },
+    {
+      "v": "yes",
+      "name": "D'Arcy Carden",
+      "tid": 1561264
+    },
+    {
+      "v": "yes",
+      "name": "Diane Morgan",
+      "tid": 1543364
+    },
+    {
+      "v": "yes",
+      "name": "Johnny 'Bananas' Devenanzio",
+      "tid": 1946112
+    },
+    {
+      "v": "yes",
+      "name": "Chris 'C.T.' Tamburello",
+      "tid": 1946121
     }
   ],
   "full_state": {
@@ -2363,9 +2408,9 @@
       "name": "Morgan Freeman",
       "tid": 192
     },
-    "zo\u00eb kravitz": {
+    "zoë kravitz": {
       "v": "yes",
-      "name": "Zo\u00eb Kravitz",
+      "name": "Zoë Kravitz",
       "tid": 37153
     },
     "cate blanchett": {
@@ -2558,9 +2603,9 @@
       "name": "Reese Witherspoon",
       "tid": 368
     },
-    "zoe salda\u00f1a": {
+    "zoe saldaña": {
       "v": "no",
-      "name": "Zoe Salda\u00f1a",
+      "name": "Zoe Saldaña",
       "tid": 8691
     },
     "ben kingsley": {
@@ -2768,9 +2813,9 @@
       "name": "Justin Long",
       "tid": 15033
     },
-    "michael pe\u00f1a": {
+    "michael peña": {
       "v": "no",
-      "name": "Michael Pe\u00f1a",
+      "name": "Michael Peña",
       "tid": 454
     },
     "tessa thompson": {
@@ -2943,14 +2988,14 @@
       "name": "Kaya Scodelario",
       "tid": 115150
     },
-    "chlo\u00eb grace moretz": {
+    "chloë grace moretz": {
       "v": "yes",
-      "name": "Chlo\u00eb Grace Moretz",
+      "name": "Chloë Grace Moretz",
       "tid": 56734
     },
-    "eiza gonz\u00e1lez": {
+    "eiza gonzález": {
       "v": "yes",
-      "name": "Eiza Gonz\u00e1lez",
+      "name": "Eiza González",
       "tid": 1222992
     },
     "michael shannon": {
@@ -3808,9 +3853,9 @@
       "name": "Dianne Wiest",
       "tid": 1902
     },
-    "h\u00e9ctor elizondo": {
+    "héctor elizondo": {
       "v": "no",
-      "name": "H\u00e9ctor Elizondo",
+      "name": "Héctor Elizondo",
       "tid": 1210
     },
     "ian mcshane": {
@@ -3988,9 +4033,9 @@
       "name": "Alia Shawkat",
       "tid": 61178
     },
-    "edgar ram\u00edrez": {
+    "edgar ramírez": {
       "v": "no",
-      "name": "Edgar Ram\u00edrez",
+      "name": "Edgar Ramírez",
       "tid": 25616
     },
     "gemma arterton": {
@@ -4528,9 +4573,9 @@
       "name": "Patrick Dempsey",
       "tid": 18352
     },
-    "pen\u00e9lope cruz": {
+    "penélope cruz": {
       "v": "no",
-      "name": "Pen\u00e9lope Cruz",
+      "name": "Penélope Cruz",
       "tid": 955
     },
     "thomas ian nicholas": {
@@ -4568,9 +4613,9 @@
       "name": "Christopher McDonald",
       "tid": 4443
     },
-    "ciar\u00e1n hinds": {
+    "ciarán hinds": {
       "v": "no",
-      "name": "Ciar\u00e1n Hinds",
+      "name": "Ciarán Hinds",
       "tid": 8785
     },
     "david thewlis": {
@@ -4888,9 +4933,9 @@
       "name": "Adewale Akinnuoye-Agbaje",
       "tid": 31164
     },
-    "alexander skarsg\u00e5rd": {
+    "alexander skarsgård": {
       "v": "yes",
-      "name": "Alexander Skarsg\u00e5rd",
+      "name": "Alexander Skarsgård",
       "tid": 28846
     },
     "ariana grande": {
@@ -4923,9 +4968,9 @@
       "name": "Letitia Wright",
       "tid": 1083010
     },
-    "l\u00e9a seydoux": {
+    "léa seydoux": {
       "v": "yes",
-      "name": "L\u00e9a Seydoux",
+      "name": "Léa Seydoux",
       "tid": 121529
     },
     "maisie williams": {
@@ -5138,9 +5183,9 @@
       "name": "Christian Kane",
       "tid": 71198
     },
-    "demi\u00e1n bichir": {
+    "demián bichir": {
       "v": "no",
-      "name": "Demi\u00e1n Bichir",
+      "name": "Demián Bichir",
       "tid": 76961
     },
     "ian holm": {
@@ -5383,9 +5428,9 @@
       "name": "Ralph Macchio",
       "tid": 2877
     },
-    "ren\u00e9e zellweger": {
+    "renée zellweger": {
       "v": "no",
-      "name": "Ren\u00e9e Zellweger",
+      "name": "Renée Zellweger",
       "tid": 9137
     },
     "riz ahmed": {
@@ -5428,9 +5473,9 @@
       "name": "Tim Roth",
       "tid": 3129
     },
-    "timoth\u00e9e chalamet": {
+    "timothée chalamet": {
       "v": "no",
-      "name": "Timoth\u00e9e Chalamet",
+      "name": "Timothée Chalamet",
       "tid": 1190668
     },
     "tom selleck": {
@@ -5793,9 +5838,9 @@
       "name": "Richard Gere",
       "tid": 1205
     },
-    "sof\u00eda vergara": {
+    "sofía vergara": {
       "v": "no",
-      "name": "Sof\u00eda Vergara",
+      "name": "Sofía Vergara",
       "tid": 63522
     },
     "teresa palmer": {
@@ -5943,9 +5988,9 @@
       "name": "Edward Burns",
       "tid": 12833
     },
-    "goran vi\u0161nji\u0107": {
+    "goran višnjić": {
       "v": "no",
-      "name": "Goran Vi\u0161nji\u0107",
+      "name": "Goran Višnjić",
       "tid": 5725
     },
     "jameela jamil": {
@@ -6023,9 +6068,9 @@
       "name": "RZA",
       "tid": 150
     },
-    "ren\u00e9e elise goldsberry": {
+    "renée elise goldsberry": {
       "v": "no",
-      "name": "Ren\u00e9e Elise Goldsberry",
+      "name": "Renée Elise Goldsberry",
       "tid": 87932
     },
     "rob corddry": {
@@ -6348,9 +6393,9 @@
       "name": "Sarah Paulson",
       "tid": 34490
     },
-    "stellan skarsg\u00e5rd": {
+    "stellan skarsgård": {
       "v": "yes",
-      "name": "Stellan Skarsg\u00e5rd",
+      "name": "Stellan Skarsgård",
       "tid": 1640
     },
     "tony hale": {
@@ -6433,9 +6478,9 @@
       "name": "Lee Arenberg",
       "tid": 1710
     },
-    "miguel \u00e1ngel silvestre": {
+    "miguel ángel silvestre": {
       "v": "yes",
-      "name": "Miguel \u00c1ngel Silvestre",
+      "name": "Miguel Ángel Silvestre",
       "tid": 121689
     },
     "tuppence middleton": {
@@ -6608,9 +6653,9 @@
       "name": "Tim Rozon",
       "tid": 73610
     },
-    "auli\u02bbi cravalho": {
+    "auliʻi cravalho": {
       "v": "no",
-      "name": "Auli\u02bbi Cravalho",
+      "name": "Auliʻi Cravalho",
       "tid": 1564846
     },
     "caleb mclaughlin": {
@@ -6743,9 +6788,9 @@
       "name": "Frank Grillo",
       "tid": 81685
     },
-    "janelle mon\u00e1e": {
+    "janelle monáe": {
       "v": "yes",
-      "name": "Janelle Mon\u00e1e",
+      "name": "Janelle Monáe",
       "tid": 1005852
     },
     "mark rylance": {
@@ -6783,9 +6828,9 @@
       "name": "Amy Acker",
       "tid": 81133
     },
-    "andr\u00e9 holland": {
+    "andré holland": {
       "v": "no",
-      "name": "Andr\u00e9 Holland",
+      "name": "André Holland",
       "tid": 459980
     },
     "bowen yang": {
@@ -6893,9 +6938,9 @@
       "name": "Shane West",
       "tid": 81295
     },
-    "tenoch huerta mej\u00eda": {
+    "tenoch huerta mejía": {
       "v": "no",
-      "name": "Tenoch Huerta Mej\u00eda",
+      "name": "Tenoch Huerta Mejía",
       "tid": 87265
     },
     "teyonah parris": {
@@ -6963,9 +7008,9 @@
       "name": "Ben Platt",
       "tid": 1107296
     },
-    "beyonc\u00e9": {
+    "beyoncé": {
       "v": "no",
-      "name": "Beyonc\u00e9",
+      "name": "Beyoncé",
       "tid": 14386
     },
     "briana evigan": {
@@ -7268,9 +7313,9 @@
       "name": "Warwick Davis",
       "tid": 11184
     },
-    "xolo maridue\u00f1a": {
+    "xolo maridueña": {
       "v": "no",
-      "name": "Xolo Maridue\u00f1a",
+      "name": "Xolo Maridueña",
       "tid": 1185997
     },
     "zoe lister-jones": {
@@ -7368,9 +7413,9 @@
       "name": "Fiona Shaw",
       "tid": 10981
     },
-    "fran\u00e7ois berl\u00e9and": {
+    "françois berléand": {
       "v": "no",
-      "name": "Fran\u00e7ois Berl\u00e9and",
+      "name": "François Berléand",
       "tid": 7693
     },
     "geraldine viswanathan": {
@@ -8223,9 +8268,9 @@
       "name": "Gabriel Macht",
       "tid": 16856
     },
-    "gael garc\u00eda bernal": {
+    "gael garcía bernal": {
       "v": "no",
-      "name": "Gael Garc\u00eda Bernal",
+      "name": "Gael García Bernal",
       "tid": 258
     },
     "gary sinise": {
@@ -8313,9 +8358,9 @@
       "name": "Jennifer Coolidge",
       "tid": 38334
     },
-    "jessica par\u00e9": {
+    "jessica paré": {
       "v": "no",
-      "name": "Jessica Par\u00e9",
+      "name": "Jessica Paré",
       "tid": 82096
     },
     "jessica williams": {
@@ -8468,9 +8513,9 @@
       "name": "Richard Kind",
       "tid": 21125
     },
-    "robin de jes\u00fas": {
+    "robin de jesús": {
       "v": "no",
-      "name": "Robin de Jes\u00fas",
+      "name": "Robin de Jesús",
       "tid": 110505
     },
     "sam elliott": {
@@ -8558,9 +8603,9 @@
       "name": "Yaya DaCosta",
       "tid": 60033
     },
-    "\u00e0strid berg\u00e8s-frisbey": {
+    "àstrid bergès-frisbey": {
       "v": "no",
-      "name": "\u00c0strid Berg\u00e8s-Frisbey",
+      "name": "Àstrid Bergès-Frisbey",
       "tid": 469759
     },
     "jackson rathbone": {
@@ -8653,9 +8698,9 @@
       "name": "Joe Pantoliano",
       "tid": 532
     },
-    "jordi moll\u00e0": {
+    "jordi mollà": {
       "v": "no",
-      "name": "Jordi Moll\u00e0",
+      "name": "Jordi Mollà",
       "tid": 31384
     },
     "kaia gerber": {
@@ -8673,9 +8718,9 @@
       "name": "Lewis Black",
       "tid": 59258
     },
-    "luna lauren v\u00e9lez": {
+    "luna lauren vélez": {
       "v": "no",
-      "name": "Luna Lauren V\u00e9lez",
+      "name": "Luna Lauren Vélez",
       "tid": 141610
     },
     "matthew modine": {
@@ -8748,9 +8793,9 @@
       "name": "Bruce McGill",
       "tid": 14888
     },
-    "camila m\u00e1rdila": {
+    "camila márdila": {
       "v": "no",
-      "name": "Camila M\u00e1rdila",
+      "name": "Camila Márdila",
       "tid": 1342895
     },
     "celia imrie": {
@@ -9008,9 +9053,9 @@
       "name": "Parker Posey",
       "tid": 7489
     },
-    "phylicia rash\u0101d": {
+    "phylicia rashād": {
       "v": "no",
-      "name": "Phylicia Rash\u0101d",
+      "name": "Phylicia Rashād",
       "tid": 119598
     },
     "priyanka chopra jonas": {
@@ -9168,9 +9213,9 @@
       "name": "Cedric the Entertainer",
       "tid": 5726
     },
-    "david casta\u00f1eda": {
+    "david castañeda": {
       "v": "no",
-      "name": "David Casta\u00f1eda",
+      "name": "David Castañeda",
       "tid": 1450392
     },
     "hamish linklater": {
@@ -9308,9 +9353,9 @@
       "name": "Eli Marienthal",
       "tid": 116027
     },
-    "elizabeth pe\u00f1a": {
+    "elizabeth peña": {
       "v": "no",
-      "name": "Elizabeth Pe\u00f1a",
+      "name": "Elizabeth Peña",
       "tid": 7430
     },
     "ellie kemper": {
@@ -9593,9 +9638,9 @@
       "name": "Zach Wyatt",
       "tid": 2513099
     },
-    "\u00e9lodie yung": {
+    "élodie yung": {
       "v": "no",
-      "name": "\u00c9lodie Yung",
+      "name": "Élodie Yung",
       "tid": 78147
     },
     "devin ratray": {
@@ -9773,9 +9818,9 @@
       "name": "Nick Kroll",
       "tid": 208519
     },
-    "oscar nu\u00f1ez": {
+    "oscar nuñez": {
       "v": "no",
-      "name": "Oscar Nu\u00f1ez",
+      "name": "Oscar Nuñez",
       "tid": 76094
     },
     "paul dooley": {
@@ -9798,9 +9843,9 @@
       "name": "Ray McKinnon",
       "tid": 1472
     },
-    "reg\u00e9-jean page": {
+    "regé-jean page": {
       "v": "no",
-      "name": "Reg\u00e9-Jean Page",
+      "name": "Regé-Jean Page",
       "tid": 1628687
     },
     "rowan atkinson": {
@@ -9833,9 +9878,9 @@
       "name": "Taz Skylar",
       "tid": 2498631
     },
-    "tomasz bagi\u0144ski": {
+    "tomasz bagiński": {
       "v": "no",
-      "name": "Tomasz Bagi\u0144ski",
+      "name": "Tomasz Bagiński",
       "tid": 80577
     },
     "tony shalhoub": {
@@ -9988,9 +10033,9 @@
       "name": "Sarah Hyland",
       "tid": 91351
     },
-    "sa\u00efd taghmaoui": {
+    "saïd taghmaoui": {
       "v": "no",
-      "name": "Sa\u00efd Taghmaoui",
+      "name": "Saïd Taghmaoui",
       "tid": 5419
     },
     "tom ellis": {
@@ -10093,9 +10138,9 @@
       "name": "Matthew Morrison",
       "tid": 155209
     },
-    "mon\u00e9t x change": {
+    "monét x change": {
       "v": "no",
-      "name": "Mon\u00e9t X Change",
+      "name": "Monét X Change",
       "tid": 2362104
     },
     "ashley johnson": {
@@ -10188,9 +10233,9 @@
       "name": "Becca Scott",
       "tid": 1741253
     },
-    "benjam\u00edn alfonso": {
+    "benjamín alfonso": {
       "v": "no",
-      "name": "Benjam\u00edn Alfonso",
+      "name": "Benjamín Alfonso",
       "tid": 2483048
     },
     "billy dib": {
@@ -10408,9 +10453,9 @@
       "name": "Michelle Visage",
       "tid": 1581751
     },
-    "nany gonz\u00e1lez": {
+    "nany gonzález": {
       "v": "yes",
-      "name": "Nany Gonz\u00e1lez",
+      "name": "Nany González",
       "tid": 3785378
     },
     "nelson thomas": {
@@ -10433,9 +10478,9 @@
       "name": "Pilar Dizon",
       "tid": 5533412
     },
-    "st\u00e9fano de gregorio": {
+    "stéfano de gregorio": {
       "v": "no",
-      "name": "St\u00e9fano de Gregorio",
+      "name": "Stéfano de Gregorio",
       "tid": 105742
     },
     "vanessa vanjie": {
@@ -10458,10 +10503,140 @@
       "name": "Zach Nichols",
       "tid": 1946117
     },
-    "\uc124\uc601\ud638": {
+    "설영호": {
       "v": "no",
-      "name": "\uc124\uc601\ud638",
+      "name": "설영호",
       "tid": 6176319
+    },
+    "dylan o'brien": {
+      "v": "yes",
+      "name": "Dylan O'Brien",
+      "tid": 527393
+    },
+    "catherine o'hara": {
+      "v": "no",
+      "name": "Catherine O'Hara",
+      "tid": 11514
+    },
+    "lupita nyong'o": {
+      "v": "yes",
+      "name": "Lupita Nyong'o",
+      "tid": 1267329
+    },
+    "vincent d'onofrio": {
+      "v": "yes",
+      "name": "Vincent D'Onofrio",
+      "tid": 7132
+    },
+    "jack o'connell": {
+      "v": "yes",
+      "name": "Jack O'Connell",
+      "tid": 85065
+    },
+    "celeste o'connor": {
+      "v": "no",
+      "name": "Celeste O'Connor",
+      "tid": 1972881
+    },
+    "denis o'hare": {
+      "v": "no",
+      "name": "Denis O'Hare",
+      "tid": 81681
+    },
+    "stephen 'twitch' boss": {
+      "v": "no",
+      "name": "Stephen 'tWitch' Boss",
+      "tid": 110743
+    },
+    "brian d'arcy james": {
+      "v": "no",
+      "name": "Brian d'Arcy James",
+      "tid": 175829
+    },
+    "josh o'connor": {
+      "v": "yes",
+      "name": "Josh O'Connor",
+      "tid": 1206334
+    },
+    "brían f. o'byrne": {
+      "v": "no",
+      "name": "Brían F. O'Byrne",
+      "tid": 31713
+    },
+    "jim o'heir": {
+      "v": "no",
+      "name": "Jim O'Heir",
+      "tid": 1219597
+    },
+    "peter o'toole": {
+      "v": "no",
+      "name": "Peter O'Toole",
+      "tid": 11390
+    },
+    "asia o'hara": {
+      "v": "no",
+      "name": "Asia O'Hara",
+      "tid": 2631103
+    },
+    "chris o'dowd": {
+      "v": "no",
+      "name": "Chris O'Dowd",
+      "tid": 40477
+    },
+    "d'arcy carden": {
+      "v": "yes",
+      "name": "D'Arcy Carden",
+      "tid": 1561264
+    },
+    "da'vine joy randolph": {
+      "v": "no",
+      "name": "Da'Vine Joy Randolph",
+      "tid": 1180099
+    },
+    "diane morgan": {
+      "v": "yes",
+      "name": "Diane Morgan",
+      "tid": 1543364
+    },
+    "grant o'brien": {
+      "v": "no",
+      "name": "Grant O'Brien",
+      "tid": 2718438
+    },
+    "j. pat o'malley": {
+      "v": "no",
+      "name": "J. Pat O'Malley",
+      "tid": 22602
+    },
+    "jerry o'connell": {
+      "v": "no",
+      "name": "Jerry O'Connell",
+      "tid": 3035
+    },
+    "johnny 'bananas' devenanzio": {
+      "v": "yes",
+      "name": "Johnny 'Bananas' Devenanzio",
+      "tid": 1946112
+    },
+    "laurence o'fuarain": {
+      "v": "no",
+      "name": "Laurence O'Fuarain",
+      "tid": 1699967
+    },
+    "myha'la": {
+      "v": "no",
+      "name": "Myha'la",
+      "tid": 2673750
+    },
+    "rosie o'donnell": {
+      "v": "no",
+      "name": "Rosie O'Donnell",
+      "tid": 12929
+    },
+    "chris 'c.t.' tamburello": {
+      "v": "yes",
+      "name": "Chris 'C.T.' Tamburello",
+      "tid": 1946121
     }
   },
   "new_watches": []
