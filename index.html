@@ -266,9 +266,9 @@ function render() {
     const subTxt = x.shared_yes > 0 ? `Taste match (${x.shared_yes} YES co-stars) · Watched: ${(x.titles || []).join(", ")}` : `Watched: ${(x.titles || []).join(", ")}`;
     return `<div class="card"><img src="${esc(x.img || '')}" alt=""><div class="meta"><h3>${esc(x.name)} (${x.title_count || 1} titles)</h3>` +
       `<div class="sub">${esc(subTxt)}</div><div class="btns">` +
-      `<button class="y" data-k="${esc(x.key)}" data-v="yes">${cur === 'yes' ? '[YES]' : 'YES'}</button>` +
-      `<button class="n" data-k="${esc(x.key)}" data-v="no">${cur === 'no' ? '[NO]' : 'NO'}</button>` +
-      `<button class="s" data-k="${esc(x.key)}" data-v="skip">${cur === 'skip' ? '[Skip]' : 'Skip'}</button>` +
+      `<button class="y" data-k="${esc(x.key)}" onclick="vote(this.dataset.k,'yes')">${cur === 'yes' ? '[YES]' : 'YES'}</button>` +
+      `<button class="n" data-k="${esc(x.key)}" onclick="vote(this.dataset.k,'no')">${cur === 'no' ? '[NO]' : 'NO'}</button>` +
+      `<button class="s" data-k="${esc(x.key)}" onclick="vote(this.dataset.k,'skip')">${cur === 'skip' ? '[Skip]' : 'Skip'}</button>` +
       `</div></div></div>`;
   }).join("");
 }
