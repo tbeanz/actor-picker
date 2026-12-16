@@ -37,6 +37,8 @@
       padding: 8px 10px;
       font-size: 14px;
       white-space: nowrap;
+      cursor: pointer;
+      touch-action: manipulation;
     }
     button.act { background: #238636; border-color: #2ea043; font-weight: 600; }
     button.sync { background: #1f6feb; border-color: #388bfd; font-weight: 600; }
@@ -227,7 +229,7 @@ async function syncGitHub() {
     const cur = await pullCloudState(tok);
     const yes = Object.values(ST).filter(x => x.v === "yes");
     const remNw = NEW_WATCHES.filter(x => !ST[x.key] || (ST[x.key].v !== "yes" && ST[x.key].v !== "no"));
-    const payload = { updated_at: new Date().toISOString(), approved_yes: yes, full_state: ST, new_watches: remNw };
+    const payload = { updated_at: new Date().toISOString(), approved_yes: yes, full_state: ST, new_watches: remNw, reconsider: (cur && cur.data && cur.data.reconsider) || [] };
     const body = { message: "Sync actor picker state from iPhone", content: b64Enc(JSON.stringify(payload, null, 2)) };
     if (cur && cur.sha) body.sha = cur.sha;
     const url = `${GH_API}/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_PATH}`;
