@@ -274,7 +274,6 @@ function render() {
 }
 
 document.getElementById("tabs").addEventListener("click", e => { const b = e.target.closest("button[data-tab]"); if (b) { CUR = b.dataset.tab; render(); } });
-document.getElementById("list").addEventListener("click", e => { const b = e.target.closest("button[data-k]"); if (b) vote(b.dataset.k, b.dataset.v); });
 fetch("actor_data.json").then(r => r.json()).then(async d => {
   DATA = d.stages; LABELS = d.labels;
   Object.values(DATA).flat().forEach(x => { ITEM_MAP[x.key] = x; });
