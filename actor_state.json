@@ -33280,6 +33280,17 @@
   ],
   "reconsider": [
     {
+      "key": "chris hemsworth",
+      "name": "Chris Hemsworth",
+      "title_count": 1,
+      "plays": 1,
+      "titles": [
+        "Avengers: Doomsday"
+      ],
+      "tmdb_id": 74568,
+      "img": "https://image.tmdb.org/t/p/w185/piQGdoIQOF3C1EI5cbYZLAW1gfj.jpg"
+    },
+    {
       "key": "alan ruck",
       "name": "Alan Ruck",
       "title_count": 1,
