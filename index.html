@@ -464,6 +464,7 @@ document.getElementById("expBtn").addEventListener("click", () => {
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "actor_picker_yes.json"; a.click();
 });
 (async () => {
+  try { localStorage.removeItem("actor_st"); } catch (e) {}
   const sidb = await idbGet("actor_st");
   if (sidb && typeof sidb === "object") ST = compactState(sidb);
   const res = await fetch(`actor_data.json?v=${Date.now()}`, { cache: "no-store" });
