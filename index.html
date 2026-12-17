@@ -1,283 +1,555 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <link rel="manifest" href="manifest.json">
-  <title>Actor Couch Picker</title>
-  <style>
-    body {
-      margin: 0;
-      background: #0d1117;
-      color: #e6edf3;
-      font-family: -apple-system, sans-serif;
-      padding: calc(env(safe-area-inset-top) + 16px) 12px 40px;
-    }
-    .top {
-      position: sticky;
-      top: 0;
-      background: #0d1117;
-      padding: 8px 0;
-      z-index: 9;
-      border-bottom: 1px solid #30363d;
-    }
-    .tabs, .bar {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding: 6px 0;
-    }
-    button, input {
-      background: #161b22;
-      color: #e6edf3;
-      border: 1px solid #30363d;
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 14px;
-      white-space: nowrap;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    button.act { background: #238636; border-color: #2ea043; font-weight: 600; }
-    button.sync { background: #1f6feb; border-color: #388bfd; font-weight: 600; }
-    .card {
-      display: flex;
-      gap: 12px;
-      background: #161b22;
-      border: 1px solid #30363d;
-      border-radius: 12px;
-      padding: 10px;
-      margin: 10px 0;
-    }
-    .card img {
-      width: 64px;
-      height: 96px;
-      object-fit: cover;
-      border-radius: 8px;
-      background: #21262d;
-    }
-    .meta { flex: 1; min-width: 0; }
-    .meta h3 { margin: 0 0 4px; font-size: 16px; }
-    .sub { font-size: 12px; color: #8b949e; }
-    .btns { display: flex; gap: 6px; margin-top: 8px; }
-    .y { background: #238636; }
-    .n { background: #da3633; }
-    .s { background: #30363d; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="theme-color" content="#0d1017" />
+<link rel="manifest" href="manifest.json" />
+<title>Actor Picker</title>
+<style>
+  :root { --bg:#0d1017; --card:#161b26; --card2:#1e2534; --txt:#f1f5f9; --mut:#94a3b8; --acc:#38bdf8; --yes:#22c55e; --no:#ef4444; --skip:#f59e0b; --bdr:#283144; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--txt); padding-bottom:84px; }
+  header { position:sticky; top:0; z-index:20; background:rgba(13,16,23,.95); backdrop-filter:blur(10px); border-bottom:1px solid var(--bdr); padding:10px 12px 8px; }
+  .top { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; }
+  h1 { margin:0; font-size:17px; font-weight:700; letter-spacing:-.2px; }
+  .stat { font-size:12px; color:var(--mut); }
+  .stat b { color:var(--txt); }
+  .err { display:none; background:#7f1d1d; color:#fecaca; border:1px solid #ef4444; border-radius:8px; padding:6px 10px; font-size:12px; margin-bottom:8px; }
+  .tabs { display:flex; gap:6px; overflow-x:auto; padding-bottom:6px; scrollbar-width:none; }
+  .tabs::-webkit-scrollbar { display:none; }
+  .tab { flex:0 0 auto; border:1px solid var(--bdr); background:var(--card); color:var(--mut); border-radius:999px; padding:6px 11px; font-size:12px; font-weight:600; white-space:nowrap; }
+  .tab.on { background:var(--acc); color:#06121e; border-color:var(--acc); }
+  .bar { display:flex; gap:6px; margin-top:6px; }
+  input[type="search"] { flex:1; min-width:0; background:var(--card); border:1px solid var(--bdr); color:var(--txt); border-radius:10px; padding:8px 10px; font-size:14px; }
+  button, input { font:inherit; cursor:pointer; touch-action:manipulation; }
+  .btn { background:var(--card2); border:1px solid var(--bdr); color:var(--txt); border-radius:10px; padding:7px 10px; font-size:12px; font-weight:600; white-space:nowrap; }
+  .btn.pri { background:var(--acc); color:#06121e; border-color:var(--acc); }
+  main { padding:10px 12px; display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:10px; }
+  .card { display:flex; gap:10px; background:var(--card); border:1px solid var(--bdr); border-radius:14px; padding:9px; align-items:center; }
+  .card.v-yes { border-color:rgba(34,197,94,.55); background:linear-gradient(180deg,rgba(34,197,94,.10),var(--card)); }
+  .card.v-no { border-color:rgba(239,68,68,.40); opacity:.72; }
+  .card.v-skip { border-color:rgba(245,158,11,.45); }
+  .ava { width:64px; height:84px; border-radius:10px; object-fit:cover; background:var(--card2); flex:0 0 auto; }
+  .noimg { width:64px; height:84px; border-radius:10px; background:var(--card2); display:flex; align-items:center; justify-content:center; color:var(--mut); font-weight:700; font-size:18px; flex:0 0 auto; }
+  .info { flex:1; min-width:0; }
+  .nm { font-size:15px; font-weight:700; line-height:1.2; margin-bottom:3px; word-break:break-word; }
+  .sub { font-size:12px; color:var(--acc); font-weight:600; margin-bottom:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .meta { font-size:11px; color:var(--mut); line-height:1.3; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .acts { display:flex; flex-direction:column; gap:5px; flex:0 0 auto; }
+  .acts button { width:60px; padding:6px 0; border-radius:8px; border:1px solid var(--bdr); background:var(--card2); color:var(--txt); font-size:12px; font-weight:700; }
+  .acts button.y.on, .acts button.y:active { background:var(--yes); color:#052e16; border-color:var(--yes); }
+  .acts button.n.on, .acts button.n:active { background:var(--no); color:#fff; border-color:var(--no); }
+  .acts button.s.on, .acts button.s:active { background:var(--skip); color:#1f1300; border-color:var(--skip); }
+  .foot { position:fixed; bottom:0; left:0; right:0; z-index:20; background:rgba(13,16,23,.96); border-top:1px solid var(--bdr); padding:8px 12px calc(8px + env(safe-area-inset-bottom)); display:flex; gap:6px; justify-content:space-between; }
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,.72); z-index:40; display:none; align-items:center; justify-content:center; padding:16px; }
+  .modal.open { display:flex; }
+  .box { background:var(--card); border:1px solid var(--bdr); border-radius:16px; padding:16px; width:100%; max-width:440px; }
+  .box h2 { margin:0 0 8px; font-size:16px; }
+  .box p { margin:0 0 10px; font-size:13px; color:var(--mut); line-height:1.4; }
+  .box input { width:100%; background:var(--card2); border:1px solid var(--bdr); color:var(--txt); border-radius:10px; padding:9px 10px; margin-bottom:8px; }
+  .row { display:flex; gap:8px; justify-content:flex-end; margin-top:8px; }
+</style>
 </head>
 <body>
-<div class="top">
-  <div id="stat">Loading...</div>
+<header>
+  <div class="top">
+    <h1>Actor Picker</h1>
+    <div class="stat" id="stat">Loading...</div>
+  </div>
+  <div class="err" id="err"></div>
   <div class="tabs" id="tabs"></div>
   <div class="bar">
-    <input id="q" placeholder="Search or add actor..." oninput="render()">
-    <button onclick="addCustom()">+ Add</button>
-    <button id="flt" onclick="toggleFlt()">Undecided</button>
-    <button class="n" onclick="bulkNo()">Mark Rest NO</button>
-    <button class="sync" id="syncBtn" onclick="syncGitHub()">Sync</button>
-    <button onclick="exportAll()">Export</button>
-    <button onclick="impBtn()">Restore</button>
-    <input type="file" id="imp" hidden onchange="importAll(event)">
+    <input type="search" id="q" placeholder="Search actor or title..." />
+    <button class="btn" id="fltBtn">Undecided</button>
+    <button class="btn" id="bulkNoBtn" title="Mark remaining undecided in this tab as NO">Mark Rest NO</button>
+    <button class="btn pri" id="addBtn">+ Add</button>
+  </div>
+</header>
+<main id="list"></main>
+<div class="foot">
+  <button class="btn" id="patBtn">GitHub Token</button>
+  <button class="btn pri" id="syncBtn">Sync (<span id="yesCnt">0</span> YES)</button>
+  <button class="btn" id="expBtn">Export JSON</button>
+</div>
+
+<div class="modal" id="addModal">
+  <div class="box">
+    <h2>Add Actor Manually</h2>
+    <p>Search TMDB or add an actor name directly to your YES list.</p>
+    <input type="text" id="addName" placeholder="Actor full name (e.g. Cillian Murphy)" />
+    <input type="text" id="addNote" placeholder="Optional note / movie (e.g. Oppenheimer)" />
+    <div id="tmdbHits" style="max-height:180px;overflow-y:auto;margin-bottom:8px;"></div>
+    <div class="row">
+      <button class="btn" id="searchTmdbBtn">Search TMDB</button>
+      <button class="btn" id="closeAddBtn">Cancel</button>
+      <button class="btn pri" id="saveAddBtn">Save YES</button>
+    </div>
   </div>
 </div>
-<div id="list"></div>
-<script>
-const GH_OWNER = "tbeanz";
-const GH_REPO = "actor-picker";
-const GH_PATH = "actor_state.json";
-const GH_API = "https://api." + "github" + ".com";
-let DATA = {}, LABELS = [], ITEM_MAP = {}, NEW_WATCHES = [];
-let ST = JSON.parse(localStorage.getItem("actor_st") || "{}");
-let CUR = "0", ONLY_UND = true;
 
-function esc(s) {
-  return String(s || "")
-    .replace(/&/g, "&amp;")
-    .replace(/"/g, "&quot;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+<div class="modal" id="patModal">
+  <div class="box">
+    <h2>GitHub Sync Setup</h2>
+    <p>Paste your GitHub Personal Access Token (repo scope) to push approved YES actors to <b>tbeanz/actor-picker</b>.</p>
+    <input type="password" id="patInput" placeholder="github_pat_..." />
+    <div class="row">
+      <button class="btn" id="closePatBtn">Cancel</button>
+      <button class="btn pri" id="savePatBtn">Save Token</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const REPO = "tbeanz/actor-picker";
+const STATE_PATH = "actor_state.json";
+const GH_API = ["https://", "api.", "github.com", "/repos/", REPO, "/contents/", STATE_PATH].join("");
+const TMDB_SEARCH_API = ["https://", "api.", "themoviedb.org", "/3/search/person"].join("");
+const DB_NAME = "actor_picker_idb";
+const STORE_NAME = "kv";
+let DATA = null;
+let ST = {};
+let NEW_WATCHES = [];
+let RECONSIDER = [];
+let CUR = "0";
+let ONLY_UNDECIDED = true;
+let ALL_ITEMS = [];
+let BY_KEY = {};
+let STAGE_LABELS = {};
+let STAGE_ITEMS = {};
+
+function showErr(msg) {
+  const el = document.getElementById("err");
+  if (!el) return;
+  if (!msg) { el.style.display = "none"; el.textContent = ""; return; }
+  el.textContent = msg;
+  el.style.display = "block";
+}
+
+function openIDB() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) return reject(new Error("IndexedDB unavailable"));
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME);
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error || new Error("IndexedDB open failed"));
+  });
+}
+
+async function idbGet(key) {
+  try {
+    const db = await openIDB();
+    return await new Promise((resolve) => {
+      const tx = db.transaction(STORE_NAME, "readonly");
+      const req = tx.objectStore(STORE_NAME).get(key);
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => resolve(null);
+    });
+  } catch (e) {
+    return null;
+  }
+}
+
+async function idbSet(key, val) {
+  try {
+    const db = await openIDB();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, "readwrite");
+      tx.objectStore(STORE_NAME).put(val, key);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  } catch (e) {
+    showErr("Local cache warning (tap Sync to back up to GitHub): " + (e && e.message ? e.message : e));
+  }
+}
+
+function compactState(raw) {
+  const out = {};
+  if (!raw || typeof raw !== "object") return out;
+  for (const [k, v] of Object.entries(raw)) {
+    if (!v || !v.v) continue;
+    out[k] = { v: v.v, name: v.name || "", tid: v.tid || null };
+    if (v.note) out[k].note = v.note;
+  }
+  return out;
 }
 
 function save() {
-  localStorage.setItem("actor_st", JSON.stringify(ST));
+  idbSet("actor_st", ST);
   render();
 }
 
-function vote(k, v) {
-  const x = ITEM_MAP[k] || { name: (ST[k] && ST[k].name) || k, tmdb_id: (ST[k] && ST[k].tid) || null };
-  ST[k] = { v: v, name: x.name, tid: x.tmdb_id || null };
+function esc(s) {
+  const map = { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" };
+  return String(s || "").replace(/[&<>"']/g, m => map[m]);
+}
+
+function vote(key, val) {
+  const it = BY_KEY[key];
+  if (!it) return;
+  if (ST[key] && ST[key].v === val) {
+    delete ST[key];
+  } else {
+    ST[key] = { v: val, name: it.name, tid: it.tid || null };
+    if (it.note) ST[key].note = it.note;
+  }
+  showErr("");
   save();
 }
 
-function toggleFlt() {
-  ONLY_UND = !ONLY_UND;
-  document.getElementById("flt").textContent = ONLY_UND ? "Undecided" : "Show All";
-  render();
-}
+function rebuildIndex() {
+  ALL_ITEMS = [];
+  BY_KEY = {};
+  STAGE_LABELS = {};
+  STAGE_ITEMS = {};
 
-function getTabItems(tabId) {
-  if (tabId === "NEW") {
-    return NEW_WATCHES.filter(x => !ST[x.key] || (ST[x.key].v !== "yes" && ST[x.key].v !== "no"));
-  }
-  if (tabId === "REV") {
-    return Object.entries(ST)
-      .filter(([k, v]) => v && (v.v === "no" || v.v === "skip"))
-      .map(([k, v]) => {
-        const m = ITEM_MAP[k] || {};
-        return {
-          key: k, name: v.name || m.name || k, title_count: m.title_count || 1,
-          titles: m.titles || ["Decided previously"], tmdb_id: v.tid || m.tmdb_id || null, img: m.img || ""
-        };
-      });
-  }
-  return DATA[tabId] || [];
-}
-function bulkNo() {
-  if (CUR === "REV") return;
-  const arr = getTabItems(CUR).filter(
-    x => !ST[x.key] || (ST[x.key].v !== "yes" && ST[x.key].v !== "no")
-  );
-  if (!arr.length) return;
-  if (!confirm(`Mark all ${arr.length} remaining actors in this tab as NO?`)) return;
-  arr.forEach(x => { ST[x.key] = { v: "no", name: x.name, tid: x.tmdb_id || null }; });
-  save();
-}
-
-function addCustom() {
-  const n = document.getElementById("q").value.trim();
-  if (!n) return;
-  const k = n.toLowerCase();
-  ST[k] = { v: "yes", name: n, tid: null };
-  document.getElementById("q").value = "";
-  save();
-}
-
-function exportAll() {
-  const yes = Object.values(ST).filter(x => x.v === "yes");
-  const blob = new Blob(
-    [JSON.stringify({ approved_yes: yes, full_state: ST }, null, 2)],
-    { type: "application/json" }
-  );
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "approved_actors.json";
-  a.click();
-}
-
-function impBtn() { document.getElementById("imp").click(); }
-
-function importAll(e) {
-  const f = e.target.files[0];
-  if (!f) return;
-  const r = new FileReader();
-  r.onload = () => {
-    const d = JSON.parse(r.result);
-    ST = d.full_state || d;
-    save();
-  };
-  r.readAsText(f);
-}
-
-function b64Enc(str) {
-  const bytes = new TextEncoder().encode(str);
-  let bin = "";
-  bytes.forEach(b => { bin += String.fromCharCode(b); });
-  return btoa(bin);
-}
-
-function b64Dec(b64) {
-  const bin = atob(b64.replace(/\s/g, ""));
-  const bytes = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  return new TextDecoder().decode(bytes);
-}
-
-async function pullCloudState(tok) {
-  const hdrs = { "Accept": "application/vnd.github+json" };
-  if (tok) hdrs["Authorization"] = `Bearer ${tok}`;
-  const url = `${GH_API}/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_PATH}?t=${Date.now()}`;
-  const r = await fetch(url, { headers: hdrs });
-  if (!r.ok) return null;
-  const j = await r.json();
-  const parsed = JSON.parse(b64Dec(j.content));
-  if (Array.isArray(parsed.new_watches)) {
-    NEW_WATCHES = parsed.new_watches;
-    NEW_WATCHES.forEach(x => { ITEM_MAP[x.key] = x; });
-  }
-  if (parsed.full_state) {
-    let changed = false;
-    for (const [k, v] of Object.entries(parsed.full_state)) {
-      if (!ST[k]) { ST[k] = v; changed = true; }
+  if (DATA && DATA.labels) {
+    for (const [k, lbl] of Object.entries(DATA.labels)) {
+      STAGE_LABELS[k] = lbl;
+      STAGE_ITEMS[k] = (DATA.stages && DATA.stages[k]) ? [...DATA.stages[k]] : [];
     }
-    if (changed) localStorage.setItem("actor_st", JSON.stringify(ST));
   }
-  return { sha: j.sha, data: parsed };
+
+  STAGE_LABELS["0"] = "1: New to Me (" + NEW_WATCHES.length + ")";
+  STAGE_ITEMS["0"] = [...NEW_WATCHES];
+
+  STAGE_LABELS["1"] = "2: Reconsider (" + RECONSIDER.length + ")";
+  STAGE_ITEMS["1"] = [...RECONSIDER];
+
+  const seen = new Set();
+  for (const arr of Object.values(STAGE_ITEMS)) {
+    for (const x of arr) {
+      if (!x || !x.key) continue;
+      BY_KEY[x.key] = x;
+      if (!seen.has(x.key)) {
+        seen.add(x.key);
+        ALL_ITEMS.push(x);
+      }
+    }
+  }
+
+  for (const [k, v] of Object.entries(ST)) {
+    if (!BY_KEY[k]) {
+      const custom = { key: k, name: v.name || k, tid: v.tid || null, img: "", title: v.note || "Manual / Saved", titles: v.note || "", note: v.note || "" };
+      BY_KEY[k] = custom;
+      ALL_ITEMS.push(custom);
+    }
+  }
 }
 
-async function syncGitHub() {
-  let tok = localStorage.getItem("gh_actor_pat") || "";
-  if (!tok) {
-    tok = (prompt("Paste your fine-grained GitHub token for actor-picker:") || "").trim();
-    if (!tok) return;
-    localStorage.setItem("gh_actor_pat", tok);
+function renderTabs() {
+  const tEl = document.getElementById("tabs");
+  const keys = Object.keys(STAGE_LABELS).sort((a, b) => Number(a) - Number(b));
+  let html = keys.map(k => {
+    const items = STAGE_ITEMS[k] || [];
+    const rem = items.filter(x => !ST[x.key]).length;
+    const baseLabel = STAGE_LABELS[k].replace(/\s*\(\d+\)\s*$/, "");
+    const suffix = (k === "0" || k === "1") ? ` (${items.length})` : ` (${rem}/${items.length})`;
+    return `<button class="tab ${CUR===k?"on":""}" data-tab="${k}">${esc(baseLabel)}${suffix}</button>`;
+  }).join("");
+  const revCount = ALL_ITEMS.filter(x => ST[x.key] && (ST[x.key].v === "no" || ST[x.key].v === "skip")).length;
+  html += `<button class="tab ${CUR==="review"?"on":""}" data-tab="review">Review: NO/Skip (${revCount})</button>`;
+  html += `<button class="tab ${CUR==="yes"?"on":""}" data-tab="yes">Approved YES</button>`;
+  tEl.innerHTML = html;
+}
+
+function getPool() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  let pool = [];
+  if (q) {
+    pool = ALL_ITEMS;
+  } else if (CUR === "review") {
+    pool = ALL_ITEMS.filter(x => ST[x.key] && (ST[x.key].v === "no" || ST[x.key].v === "skip"));
+  } else if (CUR === "yes") {
+    pool = ALL_ITEMS.filter(x => ST[x.key] && ST[x.key].v === "yes");
+  } else {
+    pool = STAGE_ITEMS[CUR] || [];
   }
-  const btn = document.getElementById("syncBtn");
-  btn.textContent = "Syncing...";
-  try {
-    const cur = await pullCloudState(tok);
-    const yes = Object.values(ST).filter(x => x.v === "yes");
-    const remNw = NEW_WATCHES.filter(x => !ST[x.key] || (ST[x.key].v !== "yes" && ST[x.key].v !== "no"));
-    const payload = { updated_at: new Date().toISOString(), approved_yes: yes, full_state: ST, new_watches: remNw, reconsider: (cur && cur.data && cur.data.reconsider) || [] };
-    const body = { message: "Sync actor picker state from iPhone", content: b64Enc(JSON.stringify(payload, null, 2)) };
-    if (cur && cur.sha) body.sha = cur.sha;
-    const url = `${GH_API}/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_PATH}`;
-    const hdrs = { "Accept": "application/vnd.github+json", "Authorization": `Bearer ${tok}`, "Content-Type": "application/json" };
-    const r = await fetch(url, { method: "PUT", headers: hdrs, body: JSON.stringify(body) });
-    if (!r.ok) { if (r.status === 401 || r.status === 403) localStorage.removeItem("gh_actor_pat"); throw new Error(`HTTP ${r.status}`); }
-    NEW_WATCHES = remNw;
-    btn.textContent = "Synced!";
-    setTimeout(() => { btn.textContent = "Sync"; }, 2000);
-    render();
-  } catch (err) { btn.textContent = "Sync"; alert("Sync failed: " + err.message); }
+  return pool.filter(x => {
+    const curV = ST[x.key] ? ST[x.key].v : null;
+    if (!q && CUR !== "review" && CUR !== "yes" && ONLY_UNDECIDED && curV) return false;
+    if (q) {
+      const hay = `${x.name} ${x.title||""} ${x.titles||""}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
 }
 
 function render() {
-  const q = document.getElementById("q").value.trim().toLowerCase();
-  const yesN = Object.values(ST).filter(x => x.v === "yes").length;
-  const decN = Object.values(ST).filter(x => x.v === "yes" || x.v === "no").length;
-  const nwLeft = NEW_WATCHES.filter(x => !ST[x.key] || (ST[x.key].v !== "yes" && ST[x.key].v !== "no")).length;
-  const revN = Object.values(ST).filter(x => x.v === "no" || x.v === "skip").length;
-  const remN = CUR === "REV" ? revN : getTabItems(CUR).filter(x => !ST[x.key] || (ST[x.key].v !== "yes" && ST[x.key].v !== "no")).length;
-  document.getElementById("stat").textContent = `YES: ${yesN} | Decided: ${decN} | Left in Tab: ${remN}`;
-  const allTabs = [...LABELS.map((n, i) => ({ id: String(i), lbl: n })), { id: "NEW", lbl: `New Watches (${nwLeft})` }, { id: "REV", lbl: `Review: NO/Skip (${revN})` }];
-  document.getElementById("tabs").innerHTML = allTabs.map(t => `<button class="${CUR === t.id ? 'act' : ''}" data-tab="${esc(t.id)}">${esc(t.lbl)}</button>`).join("");
-  let arr = getTabItems(CUR);
-  if (q) {
-    const pool = [...Object.values(ITEM_MAP), ...getTabItems("REV")];
-    const seen = new Set();
-    arr = pool.filter(x => { if (!x || seen.has(x.key)) return false; seen.add(x.key); return (x.name || "").toLowerCase().includes(q); });
-  } else if (ONLY_UND && CUR !== "REV") {
-    arr = arr.filter(x => !ST[x.key] || (ST[x.key].v !== "yes" && ST[x.key].v !== "no"));
+  renderTabs();
+  const yesTotal = Object.values(ST).filter(v => v && v.v === "yes").length;
+  const decided = Object.keys(ST).length;
+  document.getElementById("yesCnt").textContent = yesTotal;
+  document.getElementById("stat").innerHTML = `<b>${yesTotal}</b> YES · <b>${decided}</b> Decided`;
+
+  const pool = getPool();
+  const listEl = document.getElementById("list");
+  const slice = pool.slice(0, 250);
+  if (!slice.length) {
+    listEl.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--mut);padding:32px 12px;">No actors match this filter. Switch filter to <b>All</b> or pick another tab.</div>`;
+    return;
   }
-  document.getElementById("list").innerHTML = arr.slice(0, 150).map(x => {
-    const cur = ST[x.key]?.v || "";
-    const subTxt = x.shared_yes > 0 ? `Taste match (${x.shared_yes} YES co-stars) · Watched: ${(x.titles || []).join(", ")}` : `Watched: ${(x.titles || []).join(", ")}`;
-    return `<div class="card"><img src="${esc(x.img || '')}" alt=""><div class="meta"><h3>${esc(x.name)} (${x.title_count || 1} titles)</h3>` +
-      `<div class="sub">${esc(subTxt)}</div><div class="btns">` +
-      `<button class="y" data-k="${esc(x.key)}" onclick="vote(this.dataset.k,'yes')">${cur === 'yes' ? '[YES]' : 'YES'}</button>` +
-      `<button class="n" data-k="${esc(x.key)}" onclick="vote(this.dataset.k,'no')">${cur === 'no' ? '[NO]' : 'NO'}</button>` +
-      `<button class="s" data-k="${esc(x.key)}" onclick="vote(this.dataset.k,'skip')">${cur === 'skip' ? '[Skip]' : 'Skip'}</button>` +
-      `</div></div></div>`;
+  listEl.innerHTML = slice.map(x => {
+    const v = ST[x.key] ? ST[x.key].v : "";
+    const ini = (x.name || "?").split(" ").map(p => p[0]).slice(0, 2).join("").toUpperCase();
+    const imgHtml = x.img
+      ? `<img class="ava" loading="lazy" src="${esc(x.img)}" alt="" onerror="this.outerHTML='<div class=noimg>${esc(ini)}</div>'">`
+      : `<div class="noimg">${esc(ini)}</div>`;
+    return `<div class="card ${v?"v-"+v:""}">
+      ${imgHtml}
+      <div class="info">
+        <div class="nm">${esc(x.name)}</div>
+        <div class="sub">${esc(x.title || "")}</div>
+        <div class="meta">${esc(x.titles || "")}</div>
+      </div>
+      <div class="acts">
+        <button class="y ${v==="yes"?"on":""}" data-k="${esc(x.key)}" data-v="yes">YES</button>
+        <button class="n ${v==="no"?"on":""}" data-k="${esc(x.key)}" data-v="no">NO</button>
+        <button class="s ${v==="skip"?"on":""}" data-k="${esc(x.key)}" data-v="skip">Skip</button>
+      </div>
+    </div>`;
   }).join("");
 }
 
-document.getElementById("tabs").addEventListener("click", e => { const b = e.target.closest("button[data-tab]"); if (b) { CUR = b.dataset.tab; render(); } });
-fetch("actor_data.json").then(r => r.json()).then(async d => {
-  DATA = d.stages; LABELS = d.labels;
-  Object.values(DATA).flat().forEach(x => { ITEM_MAP[x.key] = x; });
-  await pullCloudState(localStorage.getItem("gh_actor_pat") || "");
+function utf8ToB64(str) {
+  return btoa(unescape(encodeURIComponent(str)));
+}
+
+function b64ToUtf8(b64) {
+  return decodeURIComponent(escape(atob(b64.replace(/\s+/g, ""))));
+}
+
+async function pullCloudState(pat) {
+  try {
+    const headers = { "Accept": "application/vnd.github+json" };
+    if (pat) headers["Authorization"] = `Bearer ${pat}`;
+    const url = `${GH_API}?ref=main&t=${Date.now()}`;
+    const res = await fetch(url, { headers, cache: "no-store" });
+    if (!res.ok) return;
+    const j = await res.json();
+    const parsed = JSON.parse(b64ToUtf8(j.content));
+    let changed = false;
+    if (parsed && parsed.full_state) {
+      for (const [k, v] of Object.entries(parsed.full_state)) {
+        if (!ST[k] && v && v.v) {
+          ST[k] = { v: v.v, name: v.name || "", tid: v.tid || null };
+          if (v.note) ST[k].note = v.note;
+          changed = true;
+        }
+      }
+    }
+    if (parsed && Array.isArray(parsed.new_watches)) {
+      NEW_WATCHES = parsed.new_watches;
+    }
+    if (parsed && Array.isArray(parsed.reconsider)) {
+      RECONSIDER = parsed.reconsider;
+    }
+    rebuildIndex();
+    if (changed) await idbSet("actor_st", ST);
+  } catch (e) {
+    console.warn("Cloud pull skipped:", e);
+  }
+}
+
+async function syncGitHub() {
+  let pat = localStorage.getItem("actor_gh_pat") || "";
+  if (!pat) {
+    document.getElementById("patModal").classList.add("open");
+    return;
+  }
+  const btn = document.getElementById("syncBtn");
+  const orig = btn.innerHTML;
+  btn.textContent = "Syncing...";
+  try {
+    const getRes = await fetch(`${GH_API}?ref=main&t=${Date.now()}`, {
+      headers: { "Authorization": `Bearer ${pat}`, "Accept": "application/vnd.github+json" },
+      cache: "no-store"
+    });
+    let sha = null;
+    if (getRes.ok) {
+      const j = await getRes.json();
+      sha = j.sha;
+      try {
+        const remote = JSON.parse(b64ToUtf8(j.content));
+        if (remote && Array.isArray(remote.new_watches)) {
+          NEW_WATCHES = remote.new_watches.filter(x => !ST[x.key]);
+        }
+        if (remote && Array.isArray(remote.reconsider)) {
+          RECONSIDER = remote.reconsider.filter(x => !ST[x.key] || ST[x.key].v !== "yes");
+        }
+      } catch (e) {}
+    } else if (getRes.status !== 404) {
+      throw new Error(`GitHub GET failed (${getRes.status})`);
+    }
+    const approved = Object.entries(ST)
+      .filter(([, v]) => v && v.v === "yes")
+      .map(([k, v]) => ({ key: k, name: v.name, tid: v.tid || null }));
+    const payload = {
+      updated_at: new Date().toISOString(),
+      yes_count: approved.length,
+      approved_yes: approved,
+      new_watches: NEW_WATCHES,
+      reconsider: RECONSIDER,
+      full_state: ST
+    };
+    const body = {
+      message: `Sync actor picker (${approved.length} YES)`,
+      content: utf8ToB64(JSON.stringify(payload, null, 2)),
+      branch: "main"
+    };
+    if (sha) body.sha = sha;
+    const putRes = await fetch(GH_API, {
+      method: "PUT",
+      headers: {
+        "Authorization": `Bearer ${pat}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(body)
+    });
+    if (!putRes.ok) throw new Error(`GitHub PUT failed (${putRes.status})`);
+    rebuildIndex();
+    render();
+    alert(`Synced ${approved.length} approved YES actors to GitHub.`);
+  } catch (e) {
+    alert("Sync failed: " + e.message);
+  } finally {
+    btn.innerHTML = orig;
+  }
+}
+
+document.getElementById("tabs").addEventListener("click", e => {
+  const b = e.target.closest(".tab");
+  if (!b) return;
+  CUR = b.dataset.tab;
   render();
 });
-</script></body></html>
+
+document.getElementById("list").addEventListener("click", e => {
+  const b = e.target.closest("button[data-k][data-v]");
+  if (!b) return;
+  e.preventDefault();
+  vote(b.dataset.k, b.dataset.v);
+});
+
+document.getElementById("q").addEventListener("input", () => render());
+
+document.getElementById("fltBtn").addEventListener("click", e => {
+  ONLY_UNDECIDED = !ONLY_UNDECIDED;
+  e.target.textContent = ONLY_UNDECIDED ? "Undecided" : "All";
+  render();
+});
+
+document.getElementById("bulkNoBtn").addEventListener("click", () => {
+  if (CUR === "review" || CUR === "yes") return;
+  const rem = (STAGE_ITEMS[CUR] || []).filter(x => !ST[x.key]);
+  if (!rem.length) return alert("No undecided actors left in this tab.");
+  if (!confirm(`Mark all ${rem.length} remaining undecided actors in this tab as NO?`)) return;
+  for (const x of rem) ST[x.key] = { v: "no", name: x.name, tid: x.tid || null };
+  save();
+});
+
+document.getElementById("addBtn").addEventListener("click", () => {
+  document.getElementById("addName").value = "";
+  document.getElementById("addNote").value = "";
+  document.getElementById("tmdbHits").innerHTML = "";
+  document.getElementById("addModal").classList.add("open");
+});
+document.getElementById("closeAddBtn").addEventListener("click", () => document.getElementById("addModal").classList.remove("open"));
+document.getElementById("saveAddBtn").addEventListener("click", () => {
+  const name = document.getElementById("addName").value.trim();
+  const note = document.getElementById("addNote").value.trim();
+  if (!name) return;
+  const k = "manual:" + name.toLowerCase().replace(/[^a-z0-9]+/g, "_");
+  ST[k] = { v: "yes", name, tid: null, note };
+  rebuildIndex();
+  save();
+  document.getElementById("addModal").classList.remove("open");
+});
+
+document.getElementById("searchTmdbBtn").addEventListener("click", async () => {
+  const q = document.getElementById("addName").value.trim();
+  if (!q) return;
+  let tmdbKey = localStorage.getItem("actor_tmdb_key") || "";
+  if (!tmdbKey) {
+    tmdbKey = (prompt("Enter your TMDB API Key (saved locally on this device):") || "").trim();
+    if (!tmdbKey) return;
+    localStorage.setItem("actor_tmdb_key", tmdbKey);
+  }
+  const hitsEl = document.getElementById("tmdbHits");
+  hitsEl.innerHTML = "<div style='color:var(--mut);font-size:12px;'>Searching TMDB...</div>";
+  try {
+    const r = await fetch(`${TMDB_SEARCH_API}?api_key=${encodeURIComponent(tmdbKey)}&query=${encodeURIComponent(q)}`);
+    const j = await r.json();
+    const res = (j.results || []).slice(0, 6);
+    hitsEl.innerHTML = res.map(p => {
+      const kf = (p.known_for || []).map(m => m.title || m.name).filter(Boolean).slice(0, 2).join(", ");
+      return `<div class="card" style="margin-bottom:6px;padding:6px;">
+        <div class="info"><div class="nm" style="font-size:13px;">${esc(p.name)}</div><div class="meta">${esc(kf)}</div></div>
+        <button class="btn pri" data-tid="${p.id}" data-pname="${esc(p.name)}">Pick</button>
+      </div>`;
+    }).join("") || "<div style='color:var(--mut);font-size:12px;'>No TMDB matches.</div>";
+    hitsEl.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+      const tid = Number(b.dataset.tid);
+      const pname = b.dataset.pname;
+      const k = "tid:" + tid;
+      ST[k] = { v: "yes", name: pname, tid, note: document.getElementById("addNote").value.trim() };
+      rebuildIndex();
+      save();
+      document.getElementById("addModal").classList.remove("open");
+    }));
+  } catch (e) {
+    hitsEl.innerHTML = "<div style='color:#fca5a5;font-size:12px;'>TMDB search error.</div>";
+  }
+});
+
+document.getElementById("patBtn").addEventListener("click", () => {
+  document.getElementById("patInput").value = localStorage.getItem("actor_gh_pat") || "";
+  document.getElementById("patModal").classList.add("open");
+});
+document.getElementById("closePatBtn").addEventListener("click", () => document.getElementById("patModal").classList.remove("open"));
+document.getElementById("savePatBtn").addEventListener("click", () => {
+  localStorage.setItem("actor_gh_pat", document.getElementById("patInput").value.trim());
+  document.getElementById("patModal").classList.remove("open");
+});
+document.getElementById("syncBtn").addEventListener("click", syncGitHub);
+document.getElementById("expBtn").addEventListener("click", () => {
+  const approved = Object.entries(ST).filter(([, v]) => v && v.v === "yes").map(([k, v]) => ({ key: k, name: v.name, tid: v.tid || null }));
+  const blob = new Blob([JSON.stringify({ exported_at: new Date().toISOString(), yes_count: approved.length, approved_yes: approved, full_state: ST }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "actor_picker_yes.json";
+  a.click();
+});
+
+(async () => {
+  const savedIdb = await idbGet("actor_st");
+  if (savedIdb && typeof savedIdb === "object") {
+    ST = compactState(savedIdb);
+  } else {
+    try {
+      const legacy = JSON.parse(localStorage.getItem("actor_st") || "{}");
+      ST = compactState(legacy);
+      if (Object.keys(ST).length) await idbSet("actor_st", ST);
+      localStorage.removeItem("actor_st");
+    } catch (e) {}
+  }
+
+  const res = await fetch(`actor_data.json?v=${Date.now()}`, { cache: "no-store" });
+  DATA = await res.json();
+  rebuildIndex();
+  render();
+  const pat = localStorage.getItem("actor_gh_pat") || "";
+  await pullCloudState(pat);
+  render();
+})();
+</script>
+</body>
+</html>
