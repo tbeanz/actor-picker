@@ -264,8 +264,8 @@ function render() {
     const v = ST[x.key] ? ST[x.key].v : "";
     const ini = (x.name || "?").split(" ").map(p => p[0]).slice(0, 2).join("").toUpperCase();
     const imgHtml = x.img ? `<img class="ava" loading="lazy" src="${esc(x.img)}" alt="" onerror="this.outerHTML='<div class=noimg>${esc(ini)}</div>'">` : `<div class="noimg">${esc(ini)}</div>`;
-    const sub = x.role ? `${x.role}${x.titles && x.titles !== x.role ? " · " + x.titles : ""}` : (x.titles || x.title || "");
-    html += `<div class="card ${v?"v-"+v:""}">${imgHtml}<div class="info"><div class="nm">${esc(x.name)}</div><div class="sub">${esc(sub)}</div><div class="meta">${esc(x.titles||x.title||"")}</div></div><div class="acts"><button class="y ${v==="yes"?"on":""}" data-k="${esc(x.key)}" data-v="yes">YES</button><button class="n ${v==="no"?"on":""}" data-k="${esc(x.key)}" data-v="no">NO</button></div></div>`;
+    const sub = x.role ? x.role : (x.titles || x.title || ""); const also = (x.titles && x.titles.includes(",")) ? `Also in: ${x.titles}` : (!x.role ? "" : (x.titles && x.titles !== x.group_title ? x.titles : ""));
+    html += `<div class="card ${v?"v-"+v:""}">${imgHtml}<div class="info"><div class="nm">${esc(x.name)}</div><div class="sub">${esc(sub)}</div>${also ? `<div class="meta">${esc(also)}</div>` : ""}</div><div class="acts"><button class="y ${v==="yes"?"on":""}" data-k="${esc(x.key)}" data-v="yes">YES</button><button class="n ${v==="no"?"on":""}" data-k="${esc(x.key)}" data-v="no">NO</button></div></div>`;
   }
   listEl.innerHTML = html;
 }
