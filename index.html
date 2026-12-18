@@ -11,18 +11,18 @@
 <style>
   :root {
     --bg:#0d1017; --card:#161b26; --card2:#1e2534; --txt:#f1f5f9;
-    --mut:#94a3b8; --acc:#38bdf8; --yes:#22c55e; --no:#ef4444;
-    --skip:#f59e0b; --bdr:#283144;
+    --mut:#94a3b8; --acc:#38bdf8; --yes:#22c55e; --no:#ef4444; --bdr:#283144;
   }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   body {
-    margin:0; background:var(--bg); color:var(--txt); padding-bottom:84px;
+    margin:0; background:var(--bg); color:var(--txt);
+    padding-bottom:calc(82px + env(safe-area-inset-bottom));
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
   }
   header {
-    position:sticky; top:0; z-index:20; background:rgba(13,16,23,.95);
+    position:sticky; top:0; z-index:20; background:rgba(13,16,23,.96);
     backdrop-filter:blur(10px); border-bottom:1px solid var(--bdr);
-    padding:10px 12px 8px;
+    padding:calc(12px + env(safe-area-inset-top)) 12px 8px;
   }
   .top { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; }
   h1 { margin:0; font-size:17px; font-weight:700; letter-spacing:-.2px; }
@@ -40,7 +40,7 @@
     font-size:12px; font-weight:600; white-space:nowrap;
   }
   .tab.on { background:var(--acc); color:#06121e; border-color:var(--acc); }
-  .bar { display:flex; gap:6px; margin-top:6px; }
+  .bar { display:flex; gap:6px; margin-top:6px; align-items:center; }
   input[type="search"] {
     flex:1; min-width:0; background:var(--card); border:1px solid var(--bdr);
     color:var(--txt); border-radius:10px; padding:8px 10px; font-size:14px;
@@ -51,15 +51,22 @@
     border-radius:10px; padding:7px 10px; font-size:12px; font-weight:600;
     white-space:nowrap;
   }
+  .btn:disabled { opacity:.45; cursor:default; }
   .btn.pri { background:var(--acc); color:#06121e; border-color:var(--acc); }
   main { padding:10px 12px; display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:10px; }
+  .grp {
+    grid-column:1/-1; margin:8px 0 2px; padding:6px 10px; border-radius:10px;
+    background:var(--card2); border-left:3px solid var(--acc);
+    font-size:13px; font-weight:700; color:var(--txt);
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .grp span { font-size:11px; font-weight:600; color:var(--mut); }
   .card {
     display:flex; gap:10px; background:var(--card); border:1px solid var(--bdr);
     border-radius:14px; padding:9px; align-items:center;
   }
   .card.v-yes { border-color:rgba(34,197,94,.55); background:linear-gradient(180deg,rgba(34,197,94,.10),var(--card)); }
-  .card.v-no { border-color:rgba(239,68,68,.40); opacity:.78; }
-  .card.v-skip { border-color:rgba(245,158,11,.45); }
+  .card.v-no { border-color:rgba(239,68,68,.40); opacity:.85; }
   .ava { width:64px; height:84px; border-radius:10px; object-fit:cover; background:var(--card2); flex:0 0 auto; }
   .noimg {
     width:64px; height:84px; border-radius:10px; background:var(--card2);
@@ -73,14 +80,13 @@
     font-size:11px; color:var(--mut); line-height:1.3;
     display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
   }
-  .acts { display:flex; flex-direction:column; gap:5px; flex:0 0 auto; }
+  .acts { display:flex; flex-direction:column; gap:6px; flex:0 0 auto; }
   .acts button {
-    width:60px; padding:6px 0; border-radius:8px; border:1px solid var(--bdr);
+    width:62px; padding:7px 0; border-radius:8px; border:1px solid var(--bdr);
     background:var(--card2); color:var(--txt); font-size:12px; font-weight:700;
   }
   .acts button.y.on, .acts button.y:active { background:var(--yes); color:#052e16; border-color:var(--yes); }
   .acts button.n.on, .acts button.n:active { background:var(--no); color:#fff; border-color:var(--no); }
-  .acts button.s.on, .acts button.s:active { background:var(--skip); color:#1f1300; border-color:var(--skip); }
   .foot {
     position:fixed; bottom:0; left:0; right:0; z-index:20;
     background:rgba(13,16,23,.96); border-top:1px solid var(--bdr);
@@ -115,30 +121,15 @@
   <div class="tabs" id="tabs"></div>
   <div class="bar">
     <input type="search" id="q" placeholder="Search actor or title..." />
-    <button class="btn" id="fltBtn">Undecided</button>
-    <button class="btn" id="bulkNoBtn" title="Mark remaining undecided as NO">Mark Rest NO</button>
-    <button class="btn pri" id="addBtn">+ Add</button>
+    <button class="btn" id="undoBtn" disabled>Undo</button>
+    <button class="btn" id="bulkNoBtn">Mark Rest NO</button>
   </div>
 </header>
 <main id="list"></main>
 <div class="foot">
   <button class="btn" id="patBtn">GitHub Token</button>
-  <button class="btn pri" id="syncBtn">Sync (<span id="yesCnt">0</span> YES)</button>
+  <button class="btn pri" id="syncBtn">Sync</button>
   <button class="btn" id="expBtn">Export JSON</button>
-</div>
-<div class="modal" id="addModal">
-  <div class="box">
-    <h2>Add Actor Manually</h2>
-    <p>Search TMDB or add an actor name directly to your YES list.</p>
-    <input type="text" id="addName" placeholder="Actor full name (e.g. Cillian Murphy)" />
-    <input type="text" id="addNote" placeholder="Optional note / movie (e.g. Oppenheimer)" />
-    <div id="tmdbHits" style="max-height:180px;overflow-y:auto;margin-bottom:8px;"></div>
-    <div class="row">
-      <button class="btn" id="searchTmdbBtn">Search TMDB</button>
-      <button class="btn" id="closeAddBtn">Cancel</button>
-      <button class="btn pri" id="saveAddBtn">Save YES</button>
-    </div>
-  </div>
 </div>
 <div class="modal" id="patModal">
   <div class="box">
@@ -155,13 +146,10 @@
 const REPO = "tbeanz/actor-picker";
 const STATE_PATH = "actor_state.json";
 const GH_API = ["https://","api.","github.com","/repos/",REPO,"/contents/",STATE_PATH].join("");
-const TMDB_API = ["https://","api.","themoviedb.org","/3/search/person"].join("");
-const TMDB_IMG = ["https://","image.","tmdb.org","/t/p/w185"].join("");
 const DB_NAME = "actor_picker_idb";
 const STORE_NAME = "kv";
-let DATA = null, ST = {}, IMG_MAP = {}, NEW_WATCHES = [], RECONSIDER = [];
-let CUR = "0", ONLY_UNDECIDED = true, ALL_ITEMS = [], BY_KEY = {};
-let STAGE_LABELS = {}, STAGE_ITEMS = {};
+let DATA = null, ST = {}, NO_BY_TITLE = {}, NEW_WATCHES = [], RECONSIDER = [];
+let CUR = "", ALL_ITEMS = [], BY_KEY = {}, LAST_UNDO = null, DIRTY = 0, CUR_BUILD = "";
 
 function showErr(msg) {
   const el = document.getElementById("err");
@@ -174,9 +162,7 @@ function openIDB() {
     if (!window.indexedDB) return rej(new Error("IndexedDB unavailable"));
     const req = indexedDB.open(DB_NAME, 1);
     req.onupgradeneeded = () => {
-      if (!req.result.objectStoreNames.contains(STORE_NAME)) {
-        req.result.createObjectStore(STORE_NAME);
-      }
+      if (!req.result.objectStoreNames.contains(STORE_NAME)) req.result.createObjectStore(STORE_NAME);
     };
     req.onsuccess = () => res(req.result);
     req.onerror = () => rej(req.error || new Error("IndexedDB error"));
@@ -201,277 +187,141 @@ async function idbSet(k, v) {
       tx.oncomplete = () => res();
       tx.onerror = () => rej(tx.error);
     });
-  } catch (e) { showErr("Local cache warning: " + (e && e.message ? e.message : e)); }
+  } catch (e) {}
 }
-function compactState(raw) {
-  const out = {};
-  if (!raw || typeof raw !== "object") return out;
-  for (const [k, v] of Object.entries(raw)) {
-    if (!v || !v.v) continue;
-    if (v.img) IMG_MAP[k] = v.img;
-    out[k] = { v: v.v, name: v.name || "", tid: v.tid || null };
-    if (v.note) out[k].note = v.note;
-  }
-  return out;
+function persistLocal() {
+  const snap = { build_id: CUR_BUILD, st: ST, no_by_title: NO_BY_TITLE, new_watches: NEW_WATCHES, reconsider: RECONSIDER, dirty: DIRTY };
+  idbSet("actor_v4", snap);
+  try { localStorage.setItem("actor_v4_bak", JSON.stringify(snap)); } catch (e) {}
+  render();
 }
-function save() { idbSet("actor_st", ST); render(); }
 function esc(s) {
   const m = { "&":"&amp;", "<":"&lt;", ">":"&gt;", "\"":"&quot;", "'":"&#39;" };
   return String(s || "").replace(/[&<>"']/g, ch => m[ch]);
 }
-function vote(key, val) {
-  const it = BY_KEY[key];
-  if (!it) return;
-  if (ST[key] && ST[key].v === val) {
-    delete ST[key];
-  } else {
-    ST[key] = { v: val, name: it.name, tid: it.tid || null };
-    if (it.note) ST[key].note = it.note;
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+function snapshotUndo() {
+  LAST_UNDO = { st: clone(ST), no_by_title: clone(NO_BY_TITLE), new_watches: clone(NEW_WATCHES), reconsider: clone(RECONSIDER), dirty: DIRTY, cur: CUR };
+  document.getElementById("undoBtn").disabled = false;
+}
+function applyVoteToList(items, val) {
+  if (!items.length) return;
+  snapshotUndo();
+  const nowIso = new Date().toISOString();
+  const keys = new Set(items.map(x => x.key));
+  for (const it of items) {
+    ST[it.key] = { v: val, name: it.name, tid: it.tid || null, img: it.img || "", role: it.role || "", titles: it.titles || it.title || "", at: nowIso };
+    if (val === "no" && it.title_key) {
+      if (!NO_BY_TITLE[it.key]) NO_BY_TITLE[it.key] = {};
+      NO_BY_TITLE[it.key][it.title_key] = nowIso;
+    }
+    DIRTY++;
   }
-  showErr("");
-  save();
+  NEW_WATCHES = NEW_WATCHES.filter(x => !keys.has(x.key));
+  RECONSIDER = RECONSIDER.filter(x => !keys.has(x.key));
+  rebuildIndex();
+  persistLocal();
 }
 function rebuildIndex() {
-  ALL_ITEMS = []; BY_KEY = {}; STAGE_LABELS = {}; STAGE_ITEMS = {};
-  if (DATA && DATA.labels) {
-    for (const [k, lbl] of Object.entries(DATA.labels)) {
-      STAGE_LABELS[k] = lbl;
-      STAGE_ITEMS[k] = (DATA.stages && DATA.stages[k]) ? [...DATA.stages[k]] : [];
-    }
-  }
-  STAGE_LABELS["0"] = "1: New to Me (" + NEW_WATCHES.length + ")";
-  STAGE_ITEMS["0"] = [...NEW_WATCHES];
-  STAGE_LABELS["1"] = "2: Reconsider (" + RECONSIDER.length + ")";
-  STAGE_ITEMS["1"] = [...RECONSIDER];
-  const seen = new Set();
-  for (const arr of Object.values(STAGE_ITEMS)) {
-    for (const x of arr) {
-      if (!x || !x.key) continue;
-      if (!x.img && IMG_MAP[x.key]) x.img = IMG_MAP[x.key];
-      if (x.img) IMG_MAP[x.key] = x.img;
-      BY_KEY[x.key] = x;
-      if (!seen.has(x.key)) { seen.add(x.key); ALL_ITEMS.push(x); }
-    }
-  }
+  ALL_ITEMS = []; BY_KEY = {};
+  const add = arr => { for (const x of (arr || [])) { if (!x || !x.key) continue; BY_KEY[x.key] = x; if (!ALL_ITEMS.some(y => y.key === x.key)) ALL_ITEMS.push(x); } };
+  add(NEW_WATCHES); add(RECONSIDER);
+  for (const t of ((DATA && DATA.tabs) || [])) add(t.items);
   for (const [k, v] of Object.entries(ST)) {
-    if (!BY_KEY[k]) {
-      const c = {
-        key: k, name: v.name || k, tid: v.tid || null, img: IMG_MAP[k] || "",
-        title: v.note || "Approved / Saved", titles: v.note || "", note: v.note || ""
-      };
-      BY_KEY[k] = c; ALL_ITEMS.push(c);
-    }
+    if (!BY_KEY[k]) { const c = { key: k, name: v.name || k, tid: v.tid || null, img: v.img || "", role: v.role || "", title: v.titles || "", titles: v.titles || "" }; BY_KEY[k] = c; ALL_ITEMS.push(c); }
   }
 }
-function renderTabs() {
-  const tEl = document.getElementById("tabs");
-  const keys = Object.keys(STAGE_LABELS).sort((a, b) => Number(a) - Number(b));
-  let html = keys.map(k => {
-    const items = STAGE_ITEMS[k] || [];
-    const rem = k === "1"
-      ? items.filter(x => !ST[x.key] || ST[x.key].v === "no").length
-      : items.filter(x => !ST[x.key]).length;
-    const base = STAGE_LABELS[k].replace(/\s*\(\d+\)\s*$/, "");
-    const suf = (k === "0" || k === "1") ? ` (${rem})` : ` (${rem}/${items.length})`;
-    return `<button class="tab ${CUR===k?"on":""}" data-tab="${k}">${esc(base)}${suf}</button>`;
-  }).join("");
-  const rev = ALL_ITEMS.filter(x => ST[x.key] && (ST[x.key].v==="no" || ST[x.key].v==="skip")).length;
-  html += `<button class="tab ${CUR==="review"?"on":""}" data-tab="review">Review: NO/Skip (${rev})</button>`;
-  html += `<button class="tab ${CUR==="yes"?"on":""}" data-tab="yes">Approved YES</button>`;
-  tEl.innerHTML = html;
-}
-function getPool() {
-  const q = document.getElementById("q").value.trim().toLowerCase();
-  let pool = q ? ALL_ITEMS
-    : (CUR === "review" ? ALL_ITEMS.filter(x => ST[x.key] && (ST[x.key].v==="no" || ST[x.key].v==="skip"))
-    : (CUR === "yes" ? ALL_ITEMS.filter(x => ST[x.key] && ST[x.key].v==="yes")
-    : (STAGE_ITEMS[CUR] || [])));
-  return pool.filter(x => {
-    const curV = ST[x.key] ? ST[x.key].v : null;
-    if (!q && CUR !== "review" && CUR !== "yes" && ONLY_UNDECIDED) {
-      if (CUR === "1") { if (curV && curV !== "no") return false; }
-      else if (curV) return false;
-    }
-    if (q && !`${x.name} ${x.title||""} ${x.titles||""}`.toLowerCase().includes(q)) return false;
-    return true;
-  });
+function getTabs() {
+  const out = [];
+  if (NEW_WATCHES.length) out.push({ id: "new", label: `New (${NEW_WATCHES.length})`, items: NEW_WATCHES });
+  if (RECONSIDER.length) out.push({ id: "rec", label: `Reconsider (${RECONSIDER.length})`, items: RECONSIDER });
+  for (const t of ((DATA && DATA.tabs) || [])) {
+    const rem = (t.items || []).filter(x => !ST[x.key]);
+    if (rem.length) out.push({ id: String(t.id), label: `${t.label} (${rem.length})`, items: rem });
+  }
+  const noList = ALL_ITEMS.filter(x => ST[x.key] && ST[x.key].v === "no");
+  out.push({ id: "no", label: `NO (${noList.length})`, items: noList });
+  return out;
 }
 function render() {
-  renderTabs();
+  const tabs = getTabs();
+  if (!tabs.some(t => t.id === CUR)) CUR = tabs[0].id;
+  document.getElementById("tabs").innerHTML = tabs.map(t => `<button class="tab ${CUR===t.id?"on":""}" data-tab="${esc(t.id)}">${esc(t.label)}</button>`).join("");
   const yesTot = Object.values(ST).filter(v => v && v.v === "yes").length;
-  const dec = Object.keys(ST).length;
-  const yc = document.getElementById("yesCnt");
-  if (yc) yc.textContent = yesTot;
-  document.getElementById("stat").innerHTML = `<b>${yesTot}</b> YES · <b>${dec}</b> Decided`;
-  const slice = getPool().slice(0, 250);
+  const noTot = Object.values(ST).filter(v => v && v.v === "no").length;
+  document.getElementById("stat").innerHTML = `<b>${yesTot}</b> YES · <b>${noTot}</b> NO`;
+  document.getElementById("syncBtn").textContent = DIRTY > 0 ? `Sync (${DIRTY})` : "Sync";
+  document.getElementById("bulkNoBtn").disabled = (CUR === "no");
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const active = tabs.find(t => t.id === CUR) || tabs[0];
+  let pool = q ? ALL_ITEMS.filter(x => `${x.name} ${x.role||""} ${x.title||""} ${x.titles||""}`.toLowerCase().includes(q)) : active.items;
   const listEl = document.getElementById("list");
-  if (!slice.length) {
-    listEl.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--mut);padding:32px 12px;">No actors match this filter.</div>`;
-    return;
-  }
-  listEl.innerHTML = slice.map(x => {
+  if (!pool.length) { listEl.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--mut);padding:32px 12px;">Nothing to review here.</div>`; return; }
+  let lastGrp = null, html = "";
+  for (const x of pool) {
+    const grp = (!q && CUR !== "no") ? (x.group_title || x.title || "") : "";
+    if (grp && grp !== lastGrp) { lastGrp = grp; html += `<div class="grp">${esc(grp)}<span>${esc(x.watched_label||"")}</span></div>`; }
     const v = ST[x.key] ? ST[x.key].v : "";
     const ini = (x.name || "?").split(" ").map(p => p[0]).slice(0, 2).join("").toUpperCase();
-    const imgHtml = x.img
-      ? `<img class="ava" loading="lazy" src="${esc(x.img)}" alt="" onerror="this.outerHTML='<div class=noimg>${esc(ini)}</div>'">`
-      : `<div class="noimg">${esc(ini)}</div>`;
-    return `<div class="card ${v?"v-"+v:""}">${imgHtml}<div class="info"><div class="nm">${esc(x.name)}</div><div class="sub">${esc(x.title||"")}</div><div class="meta">${esc(x.titles||"")}</div></div><div class="acts"><button class="y ${v==="yes"?"on":""}" data-k="${esc(x.key)}" data-v="yes">YES</button><button class="n ${v==="no"?"on":""}" data-k="${esc(x.key)}" data-v="no">NO</button><button class="s ${v==="skip"?"on":""}" data-k="${esc(x.key)}" data-v="skip">Skip</button></div></div>`;
-  }).join("");
-}
-function utf8ToB64(s) { return btoa(unescape(encodeURIComponent(s))); }
-function b64ToUtf8(b) { return decodeURIComponent(escape(atob(b.replace(/\s+/g, "")))); }
-async function pullCloudState(pat) {
-  try {
-    const h = { "Accept": "application/vnd.github+json" };
-    if (pat) h["Authorization"] = `Bearer ${pat}`;
-    const res = await fetch(`${GH_API}?ref=main&t=${Date.now()}`, { headers: h, cache: "no-store" });
-    if (!res.ok) return;
-    const j = await res.json();
-    const p = JSON.parse(b64ToUtf8(j.content));
-    let chg = false;
-    if (p && p.full_state) {
-      for (const [k, v] of Object.entries(p.full_state)) {
-        if (!v || !v.v) continue;
-        if (v.img) IMG_MAP[k] = v.img;
-        if (!ST[k]) {
-          ST[k] = { v: v.v, name: v.name || "", tid: v.tid || null };
-          if (v.note) ST[k].note = v.note;
-          chg = true;
-        }
-      }
-    }
-    if (p && Array.isArray(p.new_watches)) NEW_WATCHES = p.new_watches;
-    if (p && Array.isArray(p.reconsider)) RECONSIDER = p.reconsider;
-    rebuildIndex();
-    if (chg) await idbSet("actor_st", ST);
-  } catch (e) {}
-}
-async function syncGitHub() {
-  const pat = localStorage.getItem("actor_gh_pat") || "";
-  if (!pat) { document.getElementById("patModal").classList.add("open"); return; }
-  const btn = document.getElementById("syncBtn");
-  const orig = btn.innerHTML;
-  btn.textContent = "Syncing...";
-  try {
-    const gr = await fetch(`${GH_API}?ref=main&t=${Date.now()}`, {
-      headers: { "Authorization": `Bearer ${pat}`, "Accept": "application/vnd.github+json" }, cache: "no-store"
-    });
-    let sha = null;
-    if (gr.ok) {
-      const j = await gr.json(); sha = j.sha;
-      const rem = JSON.parse(b64ToUtf8(j.content));
-      if (rem && Array.isArray(rem.new_watches)) NEW_WATCHES = rem.new_watches.filter(x => !ST[x.key]);
-      if (rem && Array.isArray(rem.reconsider)) RECONSIDER = rem.reconsider.filter(x => !ST[x.key] || ST[x.key].v !== "yes");
-    }
-    const app = Object.entries(ST).filter(([,v]) => v && v.v === "yes")
-      .map(([k,v]) => ({ key: k, name: v.name, tid: v.tid || null }));
-    const pay = { updated_at: new Date().toISOString(), yes_count: app.length, approved_yes: app, new_watches: NEW_WATCHES, reconsider: RECONSIDER, full_state: ST };
-    const body = { message: `Sync actor picker (${app.length} YES)`, content: utf8ToB64(JSON.stringify(pay, null, 2)), branch: "main" };
-    if (sha) body.sha = sha;
-    const pr = await fetch(GH_API, {
-      method: "PUT", headers: { "Authorization": `Bearer ${pat}`, "Accept": "application/vnd.github+json", "Content-Type": "application/json" },
-      body: JSON.stringify(body)
-    });
-    if (!pr.ok) throw new Error(`GitHub PUT failed (${pr.status})`);
-    btn.innerHTML = orig; rebuildIndex(); render();
-    alert(`Synced ${app.length} approved YES actors to GitHub.`);
-  } catch (e) { btn.innerHTML = orig; alert("Sync failed: " + e.message); }
-}
-document.getElementById("tabs").addEventListener("click", e => {
-  const b = e.target.closest(".tab");
-  if (!b) return;
-  CUR = b.dataset.tab;
-  render();
-});
-document.getElementById("list").addEventListener("click", e => {
-  const b = e.target.closest("button[data-k][data-v]");
-  if (!b) return;
-  e.preventDefault();
-  vote(b.dataset.k, b.dataset.v);
-});
-document.getElementById("q").addEventListener("input", () => render());
-document.getElementById("fltBtn").addEventListener("click", e => {
-  ONLY_UNDECIDED = !ONLY_UNDECIDED;
-  e.target.textContent = ONLY_UNDECIDED ? "Undecided" : "All";
-  render();
-});
-document.getElementById("bulkNoBtn").addEventListener("click", () => {
-  if (CUR === "review" || CUR === "yes" || CUR === "1") return;
-  const rem = (STAGE_ITEMS[CUR] || []).filter(x => !ST[x.key]);
-  if (!rem.length) return alert("No undecided actors left in this tab.");
-  if (!confirm(`Mark all ${rem.length} remaining undecided as NO?`)) return;
-  for (const x of rem) ST[x.key] = { v: "no", name: x.name, tid: x.tid || null };
-  save();
-});
-document.getElementById("addBtn").addEventListener("click", () => {
-  document.getElementById("addName").value = "";
-  document.getElementById("addNote").value = "";
-  document.getElementById("tmdbHits").innerHTML = "";
-  document.getElementById("addModal").classList.add("open");
-});
-document.getElementById("closeAddBtn").addEventListener("click", () => document.getElementById("addModal").classList.remove("open"));
-document.getElementById("saveAddBtn").addEventListener("click", () => {
-  const name = document.getElementById("addName").value.trim();
-  const note = document.getElementById("addNote").value.trim();
-  if (!name) return;
-  const k = name.toLowerCase();
-  ST[k] = { v: "yes", name, tid: null, note };
-  rebuildIndex(); save();
-  document.getElementById("addModal").classList.remove("open");
-});
-document.getElementById("searchTmdbBtn").addEventListener("click", async () => {
-  const q = document.getElementById("addName").value.trim();
-  if (!q) return;
-  let tk = localStorage.getItem("actor_tmdb_key") || "";
-  if (!tk) {
-    tk = (prompt("Enter TMDB API Key (saved locally on this device):") || "").trim();
-    if (!tk) return;
-    localStorage.setItem("actor_tmdb_key", tk);
+    const imgHtml = x.img ? `<img class="ava" loading="lazy" src="${esc(x.img)}" alt="" onerror="this.outerHTML='<div class=noimg>${esc(ini)}</div>'">` : `<div class="noimg">${esc(ini)}</div>`;
+    const sub = x.role ? `${x.role}${x.titles && x.titles !== x.role ? " · " + x.titles : ""}` : (x.titles || x.title || "");
+    html += `<div class="card ${v?"v-"+v:""}">${imgHtml}<div class="info"><div class="nm">${esc(x.name)}</div><div class="sub">${esc(sub)}</div><div class="meta">${esc(x.titles||x.title||"")}</div></div><div class="acts"><button class="y ${v==="yes"?"on":""}" data-k="${esc(x.key)}" data-v="yes">YES</button><button class="n ${v==="no"?"on":""}" data-k="${esc(x.key)}" data-v="no">NO</button></div></div>`;
   }
-  const hEl = document.getElementById("tmdbHits");
-  hEl.innerHTML = "<div style='color:var(--mut);font-size:12px;'>Searching...</div>";
+  listEl.innerHTML = html;
+}
+const utf8ToB64 = s => btoa(unescape(encodeURIComponent(s)));
+const b64ToUtf8 = b => decodeURIComponent(escape(atob(b.replace(/\s+/g, ""))));
+async function getPat() { let p = localStorage.getItem("actor_gh_pat") || ""; if (!p) { p = (await idbGet("actor_gh_pat")) || ""; if (p) localStorage.setItem("actor_gh_pat", p); } return p; }
+async function syncGitHub() {
+  const pat = await getPat();
+  if (!pat) { document.getElementById("patModal").classList.add("open"); return; }
+  const btn = document.getElementById("syncBtn"); btn.textContent = "Syncing...";
   try {
-    const r = await fetch(`${TMDB_API}?api_key=${encodeURIComponent(tk)}&query=${encodeURIComponent(q)}`);
-    const j = await r.json();
-    const res = (j.results || []).slice(0, 6);
-    hEl.innerHTML = res.map(p => {
-      const kf = (p.known_for || []).map(m => m.title || m.name).filter(Boolean).slice(0, 2).join(", ");
-      const img = p.profile_path ? `${TMDB_IMG}${p.profile_path}` : "";
-      return `<div class="card" style="margin-bottom:6px;padding:6px;"><div class="info"><div class="nm" style="font-size:13px;">${esc(p.name)}</div><div class="meta">${esc(kf)}</div></div><button class="btn pri" data-tid="${p.id}" data-pname="${esc(p.name)}" data-pimg="${esc(img)}">Pick</button></div>`;
-    }).join("") || "<div style='color:var(--mut);font-size:12px;'>No matches.</div>";
-    hEl.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
-      const tid = Number(b.dataset.tid), pname = b.dataset.pname, k = pname.toLowerCase();
-      if (b.dataset.pimg) IMG_MAP[k] = b.dataset.pimg;
-      ST[k] = { v: "yes", name: pname, tid, note: document.getElementById("addNote").value.trim() };
-      rebuildIndex(); save();
-      document.getElementById("addModal").classList.remove("open");
-    }));
-  } catch (e) { hEl.innerHTML = "<div style='color:#fca5a5;font-size:12px;'>TMDB error.</div>"; }
-});
-document.getElementById("patBtn").addEventListener("click", () => {
-  document.getElementById("patInput").value = localStorage.getItem("actor_gh_pat") || "";
-  document.getElementById("patModal").classList.add("open");
-});
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const gr = await fetch(`${GH_API}?ref=main&t=${Date.now()}`, { headers: { "Authorization": `Bearer ${pat}`, "Accept": "application/vnd.github+json" }, cache: "no-store" });
+      let sha = null, rem = {};
+      if (gr.ok) { const j = await gr.json(); sha = j.sha; rem = JSON.parse(b64ToUtf8(j.content)); }
+      const mergedSt = Object.assign({}, rem.full_state || {}, ST);
+      const mergedNoT = Object.assign({}, rem.no_by_title || {});
+      for (const [k, m] of Object.entries(NO_BY_TITLE)) mergedNoT[k] = Object.assign({}, mergedNoT[k] || {}, m);
+      const doneKeys = new Set(Object.keys(ST));
+      NEW_WATCHES = (rem.new_watches || NEW_WATCHES).filter(x => !doneKeys.has(x.key));
+      RECONSIDER = (rem.reconsider || RECONSIDER).filter(x => !doneKeys.has(x.key));
+      const app = Object.entries(mergedSt).filter(([,v]) => v && v.v === "yes").map(([k,v]) => ({ key: k, name: v.name, tid: v.tid || null }));
+      const pay = { build_id: CUR_BUILD, updated_at: new Date().toISOString(), last_journal_cursor: rem.last_journal_cursor || "", yes_count: app.length, approved_yes: app, new_watches: NEW_WATCHES, reconsider: RECONSIDER, no_by_title: mergedNoT, full_state: mergedSt };
+      const body = { message: `Sync actor picker (${app.length} YES)`, content: utf8ToB64(JSON.stringify(pay, null, 2)), branch: "main" };
+      if (sha) body.sha = sha;
+      const pr = await fetch(GH_API, { method: "PUT", headers: { "Authorization": `Bearer ${pat}`, "Accept": "application/vnd.github+json", "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      if (pr.status === 409 && attempt < 2) continue;
+      if (!pr.ok) throw new Error(`GitHub PUT failed (${pr.status})`);
+      ST = mergedSt; NO_BY_TITLE = mergedNoT; DIRTY = 0; showErr(""); rebuildIndex(); persistLocal(); return;
+    }
+  } catch (e) { showErr("Sync failed: " + e.message); render(); }
+}
+document.getElementById("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) { CUR = b.dataset.tab; render(); } });
+document.getElementById("list").addEventListener("click", e => { const b = e.target.closest("button[data-k][data-v]"); if (b && BY_KEY[b.dataset.k]) { e.preventDefault(); applyVoteToList([BY_KEY[b.dataset.k]], b.dataset.v); } });
+document.getElementById("q").addEventListener("input", render);
+document.getElementById("undoBtn").addEventListener("click", () => { if (!LAST_UNDO) return; ({ st: ST, no_by_title: NO_BY_TITLE, new_watches: NEW_WATCHES, reconsider: RECONSIDER, dirty: DIRTY, cur: CUR } = LAST_UNDO); LAST_UNDO = null; document.getElementById("undoBtn").disabled = true; rebuildIndex(); persistLocal(); });
+document.getElementById("bulkNoBtn").addEventListener("click", () => { const act = getTabs().find(t => t.id === CUR); if (act && act.id !== "no" && act.items.length) applyVoteToList(act.items, "no"); });
+document.getElementById("patBtn").addEventListener("click", async () => { document.getElementById("patInput").value = await getPat(); document.getElementById("patModal").classList.add("open"); });
 document.getElementById("closePatBtn").addEventListener("click", () => document.getElementById("patModal").classList.remove("open"));
-document.getElementById("savePatBtn").addEventListener("click", () => {
-  localStorage.setItem("actor_gh_pat", document.getElementById("patInput").value.trim());
-  document.getElementById("patModal").classList.remove("open");
-});
+document.getElementById("savePatBtn").addEventListener("click", () => { const v = document.getElementById("patInput").value.trim(); localStorage.setItem("actor_gh_pat", v); idbSet("actor_gh_pat", v); document.getElementById("patModal").classList.remove("open"); });
 document.getElementById("syncBtn").addEventListener("click", syncGitHub);
-document.getElementById("expBtn").addEventListener("click", () => {
-  const app = Object.entries(ST).filter(([,v]) => v && v.v === "yes").map(([k,v]) => ({ key: k, name: v.name, tid: v.tid || null }));
-  const blob = new Blob([JSON.stringify({ exported_at: new Date().toISOString(), yes_count: app.length, approved_yes: app, full_state: ST }, null, 2)], { type: "application/json" });
-  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "actor_picker_yes.json"; a.click();
-});
+document.getElementById("expBtn").addEventListener("click", () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ exported_at: new Date().toISOString(), full_state: ST, no_by_title: NO_BY_TITLE }, null, 2)], { type: "application/json" })); a.download = "actor_picker_backup.json"; a.click(); });
 (async () => {
   try { localStorage.removeItem("actor_st"); } catch (e) {}
-  const sidb = await idbGet("actor_st");
-  if (sidb && typeof sidb === "object") ST = compactState(sidb);
-  const res = await fetch(`actor_data.json?v=${Date.now()}`, { cache: "no-store" });
-  DATA = await res.json();
-  rebuildIndex(); render();
-  await pullCloudState(localStorage.getItem("actor_gh_pat") || "");
-  render();
+  DATA = await (await fetch(`actor_data.json?v=${Date.now()}`, { cache: "no-store" })).json();
+  CUR_BUILD = DATA.build_id || "";
+  const pat = await getPat();
+  const h = { "Accept": "application/vnd.github+json" }; if (pat) h["Authorization"] = `Bearer ${pat}`;
+  let rem = null;
+  try { const r = await fetch(`${GH_API}?ref=main&t=${Date.now()}`, { headers: h, cache: "no-store" }); if (r.ok) rem = JSON.parse(b64ToUtf8((await r.json()).content)); } catch (e) {}
+  const loc = (await idbGet("actor_v4")) || JSON.parse(localStorage.getItem("actor_v4_bak") || "null");
+  if (loc && loc.build_id === CUR_BUILD) { ST = Object.assign({}, (rem && rem.full_state) || {}, loc.st || {}); NO_BY_TITLE = Object.assign({}, (rem && rem.no_by_title) || {}, loc.no_by_title || {}); DIRTY = loc.dirty || 0; }
+  else if (rem) { ST = rem.full_state || {}; NO_BY_TITLE = rem.no_by_title || {}; DIRTY = 0; }
+  NEW_WATCHES = ((rem && rem.new_watches) || []).filter(x => !ST[x.key]);
+  RECONSIDER = ((rem && rem.reconsider) || []).filter(x => !ST[x.key]);
+  rebuildIndex(); persistLocal();
 })();
 </script>
 </body>
