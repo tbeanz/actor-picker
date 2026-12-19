@@ -1,240 +1,9 @@
 {
   "build_id": "v4_20261218_192747",
-  "updated_at": "2026-12-19T21:49:37.661252+00:00",
+  "updated_at": "2026-12-19T23:45:13.364126+00:00",
   "last_journal_cursor": "2026-12-18T20:08:44.458730+00:00",
-  "yes_count": 46,
-  "approved_yes": [
-    {
-      "key": "tmdb:2436940",
-      "name": "Beatrice Grann\u00f2",
-      "tid": 2436940
-    },
-    {
-      "key": "tmdb:124679",
-      "name": "Sabrina Impacciatore",
-      "tid": 124679
-    },
-    {
-      "key": "tmdb:939337",
-      "name": "Will Sharpe",
-      "tid": 939337
-    },
-    {
-      "key": "tmdb:3153829",
-      "name": "Sam Nivola",
-      "tid": 3153829
-    },
-    {
-      "key": "tmdb:1355967",
-      "name": "Simona Tabasco",
-      "tid": 1355967
-    },
-    {
-      "key": "tmdb:28432",
-      "name": "Max Mauff",
-      "tid": 28432
-    },
-    {
-      "key": "tmdb:85574",
-      "name": "Purab Kohli",
-      "tid": 85574
-    },
-    {
-      "key": "tmdb:220496",
-      "name": "Alfonso Herrera",
-      "tid": 220496
-    },
-    {
-      "key": "tmdb:2035488",
-      "name": "Son Suk-ku",
-      "tid": 2035488
-    },
-    {
-      "key": "tmdb:146750",
-      "name": "George MacKay",
-      "tid": 146750
-    },
-    {
-      "key": "tmdb:1014931",
-      "name": "Freddie Fox",
-      "tid": 1014931
-    },
-    {
-      "key": "tmdb:1196101",
-      "name": "Jessica Gunning",
-      "tid": 1196101
-    },
-    {
-      "key": "tmdb:55469",
-      "name": "Russell Tovey",
-      "tid": 55469
-    },
-    {
-      "key": "tmdb:20220",
-      "name": "Elden Henson",
-      "tid": 20220
-    },
-    {
-      "key": "tmdb:140407",
-      "name": "Ksenia Solo",
-      "tid": 140407
-    },
-    {
-      "key": "tmdb:557840",
-      "name": "Kristen Holden-Ried",
-      "tid": 557840
-    },
-    {
-      "key": "tmdb:1252454",
-      "name": "Paul Amos",
-      "tid": 1252454
-    },
-    {
-      "key": "tmdb:180924",
-      "name": "Inga Cadranel",
-      "tid": 180924
-    },
-    {
-      "key": "tmdb:551734",
-      "name": "Ollie Barbieri ",
-      "tid": 551734
-    },
-    {
-      "key": "tmdb:1221071",
-      "name": "Larissa Wilson",
-      "tid": 1221071
-    },
-    {
-      "key": "tmdb:220234",
-      "name": "Megan Prescott",
-      "tid": 220234
-    },
-    {
-      "key": "tmdb:220236",
-      "name": "Kathryn Prescott",
-      "tid": 220236
-    },
-    {
-      "key": "tmdb:220235",
-      "name": "Lily Loveless",
-      "tid": 220235
-    },
-    {
-      "key": "tmdb:1221081",
-      "name": "Lisa Backwell",
-      "tid": 1221081
-    },
-    {
-      "key": "tmdb:188402",
-      "name": "Ardal O'Hanlon",
-      "tid": 188402
-    },
-    {
-      "key": "tmdb:1221038",
-      "name": "Siwan Morris",
-      "tid": 1221038
-    },
-    {
-      "key": "tmdb:1217201",
-      "name": "Giles Thomas",
-      "tid": 1217201
-    },
-    {
-      "key": "tmdb:1205278",
-      "name": "James Norton",
-      "tid": 1205278
-    },
-    {
-      "key": "tmdb:1584566",
-      "name": "Matthew Needham",
-      "tid": 1584566
-    },
-    {
-      "key": "tmdb:1457238",
-      "name": "Sonoya Mizuno",
-      "tid": 1457238
-    },
-    {
-      "key": "tmdb:1829122",
-      "name": "Ewan Mitchell",
-      "tid": 1829122
-    },
-    {
-      "key": "tmdb:1789952",
-      "name": "Harry Collett",
-      "tid": 1789952
-    },
-    {
-      "key": "tmdb:1881108",
-      "name": "Bethany Antonia",
-      "tid": 1881108
-    },
-    {
-      "key": "tmdb:1677635",
-      "name": "Phoebe Campbell",
-      "tid": 1677635
-    },
-    {
-      "key": "tmdb:1782144",
-      "name": "Gayle Rankin",
-      "tid": 1782144
-    },
-    {
-      "key": "tmdb:201665",
-      "name": "Eve Best",
-      "tid": 201665
-    },
-    {
-      "key": "tmdb:3594113",
-      "name": "Phia Saban",
-      "tid": 3594113
-    },
-    {
-      "key": "tmdb:1213279",
-      "name": "Ryan Corr",
-      "tid": 1213279
-    },
-    {
-      "key": "tmdb:563045",
-      "name": "Rachael Ancheril",
-      "tid": 563045
-    },
-    {
-      "key": "tmdb:1323878",
-      "name": "Tamara Duarte",
-      "tid": 1323878
-    },
-    {
-      "key": "tmdb:3054663",
-      "name": "Amanda Fix",
-      "tid": 3054663
-    },
-    {
-      "key": "tmdb:222143",
-      "name": "Jordan Gavaris",
-      "tid": 222143
-    },
-    {
-      "key": "tmdb:1359997",
-      "name": "Ari Millen",
-      "tid": 1359997
-    },
-    {
-      "key": "tmdb:461309",
-      "name": "Evelyne Brochu",
-      "tid": 461309
-    },
-    {
-      "key": "tmdb:1212964",
-      "name": "Melanie Nicholls-King",
-      "tid": 1212964
-    },
-    {
-      "key": "tmdb:33337",
-      "name": "Eric Johnson",
-      "tid": 33337
-    }
-  ],
+  "yes_count": 0,
+  "approved_yes": [],
   "new_watches": [],
   "reconsider": [],
   "no_by_title": {
@@ -40133,7 +39902,7 @@
       "at": "2026-12-19T18:13:25.470Z"
     },
     "tmdb:2436940": {
-      "v": "yes",
+      "v": "no",
       "name": "Beatrice Grann\u00f2",
       "tid": 2436940,
       "wt_pid": null,
@@ -40143,7 +39912,7 @@
       "at": "2026-12-19T21:29:00.103Z"
     },
     "tmdb:124679": {
-      "v": "yes",
+      "v": "no",
       "name": "Sabrina Impacciatore",
       "tid": 124679,
       "wt_pid": null,
@@ -40153,7 +39922,7 @@
       "at": "2026-12-19T21:29:03.380Z"
     },
     "tmdb:939337": {
-      "v": "yes",
+      "v": "no",
       "name": "Will Sharpe",
       "tid": 939337,
       "wt_pid": null,
@@ -40163,7 +39932,7 @@
       "at": "2026-12-19T21:29:16.594Z"
     },
     "tmdb:3153829": {
-      "v": "yes",
+      "v": "no",
       "name": "Sam Nivola",
       "tid": 3153829,
       "wt_pid": null,
@@ -40173,7 +39942,7 @@
       "at": "2026-12-19T21:29:18.582Z"
     },
     "tmdb:1355967": {
-      "v": "yes",
+      "v": "no",
       "name": "Simona Tabasco",
       "tid": 1355967,
       "wt_pid": null,
@@ -40183,7 +39952,7 @@
       "at": "2026-12-19T21:29:21.170Z"
     },
     "tmdb:28432": {
-      "v": "yes",
+      "v": "no",
       "name": "Max Mauff",
       "tid": 28432,
       "wt_pid": null,
@@ -40193,7 +39962,7 @@
       "at": "2026-12-19T21:30:39.978Z"
     },
     "tmdb:85574": {
-      "v": "yes",
+      "v": "no",
       "name": "Purab Kohli",
       "tid": 85574,
       "wt_pid": null,
@@ -40203,7 +39972,7 @@
       "at": "2026-12-19T21:30:49.751Z"
     },
     "tmdb:220496": {
-      "v": "yes",
+      "v": "no",
       "name": "Alfonso Herrera",
       "tid": 220496,
       "wt_pid": null,
@@ -40213,7 +39982,7 @@
       "at": "2026-12-19T21:30:54.834Z"
     },
     "tmdb:2035488": {
-      "v": "yes",
+      "v": "no",
       "name": "Son Suk-ku",
       "tid": 2035488,
       "wt_pid": null,
@@ -40223,7 +39992,7 @@
       "at": "2026-12-19T21:31:50.112Z"
     },
     "tmdb:146750": {
-      "v": "yes",
+      "v": "no",
       "name": "George MacKay",
       "tid": 146750,
       "wt_pid": null,
@@ -40233,7 +40002,7 @@
       "at": "2026-12-19T21:32:36.663Z"
     },
     "tmdb:1014931": {
-      "v": "yes",
+      "v": "no",
       "name": "Freddie Fox",
       "tid": 1014931,
       "wt_pid": null,
@@ -40243,7 +40012,7 @@
       "at": "2026-12-19T21:32:41.527Z"
     },
     "tmdb:1196101": {
-      "v": "yes",
+      "v": "no",
       "name": "Jessica Gunning",
       "tid": 1196101,
       "wt_pid": null,
@@ -40253,7 +40022,7 @@
       "at": "2026-12-19T21:33:09.356Z"
     },
     "tmdb:55469": {
-      "v": "yes",
+      "v": "no",
       "name": "Russell Tovey",
       "tid": 55469,
       "wt_pid": null,
@@ -41633,7 +41402,7 @@
       "at": "2026-12-19T21:33:50.673Z"
     },
     "tmdb:20220": {
-      "v": "yes",
+      "v": "no",
       "name": "Elden Henson",
       "tid": 20220,
       "wt_pid": null,
@@ -41643,7 +41412,7 @@
       "at": "2026-12-19T21:34:14.433Z"
     },
     "tmdb:140407": {
-      "v": "yes",
+      "v": "no",
       "name": "Ksenia Solo",
       "tid": 140407,
       "wt_pid": null,
@@ -41653,7 +41422,7 @@
       "at": "2026-12-19T21:34:34.073Z"
     },
     "tmdb:557840": {
-      "v": "yes",
+      "v": "no",
       "name": "Kristen Holden-Ried",
       "tid": 557840,
       "wt_pid": null,
@@ -41663,7 +41432,7 @@
       "at": "2026-12-19T21:34:36.340Z"
     },
     "tmdb:1252454": {
-      "v": "yes",
+      "v": "no",
       "name": "Paul Amos",
       "tid": 1252454,
       "wt_pid": null,
@@ -41673,7 +41442,7 @@
       "at": "2026-12-19T21:34:39.242Z"
     },
     "tmdb:180924": {
-      "v": "yes",
+      "v": "no",
       "name": "Inga Cadranel",
       "tid": 180924,
       "wt_pid": null,
@@ -41683,7 +41452,7 @@
       "at": "2026-12-19T21:35:44.297Z"
     },
     "tmdb:551734": {
-      "v": "yes",
+      "v": "no",
       "name": "Ollie Barbieri ",
       "tid": 551734,
       "wt_pid": null,
@@ -41693,7 +41462,7 @@
       "at": "2026-12-19T21:36:44.731Z"
     },
     "tmdb:1221071": {
-      "v": "yes",
+      "v": "no",
       "name": "Larissa Wilson",
       "tid": 1221071,
       "wt_pid": null,
@@ -41703,7 +41472,7 @@
       "at": "2026-12-19T21:36:50.978Z"
     },
     "tmdb:220234": {
-      "v": "yes",
+      "v": "no",
       "name": "Megan Prescott",
       "tid": 220234,
       "wt_pid": null,
@@ -41713,7 +41482,7 @@
       "at": "2026-12-19T21:36:59.509Z"
     },
     "tmdb:220236": {
-      "v": "yes",
+      "v": "no",
       "name": "Kathryn Prescott",
       "tid": 220236,
       "wt_pid": null,
@@ -41723,7 +41492,7 @@
       "at": "2026-12-19T21:37:02.421Z"
     },
     "tmdb:220235": {
-      "v": "yes",
+      "v": "no",
       "name": "Lily Loveless",
       "tid": 220235,
       "wt_pid": null,
@@ -41733,7 +41502,7 @@
       "at": "2026-12-19T21:37:03.801Z"
     },
     "tmdb:1221081": {
-      "v": "yes",
+      "v": "no",
       "name": "Lisa Backwell",
       "tid": 1221081,
       "wt_pid": null,
@@ -41743,7 +41512,7 @@
       "at": "2026-12-19T21:37:04.918Z"
     },
     "tmdb:188402": {
-      "v": "yes",
+      "v": "no",
       "name": "Ardal O'Hanlon",
       "tid": 188402,
       "wt_pid": null,
@@ -41753,7 +41522,7 @@
       "at": "2026-12-19T21:37:09.622Z"
     },
     "tmdb:1221038": {
-      "v": "yes",
+      "v": "no",
       "name": "Siwan Morris",
       "tid": 1221038,
       "wt_pid": null,
@@ -41763,7 +41532,7 @@
       "at": "2026-12-19T21:37:19.036Z"
     },
     "tmdb:1217201": {
-      "v": "yes",
+      "v": "no",
       "name": "Giles Thomas",
       "tid": 1217201,
       "wt_pid": null,
@@ -41773,7 +41542,7 @@
       "at": "2026-12-19T21:37:40.427Z"
     },
     "tmdb:1205278": {
-      "v": "yes",
+      "v": "no",
       "name": "James Norton",
       "tid": 1205278,
       "wt_pid": null,
@@ -41783,7 +41552,7 @@
       "at": "2026-12-19T21:38:16.207Z"
     },
     "tmdb:1584566": {
-      "v": "yes",
+      "v": "no",
       "name": "Matthew Needham",
       "tid": 1584566,
       "wt_pid": null,
@@ -41793,7 +41562,7 @@
       "at": "2026-12-19T21:38:18.099Z"
     },
     "tmdb:1457238": {
-      "v": "yes",
+      "v": "no",
       "name": "Sonoya Mizuno",
       "tid": 1457238,
       "wt_pid": null,
@@ -41803,7 +41572,7 @@
       "at": "2026-12-19T21:38:19.429Z"
     },
     "tmdb:1829122": {
-      "v": "yes",
+      "v": "no",
       "name": "Ewan Mitchell",
       "tid": 1829122,
       "wt_pid": null,
@@ -41813,7 +41582,7 @@
       "at": "2026-12-19T21:38:21.400Z"
     },
     "tmdb:1789952": {
-      "v": "yes",
+      "v": "no",
       "name": "Harry Collett",
       "tid": 1789952,
       "wt_pid": null,
@@ -41823,7 +41592,7 @@
       "at": "2026-12-19T21:38:22.820Z"
     },
     "tmdb:1881108": {
-      "v": "yes",
+      "v": "no",
       "name": "Bethany Antonia",
       "tid": 1881108,
       "wt_pid": null,
@@ -41833,7 +41602,7 @@
       "at": "2026-12-19T21:38:27.580Z"
     },
     "tmdb:1677635": {
-      "v": "yes",
+      "v": "no",
       "name": "Phoebe Campbell",
       "tid": 1677635,
       "wt_pid": null,
@@ -41843,7 +41612,7 @@
       "at": "2026-12-19T21:38:43.666Z"
     },
     "tmdb:1782144": {
-      "v": "yes",
+      "v": "no",
       "name": "Gayle Rankin",
       "tid": 1782144,
       "wt_pid": null,
@@ -41853,7 +41622,7 @@
       "at": "2026-12-19T21:38:49.804Z"
     },
     "tmdb:201665": {
-      "v": "yes",
+      "v": "no",
       "name": "Eve Best",
       "tid": 201665,
       "wt_pid": null,
@@ -41863,7 +41632,7 @@
       "at": "2026-12-19T21:38:56.539Z"
     },
     "tmdb:3594113": {
-      "v": "yes",
+      "v": "no",
       "name": "Phia Saban",
       "tid": 3594113,
       "wt_pid": null,
@@ -43133,7 +42902,7 @@
       "at": "2026-12-19T21:39:08.062Z"
     },
     "tmdb:1213279": {
-      "v": "yes",
+      "v": "no",
       "name": "Ryan Corr",
       "tid": 1213279,
       "wt_pid": null,
@@ -43143,7 +42912,7 @@
       "at": "2026-12-19T21:40:06.604Z"
     },
     "tmdb:563045": {
-      "v": "yes",
+      "v": "no",
       "name": "Rachael Ancheril",
       "tid": 563045,
       "wt_pid": null,
@@ -43153,7 +42922,7 @@
       "at": "2026-12-19T21:41:36.947Z"
     },
     "tmdb:1323878": {
-      "v": "yes",
+      "v": "no",
       "name": "Tamara Duarte",
       "tid": 1323878,
       "wt_pid": null,
@@ -43163,7 +42932,7 @@
       "at": "2026-12-19T21:42:20.884Z"
     },
     "tmdb:3054663": {
-      "v": "yes",
+      "v": "no",
       "name": "Amanda Fix",
       "tid": 3054663,
       "wt_pid": null,
@@ -43173,7 +42942,7 @@
       "at": "2026-12-19T21:42:27.864Z"
     },
     "tmdb:222143": {
-      "v": "yes",
+      "v": "no",
       "name": "Jordan Gavaris",
       "tid": 222143,
       "wt_pid": null,
@@ -43183,7 +42952,7 @@
       "at": "2026-12-19T21:42:36.132Z"
     },
     "tmdb:1359997": {
-      "v": "yes",
+      "v": "no",
       "name": "Ari Millen",
       "tid": 1359997,
       "wt_pid": null,
@@ -43193,7 +42962,7 @@
       "at": "2026-12-19T21:42:54.646Z"
     },
     "tmdb:461309": {
-      "v": "yes",
+      "v": "no",
       "name": "Evelyne Brochu",
       "tid": 461309,
       "wt_pid": null,
@@ -43203,7 +42972,7 @@
       "at": "2026-12-19T21:42:56.372Z"
     },
     "tmdb:1212964": {
-      "v": "yes",
+      "v": "no",
       "name": "Melanie Nicholls-King",
       "tid": 1212964,
       "wt_pid": null,
@@ -43213,7 +42982,7 @@
       "at": "2026-12-19T21:43:01.294Z"
     },
     "tmdb:33337": {
-      "v": "yes",
+      "v": "no",
       "name": "Eric Johnson",
       "tid": 33337,
       "wt_pid": null,
