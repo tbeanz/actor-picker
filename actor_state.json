@@ -1,6 +1,6 @@
 {
   "build_id": "v4_20261218_192747",
-  "updated_at": "2026-12-19T17:02:59.852180+00:00",
+  "updated_at": "2026-12-19T17:40:02.419167+00:00",
   "last_journal_cursor": "2026-12-18T20:08:44.458730+00:00",
   "yes_count": 544,
   "approved_yes": [
@@ -221,7 +221,7 @@
     },
     {
       "key": "tmdb:37153",
-      "name": "Zoë Kravitz",
+      "name": "Zo\u00eb Kravitz",
       "tid": 37153
     },
     {
@@ -446,12 +446,12 @@
     },
     {
       "key": "tmdb:56734",
-      "name": "Chloë Grace Moretz",
+      "name": "Chlo\u00eb Grace Moretz",
       "tid": 56734
     },
     {
       "key": "tmdb:1222992",
-      "name": "Eiza González",
+      "name": "Eiza Gonz\u00e1lez",
       "tid": 1222992
     },
     {
@@ -1041,7 +1041,7 @@
     },
     {
       "key": "tmdb:28846",
-      "name": "Alexander Skarsgård",
+      "name": "Alexander Skarsg\u00e5rd",
       "tid": 28846
     },
     {
@@ -1056,7 +1056,7 @@
     },
     {
       "key": "tmdb:121529",
-      "name": "Léa Seydoux",
+      "name": "L\u00e9a Seydoux",
       "tid": 121529
     },
     {
@@ -1366,7 +1366,7 @@
     },
     {
       "key": "tmdb:1640",
-      "name": "Stellan Skarsgård",
+      "name": "Stellan Skarsg\u00e5rd",
       "tid": 1640
     },
     {
@@ -1376,7 +1376,7 @@
     },
     {
       "key": "tmdb:121689",
-      "name": "Miguel Ángel Silvestre",
+      "name": "Miguel \u00c1ngel Silvestre",
       "tid": 121689
     },
     {
@@ -1491,7 +1491,7 @@
     },
     {
       "key": "tmdb:1005852",
-      "name": "Janelle Monáe",
+      "name": "Janelle Mon\u00e1e",
       "tid": 1005852
     },
     {
@@ -1951,7 +1951,7 @@
     },
     {
       "key": "tmdb:3785378",
-      "name": "Nany González",
+      "name": "Nany Gonz\u00e1lez",
       "tid": 3785378
     },
     {
@@ -2111,7 +2111,7 @@
     },
     {
       "key": "tmdb:59693",
-      "name": "Liza Colón-Zayas",
+      "name": "Liza Col\u00f3n-Zayas",
       "tid": 59693
     },
     {
@@ -2176,7 +2176,7 @@
     },
     {
       "key": "tmdb:1395183",
-      "name": "Chloé Zhao",
+      "name": "Chlo\u00e9 Zhao",
       "tid": 1395183
     },
     {
@@ -2566,7 +2566,7 @@
     },
     {
       "key": "tmdb:586757",
-      "name": "Adèle Exarchopoulos",
+      "name": "Ad\u00e8le Exarchopoulos",
       "tid": 586757
     },
     {
@@ -2701,7 +2701,7 @@
     },
     {
       "key": "tmdb:2872773",
-      "name": "Reneé Rapp",
+      "name": "Rene\u00e9 Rapp",
       "tid": 2872773
     },
     {
@@ -10038,7 +10038,7 @@
     },
     "tmdb:122756": {
       "v": "no",
-      "name": "Dulé Hill",
+      "name": "Dul\u00e9 Hill",
       "tid": 122756,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/fPJ8lIx6WwBgO2AhnHQSeiZiAUy.jpg",
@@ -10268,7 +10268,7 @@
     },
     "tmdb:6752": {
       "v": "no",
-      "name": "Željko Ivanek",
+      "name": "\u017deljko Ivanek",
       "tid": 6752,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/xLv19n8UvGJLxI7Z6RIv9eNXGmf.jpg",
@@ -10338,7 +10338,7 @@
     },
     "tmdb:42935": {
       "v": "no",
-      "name": "Renée Estevez",
+      "name": "Ren\u00e9e Estevez",
       "tid": 42935,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/ogRlJREvJNMe22XNeRO8wICtYpG.jpg",
@@ -10588,7 +10588,7 @@
     },
     "tmdb:1001687": {
       "v": "no",
-      "name": "Aaron Muñoz",
+      "name": "Aaron Mu\u00f1oz",
       "tid": 1001687,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/szkmjJfm7pWk5aCX1RbLtsBrhzG.jpg",
@@ -10598,7 +10598,7 @@
     },
     "tmdb:1170659": {
       "v": "no",
-      "name": "James Landry Hébert",
+      "name": "James Landry H\u00e9bert",
       "tid": 1170659,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/1WC4pv2BWJGNqqoo3CnCelXmGEE.jpg",
@@ -11818,7 +11818,7 @@
     },
     "tmdb:1461460": {
       "v": "no",
-      "name": "André Dae Kim",
+      "name": "Andr\u00e9 Dae Kim",
       "tid": 1461460,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/khUMPN88OaEgBoOQQoMjxfFE6f8.jpg",
@@ -12443,7 +12443,7 @@
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/5hFEsxkqI6uGa9ltX2soVqt8r1M.jpg",
       "role": "Dusty Magic",
-      "titles": "Palm Royale, Scream Queens, Step Into… The Movies with Derek and Julianne Hough, You, Glee",
+      "titles": "Palm Royale, Scream Queens, Step Into\u2026 The Movies with Derek and Julianne Hough, You, Glee",
       "at": "2026-12-18T21:58:54.776Z"
     },
     "tmdb:1451578": {
@@ -12488,7 +12488,7 @@
     },
     "tmdb:1007679": {
       "v": "no",
-      "name": "Seána Kerslake",
+      "name": "Se\u00e1na Kerslake",
       "tid": 1007679,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/CGlj8ei2SGqOGId2vbvQRXcYDM.jpg",
@@ -12538,7 +12538,7 @@
     },
     "tmdb:1823438": {
       "v": "no",
-      "name": "Nina Norén",
+      "name": "Nina Nor\u00e9n",
       "tid": 1823438,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/jzvv51lzDximc3AlG1Clv9smEUp.jpg",
@@ -12738,7 +12738,7 @@
     },
     "tmdb:1212247": {
       "v": "no",
-      "name": "Carlos Lacámara",
+      "name": "Carlos Lac\u00e1mara",
       "tid": 1212247,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/1OjIol0aLVtS5TXbMkukvHbZSl5.jpg",
@@ -13723,7 +13723,7 @@
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/44sxIdGtYN24R14OmnZbCpcd8J8.jpg",
       "role": "C.C. / Circe",
-      "titles": "Percy Jackson and the Olympians, Mad Men, La La Land, And Just Like That…, Little Fires Everywhere",
+      "titles": "Percy Jackson and the Olympians, Mad Men, La La Land, And Just Like That\u2026, Little Fires Everywhere",
       "at": "2026-12-18T22:03:15.960Z"
     },
     "tmdb:2385472": {
@@ -13802,7 +13802,7 @@
       "tid": 1739118,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/1KRvpuItpOs3YtUix24TNDzkgyo.jpg",
-      "role": "Zoë Nightshade",
+      "role": "Zo\u00eb Nightshade",
       "titles": "Percy Jackson and the Olympians",
       "at": "2026-12-18T22:03:15.963Z"
     },
@@ -13858,7 +13858,7 @@
     },
     "tmdb:1501941": {
       "v": "no",
-      "name": "Orphée Ladouceur-Nguyen",
+      "name": "Orph\u00e9e Ladouceur-Nguyen",
       "tid": 1501941,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/b64Q2pc8jfLObZ68iKFULhXKYT0.jpg",
@@ -14362,7 +14362,7 @@
       "tid": 3251451,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/gvsGc8NAEVd3FgJDeYlYKITMGpJ.jpg",
-      "role": "Patrick O’Hara",
+      "role": "Patrick O\u2019Hara",
       "titles": "Rivals, Enola Holmes 2",
       "at": "2026-12-18T22:05:43.664Z"
     },
@@ -14453,7 +14453,7 @@
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/vVt8fa3rMtCEMvjFZd8uUTXohnL.jpg",
       "role": "Wolf Doctor (voice)",
-      "titles": "Wicked, A Knight of the Seven Kingdoms, Les Misérables",
+      "titles": "Wicked, A Knight of the Seven Kingdoms, Les Mis\u00e9rables",
       "at": "2026-12-18T22:08:24.138Z"
     },
     "tmdb:1512263": {
@@ -14663,7 +14663,7 @@
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/nOrZfDabbhIVGWP2TUa33S9MTz6.jpg",
       "role": "Galinda's Momsie",
-      "titles": "Wicked, Les Misérables",
+      "titles": "Wicked, Les Mis\u00e9rables",
       "at": "2026-12-18T22:08:24.151Z"
     },
     "tmdb:1763862": {
@@ -15612,7 +15612,7 @@
       "tid": 2477613,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/7wE2fgucCBqtapjI2eJSlwBxnlN.jpg",
-      "role": "Caroline ‘Muffy’ Hampshire",
+      "role": "Caroline \u2018Muffy\u2019 Hampshire",
       "titles": "Rivals, Normal People",
       "at": "2026-12-18T22:08:24.197Z"
     },
@@ -15723,7 +15723,7 @@
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/otCQdDtnrMvZ5tPC62zLx0SaXeR.jpg",
       "role": "John Major",
-      "titles": "The Crown, Æon Flux",
+      "titles": "The Crown, \u00c6on Flux",
       "at": "2026-12-18T22:08:24.201Z"
     },
     "tmdb:79127": {
@@ -15943,7 +15943,7 @@
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/zFrloO5FRGUSXRlOS6r2TvFdDoJ.jpg",
       "role": "Bill Mattheson",
-      "titles": "The Crown, Les Misérables",
+      "titles": "The Crown, Les Mis\u00e9rables",
       "at": "2026-12-18T22:31:04.670Z"
     },
     "tmdb:122198": {
@@ -15963,7 +15963,7 @@
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/mubZZIs58TGlEeOG9foMPQAPxOa.jpg",
       "role": "Tony Blair",
-      "titles": "The Crown, A Knight of the Seven Kingdoms, Les Misérables",
+      "titles": "The Crown, A Knight of the Seven Kingdoms, Les Mis\u00e9rables",
       "at": "2026-12-18T22:31:04.671Z"
     },
     "tmdb:1125581": {
@@ -16348,7 +16348,7 @@
     },
     "tmdb:36668": {
       "v": "no",
-      "name": "Sinéad Matthews",
+      "name": "Sin\u00e9ad Matthews",
       "tid": 36668,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/2SmE8VSEC5ExGXL4pDWMQssdXEA.jpg",
@@ -16558,7 +16558,7 @@
     },
     "tmdb:11291": {
       "v": "no",
-      "name": "Clémence Poésy",
+      "name": "Cl\u00e9mence Po\u00e9sy",
       "tid": 11291,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/slWxRBAGLGmk4c2lLKYH7EfSXZ2.jpg",
@@ -16748,7 +16748,7 @@
     },
     "tmdb:6714": {
       "v": "no",
-      "name": "Mädchen Amick",
+      "name": "M\u00e4dchen Amick",
       "tid": 6714,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/Af47IaCUF9BYzmGBycZiKjqIwYf.jpg",
@@ -16833,7 +16833,7 @@
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/tHOkjNFmASMfq25yipHsKxfCplv.jpg",
       "role": "Roman Garrel",
-      "titles": "Gossip Girl, Resident Evil: Extinction, And Just Like That…",
+      "titles": "Gossip Girl, Resident Evil: Extinction, And Just Like That\u2026",
       "at": "2026-12-18T22:31:04.682Z"
     },
     "tmdb:78439": {
@@ -17328,7 +17328,7 @@
     },
     "tmdb:1450392": {
       "v": "no",
-      "name": "David Castañeda",
+      "name": "David Casta\u00f1eda",
       "tid": 1450392,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/tJL5BxRPjs0kezIKzjJHUGPUVmi.jpg",
@@ -17438,7 +17438,7 @@
     },
     "tmdb:3192953": {
       "v": "no",
-      "name": "Chloé Delanney",
+      "name": "Chlo\u00e9 Delanney",
       "tid": 3192953,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/17u6C3eudYDIePTNmGRbANPD6KE.jpg",
@@ -17633,7 +17633,7 @@
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/FdhXl8qxsKgj22Ip99SRM9jUx1.jpg",
       "role": "McVie",
-      "titles": "Relay, And Just Like That…, Happiest Season, Argo, Charlie's Angels",
+      "titles": "Relay, And Just Like That\u2026, Happiest Season, Argo, Charlie's Angels",
       "at": "2026-12-18T22:35:37.716Z"
     },
     "tmdb:1011019": {
@@ -18248,7 +18248,7 @@
     },
     "tmdb:3858140": {
       "v": "no",
-      "name": "Orén Kinlan",
+      "name": "Or\u00e9n Kinlan",
       "tid": 3858140,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/upWzsq1PdRrOnXP19GmEC06LlLE.jpg",
@@ -18308,7 +18308,7 @@
     },
     "tmdb:2770611": {
       "v": "no",
-      "name": "Bogdan Kumšackij",
+      "name": "Bogdan Kum\u0161ackij",
       "tid": 2770611,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/bJSkpkpRSbb7DgIVovxKu2cagN6.jpg",
@@ -18378,7 +18378,7 @@
     },
     "tmdb:1185997": {
       "v": "no",
-      "name": "Xolo Maridueña",
+      "name": "Xolo Maridue\u00f1a",
       "tid": 1185997,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/nEkFWOBLQdpJfJpSnoyRSMMJqGK.jpg",
@@ -18548,7 +18548,7 @@
     },
     "tmdb:1967387": {
       "v": "no",
-      "name": "Nahéma Ricci",
+      "name": "Nah\u00e9ma Ricci",
       "tid": 1967387,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/74Hde6v4aOCqKX0bERvVIHBRESQ.jpg",
@@ -18978,7 +18978,7 @@
     },
     "tmdb:2056734": {
       "v": "no",
-      "name": "Kanami Tōno",
+      "name": "Kanami T\u014dno",
       "tid": 2056734,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/ds9psu293NW8SvY75NdDz7qp5O3.jpg",
@@ -19568,11 +19568,11 @@
     },
     "tmdb:4193388": {
       "v": "no",
-      "name": "Camilo Jiménez Varón",
+      "name": "Camilo Jim\u00e9nez Var\u00f3n",
       "tid": 4193388,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/s6pGxdKIybzEoxbc4AwgnkvYw8W.jpg",
-      "role": "Augustín",
+      "role": "August\u00edn",
       "titles": "Monarch: Legacy of Monsters",
       "at": "2026-12-19T00:04:22.936Z"
     },
@@ -19582,7 +19582,7 @@
       "tid": 1456279,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/vxW6iEHbuCcC7eFoQWoBAS7SYjM.jpg",
-      "role": "Tomás",
+      "role": "Tom\u00e1s",
       "titles": "Monarch: Legacy of Monsters, The Last Thing He Told Me",
       "at": "2026-12-19T00:04:22.937Z"
     },
@@ -19592,7 +19592,7 @@
       "tid": 3080831,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/oUR6GB5q6CY7l2Q7JTR2kmssc2b.jpg",
-      "role": "Lucía",
+      "role": "Luc\u00eda",
       "titles": "Monarch: Legacy of Monsters",
       "at": "2026-12-19T00:04:22.937Z"
     },
@@ -20228,7 +20228,7 @@
     },
     "tmdb:4099652": {
       "v": "no",
-      "name": "Deisy Patiño",
+      "name": "Deisy Pati\u00f1o",
       "tid": 4099652,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/4M3qaqfVNNbTmaDQ5JsyWc3oYEM.jpg",
@@ -20388,7 +20388,7 @@
     },
     "tmdb:2478224": {
       "v": "no",
-      "name": "Sydney Mae Díaz",
+      "name": "Sydney Mae D\u00edaz",
       "tid": 2478224,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/69VWVOOpuvaVqV8tZzvmb7aarRN.jpg",
@@ -20468,7 +20468,7 @@
     },
     "tmdb:1179515": {
       "v": "no",
-      "name": "Dušan Rokvić",
+      "name": "Du\u0161an Rokvi\u0107",
       "tid": 1179515,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/bXpjAwPEmYEssJ8Y2lH3AaBAXF4.jpg",
@@ -20543,7 +20543,7 @@
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/AqK1DSCibb8VuMO6t5qH1LVMIYG.jpg",
       "role": "Dr. Ishiro Serizawa",
-      "titles": "Godzilla: King of the Monsters, Godzilla, Pokémon Detective Pikachu, Transformers: Age of Extinction, Inception",
+      "titles": "Godzilla: King of the Monsters, Godzilla, Pok\u00e9mon Detective Pikachu, Transformers: Age of Extinction, Inception",
       "at": "2026-12-19T00:08:27.541Z"
     },
     "tmdb:1339": {
@@ -22558,17 +22558,17 @@
     },
     "tmdb:955": {
       "v": "no",
-      "name": "Penélope Cruz",
+      "name": "Pen\u00e9lope Cruz",
       "tid": 955,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/n5SFgmvJSENQt8poE4qYacUnKOi.jpg",
-      "role": "Piña",
+      "role": "Pi\u00f1a",
       "titles": "The Invite, The 355, Pirates of the Caribbean: On Stranger Tides, Nine",
       "at": "2026-12-19T00:12:42.372Z"
     },
     "tmdb:5725": {
       "v": "no",
-      "name": "Goran Višnjić",
+      "name": "Goran Vi\u0161nji\u0107",
       "tid": 5725,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/2jFpq46QPjCbRmmGYdW9WSVC47W.jpg",
@@ -22838,7 +22838,7 @@
     },
     "tmdb:9893": {
       "v": "no",
-      "name": "Aurore Clément",
+      "name": "Aurore Cl\u00e9ment",
       "tid": 9893,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/4riYykNQPf1SwmJZpEHmhSVVbfb.jpg",
@@ -23623,7 +23623,7 @@
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/90TyhVb7OfyHPmj3ZVX6hEjHGlD.jpg",
       "role": "Derek",
-      "titles": "How It Ends, Love, And Just Like That…",
+      "titles": "How It Ends, Love, And Just Like That\u2026",
       "at": "2026-12-19T00:16:04.030Z"
     },
     "tmdb:77870": {
@@ -24018,7 +24018,7 @@
     },
     "tmdb:454": {
       "v": "no",
-      "name": "Michael Peña",
+      "name": "Michael Pe\u00f1a",
       "tid": 454,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/afs4PCiwn8LR93a10drULLVeVLo.jpg",
@@ -24238,7 +24238,7 @@
     },
     "tmdb:568806": {
       "v": "no",
-      "name": "Morné du Toit",
+      "name": "Morn\u00e9 du Toit",
       "tid": 568806,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/cvvxYbTsPTGi1kWE7puFqhOqaTD.jpg",
@@ -24883,7 +24883,7 @@
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/iq3u5jaYMn4yPasJc47eKT242QB.jpg",
       "role": "Charles",
-      "titles": "Emma., Pokémon Detective Pikachu",
+      "titles": "Emma., Pok\u00e9mon Detective Pikachu",
       "at": "2026-12-19T00:19:44.016Z"
     },
     "tmdb:234918": {
@@ -25158,7 +25158,7 @@
     },
     "tmdb:1663580": {
       "v": "no",
-      "name": "Dónall Ó Héalai",
+      "name": "D\u00f3nall \u00d3 H\u00e9alai",
       "tid": 1663580,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/mGV8p0QEFHp46J3sVPnDjjKQLHQ.jpg",
@@ -25358,7 +25358,7 @@
     },
     "tmdb:209063": {
       "v": "no",
-      "name": "Zoë Winters",
+      "name": "Zo\u00eb Winters",
       "tid": 209063,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/3Ej5luqqvdD3hZXAzFZbdRxj7CQ.jpg",
@@ -25498,7 +25498,7 @@
     },
     "tmdb:1217885": {
       "v": "no",
-      "name": "Emiliano Díez",
+      "name": "Emiliano D\u00edez",
       "tid": 1217885,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/mv7lm5cj9TtIguIutBK4YBxji3d.jpg",
@@ -25678,7 +25678,7 @@
     },
     "tmdb:1338488": {
       "v": "no",
-      "name": "Aksel Üstün",
+      "name": "Aksel \u00dcst\u00fcn",
       "tid": 1338488,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/ytMrG3T4SbZfZnfXFohjQBOixTQ.jpg",
@@ -25688,7 +25688,7 @@
     },
     "tmdb:3982301": {
       "v": "no",
-      "name": "Bensu Uğur",
+      "name": "Bensu U\u011fur",
       "tid": 3982301,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/scQOrzQcq21eq1dzXlYSfVnIF7F.jpg",
@@ -25708,7 +25708,7 @@
     },
     "tmdb:3982304": {
       "v": "no",
-      "name": "Doğan Barış Yaşar",
+      "name": "Do\u011fan Bar\u0131\u015f Ya\u015far",
       "tid": 3982304,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/8gDM5R6kcacTpVKoZmnPSmbqdQm.jpg",
@@ -25728,7 +25728,7 @@
     },
     "tmdb:1789115": {
       "v": "no",
-      "name": "Bestemsu Özdemir",
+      "name": "Bestemsu \u00d6zdemir",
       "tid": 1789115,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/4gbOw1ppGLJ7LftOVjPv1IxkKQr.jpg",
@@ -25758,7 +25758,7 @@
     },
     "tmdb:145408": {
       "v": "no",
-      "name": "Kaan Urgancıoğlu",
+      "name": "Kaan Urganc\u0131o\u011flu",
       "tid": 145408,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/oWYb9CAkBLh0ojzsO3OySduVjpM.jpg",
@@ -25768,7 +25768,7 @@
     },
     "tmdb:2986525": {
       "v": "no",
-      "name": "Çağdaş Agun",
+      "name": "\u00c7a\u011fda\u015f Agun",
       "tid": 2986525,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/iopyl0A4IZmoyGgKcxQCEIWfgPa.jpg",
@@ -25828,11 +25828,11 @@
     },
     "tmdb:20240": {
       "v": "no",
-      "name": "Zoë Wanamaker",
+      "name": "Zo\u00eb Wanamaker",
       "tid": 20240,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/keFC6KG1ewLW0ZaP7YkmLVECRrQ.jpg",
-      "role": "Cassandra O'Brien.Δ17",
+      "role": "Cassandra O'Brien.\u039417",
       "titles": "Doctor Who, Shadow and Bone, Harry Potter and the Philosopher's Stone",
       "at": "2026-12-19T00:19:44.086Z"
     },
@@ -26003,7 +26003,7 @@
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/tG5XragN8l5Npg6viwEmvVKwt2r.jpg",
       "role": "Liz 10",
-      "titles": "Doctor Who, The Wheel of Time, Catherine Called Birdy, His Dark Materials, Æon Flux",
+      "titles": "Doctor Who, The Wheel of Time, Catherine Called Birdy, His Dark Materials, \u00c6on Flux",
       "at": "2026-12-19T00:19:44.093Z"
     },
     "tmdb:196544": {
@@ -26408,7 +26408,7 @@
     },
     "tmdb:1672153": {
       "v": "no",
-      "name": "Michael Böllner",
+      "name": "Michael B\u00f6llner",
       "tid": 1672153,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/pI0MvOwiDzQjHQuzCNOU967suOR.jpg",
@@ -28048,7 +28048,7 @@
     },
     "tmdb:31960": {
       "v": "no",
-      "name": "Zlatko Burić",
+      "name": "Zlatko Buri\u0107",
       "tid": 31960,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/2b9ErKvUwblnByewNMXqBtFEIzQ.jpg",
@@ -28333,7 +28333,7 @@
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/udm4LLhC2I4XoeEwz456spZyKLv.jpg",
       "role": "Anya",
-      "titles": "Thunderbolts*, And Just Like That…",
+      "titles": "Thunderbolts*, And Just Like That\u2026",
       "at": "2026-12-19T00:36:01.256Z"
     },
     "tmdb:116514": {
@@ -29318,7 +29318,7 @@
     },
     "tmdb:2881848": {
       "v": "no",
-      "name": "Aurélia Agel",
+      "name": "Aur\u00e9lia Agel",
       "tid": 2881848,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/8bEvPhK02ivmxiMmGcSGGfjtWv6.jpg",
@@ -29328,7 +29328,7 @@
     },
     "tmdb:2416302": {
       "v": "no",
-      "name": "Zhanè Samuels",
+      "name": "Zhan\u00e8 Samuels",
       "tid": 2416302,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/mf3DvS71yGs3LEBT8atq3ottDeQ.jpg",
@@ -29618,7 +29618,7 @@
     },
     "tmdb:2351641": {
       "v": "no",
-      "name": "Sebastián Viveros",
+      "name": "Sebasti\u00e1n Viveros",
       "tid": 2351641,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/szDZssPtpGwcWS2WsSIDvCNngnO.jpg",
@@ -29738,7 +29738,7 @@
     },
     "tmdb:1107759": {
       "v": "no",
-      "name": "Lukáš Bech",
+      "name": "Luk\u00e1\u0161 Bech",
       "tid": 1107759,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/oUHmxYXVfP5zvC8jHtfYw5A0C9L.jpg",
@@ -29808,7 +29808,7 @@
     },
     "tmdb:8691": {
       "v": "no",
-      "name": "Zoe Saldaña",
+      "name": "Zoe Salda\u00f1a",
       "tid": 8691,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/vQBwmsSOAd0JDaEcZ5p43J9xzsY.jpg",
@@ -29948,7 +29948,7 @@
     },
     "tmdb:1018947": {
       "v": "no",
-      "name": "Maximiliano Hernández",
+      "name": "Maximiliano Hern\u00e1ndez",
       "tid": 1018947,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/yZYUmF4t7Wu3CWjAcSANvTlSop9.jpg",
@@ -30158,7 +30158,7 @@
     },
     "tmdb:4812": {
       "v": "no",
-      "name": "Isaach de Bankolé",
+      "name": "Isaach de Bankol\u00e9",
       "tid": 4812,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/aGjABQBgTA3tduuh54hzWx0aQ44.jpg",
@@ -30238,7 +30238,7 @@
     },
     "tmdb:1903679": {
       "v": "no",
-      "name": "Jénel Stevens",
+      "name": "J\u00e9nel Stevens",
       "tid": 1903679,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/rDluL1q4RTPY54J95NH7JAIq4ch.jpg",
@@ -30288,7 +30288,7 @@
     },
     "tmdb:1787399": {
       "v": "no",
-      "name": "Shaunette Renée Wilson",
+      "name": "Shaunette Ren\u00e9e Wilson",
       "tid": 1787399,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/AwcWSDvWx9YUpcYXevbURtpnfkK.jpg",
@@ -30858,7 +30858,7 @@
     },
     "tmdb:31528": {
       "v": "no",
-      "name": "Wayne Péré",
+      "name": "Wayne P\u00e9r\u00e9",
       "tid": 31528,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/lwXHBf6Iy627B7wLgzIy43NKzRi.jpg",
@@ -30928,7 +30928,7 @@
     },
     "tmdb:3872": {
       "v": "no",
-      "name": "Daniel Brühl",
+      "name": "Daniel Br\u00fchl",
       "tid": 3872,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/3YlmTfiy5qZXkrdKGjaM1uMjGKP.jpg",
@@ -31062,13 +31062,13 @@
       "tid": 25135,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/h93rdWNW2R1r2X0gsVeG6F0Vr1.jpg",
-      "role": "Attaché",
+      "role": "Attach\u00e9",
       "titles": "Captain America: Civil War, Fantastic Beasts: The Crimes of Grindelwald",
       "at": "2026-12-19T00:43:23.155Z"
     },
     "tmdb:1327810": {
       "v": "no",
-      "name": "Sven Hönig",
+      "name": "Sven H\u00f6nig",
       "tid": 1327810,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/exSoE8CLAaKFtWiiKhvFWUXnQen.jpg",
@@ -31578,7 +31578,7 @@
     },
     "tmdb:15268": {
       "v": "no",
-      "name": "Branka Katić",
+      "name": "Branka Kati\u0107",
       "tid": 15268,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/z6g9uFbrytRr5TAc7eVSIipe3ds.jpg",
@@ -31682,7 +31682,7 @@
       "tid": 1672052,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/u6c3PduswygZ8hJhoGxE9pQ9lpo.jpg",
-      "role": "25ᵗʰ Floor Strike Agent",
+      "role": "25\u1d57\u02b0 Floor Strike Agent",
       "titles": "Captain America: The Winter Soldier",
       "at": "2026-12-19T00:43:23.187Z"
     },
@@ -33178,7 +33178,7 @@
     },
     "tmdb:150172": {
       "v": "no",
-      "name": "Ramón Franco",
+      "name": "Ram\u00f3n Franco",
       "tid": 150172,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/caxaWWZFTKDB0rr76ZHzTQ8s2dt.jpg",
@@ -34458,7 +34458,7 @@
     },
     "tmdb:37153": {
       "v": "yes",
-      "name": "Zoë Kravitz",
+      "name": "Zo\u00eb Kravitz",
       "tid": 37153,
       "wt_pid": null,
       "img": "",
@@ -34908,7 +34908,7 @@
     },
     "tmdb:56734": {
       "v": "yes",
-      "name": "Chloë Grace Moretz",
+      "name": "Chlo\u00eb Grace Moretz",
       "tid": 56734,
       "wt_pid": null,
       "img": "",
@@ -34918,7 +34918,7 @@
     },
     "tmdb:1222992": {
       "v": "yes",
-      "name": "Eiza González",
+      "name": "Eiza Gonz\u00e1lez",
       "tid": 1222992,
       "wt_pid": null,
       "img": "",
@@ -36098,7 +36098,7 @@
     },
     "tmdb:28846": {
       "v": "yes",
-      "name": "Alexander Skarsgård",
+      "name": "Alexander Skarsg\u00e5rd",
       "tid": 28846,
       "wt_pid": null,
       "img": "",
@@ -36128,7 +36128,7 @@
     },
     "tmdb:121529": {
       "v": "yes",
-      "name": "Léa Seydoux",
+      "name": "L\u00e9a Seydoux",
       "tid": 121529,
       "wt_pid": null,
       "img": "",
@@ -36748,7 +36748,7 @@
     },
     "tmdb:1640": {
       "v": "yes",
-      "name": "Stellan Skarsgård",
+      "name": "Stellan Skarsg\u00e5rd",
       "tid": 1640,
       "wt_pid": null,
       "img": "",
@@ -36768,7 +36768,7 @@
     },
     "tmdb:121689": {
       "v": "yes",
-      "name": "Miguel Ángel Silvestre",
+      "name": "Miguel \u00c1ngel Silvestre",
       "tid": 121689,
       "wt_pid": null,
       "img": "",
@@ -36998,7 +36998,7 @@
     },
     "tmdb:1005852": {
       "v": "yes",
-      "name": "Janelle Monáe",
+      "name": "Janelle Mon\u00e1e",
       "tid": 1005852,
       "wt_pid": null,
       "img": "",
@@ -37918,7 +37918,7 @@
     },
     "tmdb:3785378": {
       "v": "yes",
-      "name": "Nany González",
+      "name": "Nany Gonz\u00e1lez",
       "tid": 3785378,
       "wt_pid": null,
       "img": "",
@@ -38238,7 +38238,7 @@
     },
     "tmdb:59693": {
       "v": "yes",
-      "name": "Liza Colón-Zayas",
+      "name": "Liza Col\u00f3n-Zayas",
       "tid": 59693,
       "wt_pid": null,
       "img": "",
@@ -38368,7 +38368,7 @@
     },
     "tmdb:1395183": {
       "v": "yes",
-      "name": "Chloé Zhao",
+      "name": "Chlo\u00e9 Zhao",
       "tid": 1395183,
       "wt_pid": null,
       "img": "",
@@ -39148,7 +39148,7 @@
     },
     "tmdb:586757": {
       "v": "yes",
-      "name": "Adèle Exarchopoulos",
+      "name": "Ad\u00e8le Exarchopoulos",
       "tid": 586757,
       "wt_pid": null,
       "img": "",
@@ -39418,7 +39418,7 @@
     },
     "tmdb:2872773": {
       "v": "yes",
-      "name": "Reneé Rapp",
+      "name": "Rene\u00e9 Rapp",
       "tid": 2872773,
       "wt_pid": null,
       "img": "",
