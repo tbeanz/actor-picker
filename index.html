@@ -292,7 +292,7 @@ async function syncGitHub(){
       const gr=await fetch(ghUrl(STATE_PATH)+"?ref=main&t="+Date.now(),{headers:hdrs});
       if(!gr.ok)throw new Error("GitHub GET "+gr.status);
       const gj=await gr.json();
-      const rem=JSON.parse(decodeURIComponent(escape(atob(gj.content.replace(/\n/g,"")))));
+      let b64=(gj.content||"").replace(/\n/g,"");if(!b64&&gj.sha){const br=await fetch(["https://","api.","github.com","/repos/",GH_OWNER,"/",GH_REPO,"/git/blobs/",gj.sha].join(""),{headers:hdrs});if(!br.ok)throw new Error("Blob GET "+br.status);b64=((await br.json()).content||"").replace(/\n/g,"")}const rem=JSON.parse(decodeURIComponent(escape(atob(b64))));
       const dirty=getDirty();
       rem.full_state=rem.full_state||{};
       rem.no_by_title=rem.no_by_title||{};
