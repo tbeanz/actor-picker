@@ -105,7 +105,7 @@ function ini(n){return String(n||"?").split(/\s+/).slice(0,2).map(w=>w[0]||"").j
 function getDirty(){try{return JSON.parse(localStorage.getItem(LS_DIRTY)||"{}")}catch(e){return{}}}
 function setDirty(d){localStorage.setItem(LS_DIRTY,JSON.stringify(d));updateSyncBtn()}
 function updateSyncBtn(){const n=Object.keys(getDirty()).length;document.getElementById("syncBtn").textContent=n?`Sync (${n})`:"Sync"}
-function scriptedTabs(){return (DATA.tabs||[]).filter(t=>String(t.id)!=="rd")}
+function scriptedTabs(){return (DATA.tabs||[]).filter(t=>String(t.id)!=="rd"&&(t.items||[]).some(x=>!STATE.full_state[x.key]))}
 function rdTab(){return (DATA.tabs||[]).find(t=>String(t.id)==="rd")||null}
 
 function toggleEra(){document.getElementById("erabar").classList.toggle("open")}
