@@ -1,170 +1,9 @@
 {
   "build_id": "v4_20261218_192747",
-  "updated_at": "2026-12-20T02:55:56.947941+00:00",
+  "updated_at": "2026-12-20T10:50:16.129061+00:00",
   "last_journal_cursor": "2026-12-18T20:08:44.458730+00:00",
-  "yes_count": 32,
-  "approved_yes": [
-    {
-      "key": "tmdb:13633",
-      "name": "Mark Addy",
-      "tid": 13633
-    },
-    {
-      "key": "tmdb:20057",
-      "name": "Michelle Fairley",
-      "tid": 20057
-    },
-    {
-      "key": "tmdb:195930",
-      "name": "Jerome Flynn",
-      "tid": 195930
-    },
-    {
-      "key": "tmdb:1010135",
-      "name": "John Bradley",
-      "tid": 1010135
-    },
-    {
-      "key": "tmdb:570296",
-      "name": "Joe Dempsie",
-      "tid": 570296
-    },
-    {
-      "key": "tmdb:71586",
-      "name": "Alfie Allen",
-      "tid": 71586
-    },
-    {
-      "key": "tmdb:84423",
-      "name": "Conleth Hill",
-      "tid": 84423
-    },
-    {
-      "key": "tmdb:1011904",
-      "name": "Gwendoline Christie",
-      "tid": 1011904
-    },
-    {
-      "key": "tmdb:964792",
-      "name": "Jacob Anderson",
-      "tid": 964792
-    },
-    {
-      "key": "tmdb:213395",
-      "name": "Hannah Murray",
-      "tid": 213395
-    },
-    {
-      "key": "tmdb:52639",
-      "name": "Tom Wlaschiha",
-      "tid": 52639
-    },
-    {
-      "key": "tmdb:58502",
-      "name": "Natalie Dormer",
-      "tid": 58502
-    },
-    {
-      "key": "tmdb:15293",
-      "name": "Keisha Castle-Hughes",
-      "tid": 15293
-    },
-    {
-      "key": "tmdb:30430",
-      "name": "Indira Varma",
-      "tid": 30430
-    },
-    {
-      "key": "tmdb:1332971",
-      "name": "Dean-Charles Chapman",
-      "tid": 1332971
-    },
-    {
-      "key": "tmdb:1218218",
-      "name": "Thomas Sadoski",
-      "tid": 1218218
-    },
-    {
-      "key": "tmdb:199522",
-      "name": "Amanda Abbington",
-      "tid": 199522
-    },
-    {
-      "key": "tmdb:2164506",
-      "name": "Archie Renaux",
-      "tid": 2164506
-    },
-    {
-      "key": "tmdb:1127887",
-      "name": "Luke Thompson",
-      "tid": 1127887
-    },
-    {
-      "key": "tmdb:1439488",
-      "name": "Claudia Jessie",
-      "tid": 1439488
-    },
-    {
-      "key": "tmdb:1856875",
-      "name": "Golda Rosheuvel",
-      "tid": 1856875
-    },
-    {
-      "key": "tmdb:2223752",
-      "name": "Simone Ashley",
-      "tid": 2223752
-    },
-    {
-      "key": "tmdb:1216606",
-      "name": "Gugu Mbatha-Raw",
-      "tid": 1216606
-    },
-    {
-      "key": "tmdb:1398879",
-      "name": "Karen Pittman",
-      "tid": 1398879
-    },
-    {
-      "key": "tmdb:1201716",
-      "name": "Bel Powley",
-      "tid": 1201716
-    },
-    {
-      "key": "tmdb:3555",
-      "name": "Jeremy Swift",
-      "tid": 3555
-    },
-    {
-      "key": "tmdb:2519330",
-      "name": "Toheeb Jimoh",
-      "tid": 2519330
-    },
-    {
-      "key": "tmdb:501",
-      "name": "Dakota Fanning",
-      "tid": 501
-    },
-    {
-      "key": "tmdb:2684114",
-      "name": "Nicholas Podany",
-      "tid": 2684114
-    },
-    {
-      "key": "tmdb:1731315",
-      "name": "Edward Bluemel",
-      "tid": 1731315
-    },
-    {
-      "key": "tmdb:469462",
-      "name": "Fran\u00e7ois Arnaud",
-      "tid": 469462
-    },
-    {
-      "key": "tmdb:1008607",
-      "name": "Sophie N\u00e9lisse",
-      "tid": 1008607
-    }
-  ],
+  "yes_count": 0,
+  "approved_yes": [],
   "new_watches": [],
   "reconsider": [],
   "no_by_title": {
@@ -46717,7 +46556,7 @@
       "at": "2026-12-19T21:43:12.959Z"
     },
     "tmdb:13633": {
-      "v": "yes",
+      "v": "no",
       "name": "Mark Addy",
       "tid": 13633,
       "wt_pid": null,
@@ -46727,7 +46566,7 @@
       "at": "2026-12-19T23:54:51.403Z"
     },
     "tmdb:20057": {
-      "v": "yes",
+      "v": "no",
       "name": "Michelle Fairley",
       "tid": 20057,
       "wt_pid": null,
@@ -46737,7 +46576,7 @@
       "at": "2026-12-19T23:54:53.983Z"
     },
     "tmdb:195930": {
-      "v": "yes",
+      "v": "no",
       "name": "Jerome Flynn",
       "tid": 195930,
       "wt_pid": null,
@@ -46747,7 +46586,7 @@
       "at": "2026-12-19T23:54:55.825Z"
     },
     "tmdb:1010135": {
-      "v": "yes",
+      "v": "no",
       "name": "John Bradley",
       "tid": 1010135,
       "wt_pid": null,
@@ -46757,7 +46596,7 @@
       "at": "2026-12-19T23:54:57.696Z"
     },
     "tmdb:570296": {
-      "v": "yes",
+      "v": "no",
       "name": "Joe Dempsie",
       "tid": 570296,
       "wt_pid": null,
@@ -46767,7 +46606,7 @@
       "at": "2026-12-19T23:55:01.934Z"
     },
     "tmdb:71586": {
-      "v": "yes",
+      "v": "no",
       "name": "Alfie Allen",
       "tid": 71586,
       "wt_pid": null,
@@ -46777,7 +46616,7 @@
       "at": "2026-12-19T23:55:03.217Z"
     },
     "tmdb:84423": {
-      "v": "yes",
+      "v": "no",
       "name": "Conleth Hill",
       "tid": 84423,
       "wt_pid": null,
@@ -46787,7 +46626,7 @@
       "at": "2026-12-19T23:55:05.802Z"
     },
     "tmdb:1011904": {
-      "v": "yes",
+      "v": "no",
       "name": "Gwendoline Christie",
       "tid": 1011904,
       "wt_pid": null,
@@ -46797,7 +46636,7 @@
       "at": "2026-12-19T23:55:10.065Z"
     },
     "tmdb:964792": {
-      "v": "yes",
+      "v": "no",
       "name": "Jacob Anderson",
       "tid": 964792,
       "wt_pid": null,
@@ -46807,7 +46646,7 @@
       "at": "2026-12-19T23:55:14.586Z"
     },
     "tmdb:213395": {
-      "v": "yes",
+      "v": "no",
       "name": "Hannah Murray",
       "tid": 213395,
       "wt_pid": null,
@@ -46817,7 +46656,7 @@
       "at": "2026-12-19T23:55:33.731Z"
     },
     "tmdb:52639": {
-      "v": "yes",
+      "v": "no",
       "name": "Tom Wlaschiha",
       "tid": 52639,
       "wt_pid": null,
@@ -46827,7 +46666,7 @@
       "at": "2026-12-19T23:55:40.673Z"
     },
     "tmdb:58502": {
-      "v": "yes",
+      "v": "no",
       "name": "Natalie Dormer",
       "tid": 58502,
       "wt_pid": null,
@@ -46837,7 +46676,7 @@
       "at": "2026-12-19T23:55:44.074Z"
     },
     "tmdb:15293": {
-      "v": "yes",
+      "v": "no",
       "name": "Keisha Castle-Hughes",
       "tid": 15293,
       "wt_pid": null,
@@ -46847,7 +46686,7 @@
       "at": "2026-12-19T23:55:47.129Z"
     },
     "tmdb:30430": {
-      "v": "yes",
+      "v": "no",
       "name": "Indira Varma",
       "tid": 30430,
       "wt_pid": null,
@@ -46857,7 +46696,7 @@
       "at": "2026-12-19T23:55:48.675Z"
     },
     "tmdb:1332971": {
-      "v": "yes",
+      "v": "no",
       "name": "Dean-Charles Chapman",
       "tid": 1332971,
       "wt_pid": null,
@@ -48217,7 +48056,7 @@
       "at": "2026-12-19T23:56:35.654Z"
     },
     "tmdb:1218218": {
-      "v": "yes",
+      "v": "no",
       "name": "Thomas Sadoski",
       "tid": 1218218,
       "wt_pid": null,
@@ -48227,7 +48066,7 @@
       "at": "2026-12-19T23:59:46.916Z"
     },
     "tmdb:199522": {
-      "v": "yes",
+      "v": "no",
       "name": "Amanda Abbington",
       "tid": 199522,
       "wt_pid": null,
@@ -49717,7 +49556,7 @@
       "at": "2026-12-20T00:03:51.519Z"
     },
     "tmdb:2164506": {
-      "v": "yes",
+      "v": "no",
       "name": "Archie Renaux",
       "tid": 2164506,
       "wt_pid": null,
@@ -49727,7 +49566,7 @@
       "at": "2026-12-20T00:04:44.170Z"
     },
     "tmdb:1127887": {
-      "v": "yes",
+      "v": "no",
       "name": "Luke Thompson",
       "tid": 1127887,
       "wt_pid": null,
@@ -49737,7 +49576,7 @@
       "at": "2026-12-20T00:06:26.911Z"
     },
     "tmdb:1439488": {
-      "v": "yes",
+      "v": "no",
       "name": "Claudia Jessie",
       "tid": 1439488,
       "wt_pid": null,
@@ -49747,7 +49586,7 @@
       "at": "2026-12-20T00:06:32.862Z"
     },
     "tmdb:1856875": {
-      "v": "yes",
+      "v": "no",
       "name": "Golda Rosheuvel",
       "tid": 1856875,
       "wt_pid": null,
@@ -49757,7 +49596,7 @@
       "at": "2026-12-20T00:06:42.059Z"
     },
     "tmdb:2223752": {
-      "v": "yes",
+      "v": "no",
       "name": "Simone Ashley",
       "tid": 2223752,
       "wt_pid": null,
@@ -49767,7 +49606,7 @@
       "at": "2026-12-20T00:08:08.918Z"
     },
     "tmdb:1216606": {
-      "v": "yes",
+      "v": "no",
       "name": "Gugu Mbatha-Raw",
       "tid": 1216606,
       "wt_pid": null,
@@ -49777,7 +49616,7 @@
       "at": "2026-12-20T00:09:20.788Z"
     },
     "tmdb:1398879": {
-      "v": "yes",
+      "v": "no",
       "name": "Karen Pittman",
       "tid": 1398879,
       "wt_pid": null,
@@ -49787,7 +49626,7 @@
       "at": "2026-12-20T00:09:22.448Z"
     },
     "tmdb:1201716": {
-      "v": "yes",
+      "v": "no",
       "name": "Bel Powley",
       "tid": 1201716,
       "wt_pid": null,
@@ -51217,7 +51056,7 @@
       "at": "2026-12-20T00:09:33.001Z"
     },
     "tmdb:3555": {
-      "v": "yes",
+      "v": "no",
       "name": "Jeremy Swift",
       "tid": 3555,
       "wt_pid": null,
@@ -51227,7 +51066,7 @@
       "at": "2026-12-20T00:19:20.983Z"
     },
     "tmdb:2519330": {
-      "v": "yes",
+      "v": "no",
       "name": "Toheeb Jimoh",
       "tid": 2519330,
       "wt_pid": null,
@@ -52717,7 +52556,7 @@
       "at": "2026-12-20T00:22:07.902Z"
     },
     "tmdb:501": {
-      "v": "yes",
+      "v": "no",
       "name": "Dakota Fanning",
       "tid": 501,
       "wt_pid": null,
@@ -52727,7 +52566,7 @@
       "at": "2026-12-20T00:22:36.348Z"
     },
     "tmdb:2684114": {
-      "v": "yes",
+      "v": "no",
       "name": "Nicholas Podany",
       "tid": 2684114,
       "wt_pid": null,
@@ -52737,7 +52576,7 @@
       "at": "2026-12-20T00:23:07.007Z"
     },
     "tmdb:1731315": {
-      "v": "yes",
+      "v": "no",
       "name": "Edward Bluemel",
       "tid": 1731315,
       "wt_pid": null,
@@ -52747,7 +52586,7 @@
       "at": "2026-12-20T00:24:07.096Z"
     },
     "tmdb:469462": {
-      "v": "yes",
+      "v": "no",
       "name": "Fran\u00e7ois Arnaud",
       "tid": 469462,
       "wt_pid": null,
@@ -52757,7 +52596,7 @@
       "at": "2026-12-20T00:27:54.143Z"
     },
     "tmdb:1008607": {
-      "v": "yes",
+      "v": "no",
       "name": "Sophie N\u00e9lisse",
       "tid": 1008607,
       "wt_pid": null,
