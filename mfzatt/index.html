@@ -71,12 +71,12 @@
   </div>
   <div class="erabar" id="erabar"></div>
   <div class="controls">
-    <input type="search" id="q" placeholder="Search actor or title..." oninput="render()"/>
+    <input type="search" id="q" placeholder="Search movie title..." oninput="render()"/>
     <button class="btn" id="undoBtn" onclick="undoLast()" disabled>Undo</button>
     <button class="btn" id="restBtn" onclick="markRestNo()">Pass Rest</button>
   </div>
 </header>
-<main id="list"><div class="empty">Loading actors...</div></main>
+<main id="list"><div class="empty">Loading movies...</div></main>
 <footer>
   <button class="btn" onclick="openTok()">GitHub Token</button>
   <button class="btn primary" id="syncBtn" onclick="syncGitHub()">Sync</button>
