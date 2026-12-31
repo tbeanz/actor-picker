@@ -548,7 +548,17 @@
       "img": "",
       "overview": "",
       "at": "2026-12-31T21:55:58.315Z"
+    },
+    "lb:wuthering-heights-2026": {
+      "v": "no",
+      "slug": "wuthering-heights-2026",
+      "title": "Wuthering Heights",
+      "name": "Wuthering Heights",
+      "year": "2026",
+      "img": "https://image.tmdb.org/t/p/w185/tHEUPDaoE9qZHNT6d6Bo4jKedbr.jpg",
+      "overview": "Tragedy strikes when Heathcliff falls in love with Catherine Earnshaw, a woman from a wealthy family in 18th-century England.",
+      "at": "2026-12-31T22:52:10.729Z"
     }
   },
-  "updated_at": "2026-12-31T21:56:02.236Z"
+  "updated_at": "2026-12-31T22:52:42.303Z"
 }
