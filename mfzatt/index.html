@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>MFZatt Watchlist Picker</title>
+<style>
+  :root{--bg:#0b0f17;--card:#131a26;--card2:#1a2333;--txt:#f1f5f9;--mut:#94a3b8;--acc:#38bdf8;--yes:#22c55e;--no:#ef4444;--bdr:#243044}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:92px}
+  header{position:sticky;top:0;z-index:20;background:rgba(11,15,23,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--bdr);padding:calc(env(safe-area-inset-top,18px) + 18px) 14px 10px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .title{font-weight:700;font-size:17px}
+  .counts{font-size:12px;color:var(--mut)}
+  .counts b{color:var(--txt)}
+  .row1{display:flex;gap:6px;margin-bottom:8px}
+  .tab{flex:1;text-align:center;border:1px solid var(--bdr);background:var(--card);color:var(--mut);padding:6px 6px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+  .tab.active{background:var(--acc);color:#06121e;border-color:var(--acc)}
+  .stepper{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
+  .stepbtn{background:var(--card);border:1px solid var(--bdr);color:var(--txt);padding:7px 11px;border-radius:10px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+  .stepbtn:disabled{opacity:.38;cursor:default}
+  .stepmid{flex:1;text-align:center;background:var(--card2);border:1px solid var(--bdr);color:var(--txt);padding:7px 8px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+  .stepmid.active{border-color:var(--acc);color:var(--acc)}
+  .erabar{display:none;flex-wrap:wrap;gap:6px;margin-bottom:8px;padding:8px;background:var(--card);border:1px solid var(--bdr);border-radius:10px}
+  .erabar.open{display:flex}
+  .erabtn{flex:1 1 30%;background:var(--card2);border:1px solid var(--bdr);color:var(--txt);padding:6px 8px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;text-align:center}
+  .controls{display:flex;gap:8px;align-items:center}
+  input[type=search]{flex:1;min-width:0;background:var(--card);border:1px solid var(--bdr);color:var(--txt);padding:8px 11px;border-radius:10px;font-size:14px}
+  .btn{background:var(--card2);border:1px solid var(--bdr);color:var(--txt);padding:8px 11px;border-radius:10px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+  .btn.primary{background:var(--acc);color:#06121e;border-color:var(--acc)}
+  main{padding:10px 14px;max-width:760px;margin:0 auto}
+  .grp{margin:14px 0 8px;padding:6px 10px;background:var(--card2);border-left:3px solid var(--acc);border-radius:6px;display:flex;justify-content:space-between;align-items:center}
+  .grp .gt{font-weight:700;font-size:13px}
+  .grp .gd{font-size:11px;color:var(--mut)}
+  .card{display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:9px;margin-bottom:8px}
+  .card.v-yes{border-color:rgba(34,197,94,.55);background:rgba(34,197,94,.08)}
+  .card.v-no{border-color:rgba(239,68,68,.55);background:rgba(239,68,68,.08)}
+  .av{width:54px;height:72px;border-radius:8px;object-fit:cover;background:#1e293b;flex-shrink:0}
+  .av.ph{display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--mut);font-size:16px}
+  .info{flex:1;min-width:0}
+  .nm{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sub{font-size:12px;color:var(--acc);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .meta{font-size:11px;color:var(--mut);margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .acts{display:flex;flex-direction:column;gap:6px;flex-shrink:0}
+  .vbtn{width:64px;padding:7px 0;border-radius:8px;border:1px solid var(--bdr);background:var(--card2);color:var(--txt);font-weight:700;font-size:12px;cursor:pointer;touch-action:manipulation}
+  .vbtn.yes.on{background:var(--yes);border-color:var(--yes);color:#04130a}
+  .vbtn.no.on{background:var(--no);border-color:var(--no);color:#fff}
+  footer{position:fixed;bottom:0;left:0;right:0;z-index:20;background:rgba(11,15,23,.97);backdrop-filter:blur(10px);border-top:1px solid var(--bdr);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:space-between;align-items:center}
+  .toast{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:8px 14px;border-radius:999px;font-size:12px;border:1px solid var(--bdr);opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+  .toast.show{opacity:1}
+  .empty{text-align:center;color:var(--mut);padding:36px 12px;font-size:14px}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:40}
+  .modal.open{display:flex}
+  .mbox{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:16px;width:100%;max-width:420px}
+  .mbox h3{margin:0 0 8px;font-size:16px}
+  .mbox p{margin:0 0 10px;font-size:12px;color:var(--mut)}
+  .mbox input{width:100%;background:var(--bg);border:1px solid var(--bdr);color:var(--txt);padding:9px;border-radius:8px;margin-bottom:10px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="title">MFZatt Picker</div>
+    <div class="counts" id="counts">Loading...</div>
+  </div>
+  <div class="row1" id="row1"></div>
+  <div class="stepper">
+    <button class="stepbtn" id="prevBtn" onclick="stepTab(-1)">&#9664; Prev</button>
+    <button class="stepmid" id="midBtn" onclick="void(0)">Tab 1 of 1</button>
+    <button class="stepbtn" id="nextBtn" onclick="stepTab(1)">Next &#9654;</button>
+  </div>
+  <div class="erabar" id="erabar"></div>
+  <div class="controls">
+    <input type="search" id="q" placeholder="Search actor or title..." oninput="render()"/>
+    <button class="btn" id="undoBtn" onclick="undoLast()" disabled>Undo</button>
+    <button class="btn" id="restBtn" onclick="markRestNo()">Pass Rest</button>
+  </div>
+</header>
+<main id="list"><div class="empty">Loading actors...</div></main>
+<footer>
+  <button class="btn" onclick="openTok()">GitHub Token</button>
+  <button class="btn primary" id="syncBtn" onclick="syncGitHub()">Sync</button>
+  <button class="btn" onclick="exportJson()">Export JSON</button>
+</footer>
+<div class="toast" id="toast"></div>
+<div class="modal" id="tokModal">
+  <div class="mbox">
+    <h3>GitHub Sync Setup</h3>
+    <p>Paste a GitHub Fine-Grained PAT with Contents Read/Write access to <b>tbeanz/actor-picker</b>. Stored only in this browser.</p>
+    <input type="password" id="tokInput" placeholder="github_pat_..."/>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn" onclick="closeTok()">Cancel</button>
+      <button class="btn primary" onclick="saveTok()">Save Token</button>
+    </div>
+  </div>
+</div>
+<script>
+const GH_OWNER="tbeanz",GH_REPO="actor-picker",STATE_PATH="mfzatt/mfzatt_state.json",DATA_PATH="mfzatt_data.json";
+const LS_STATE="mfz_st",LS_BUILD="mfz_bid",LS_PAT="actor_gh_pat",LS_DIRTY="mfz_dirty";
+let DATA={tabs:[]},STATE={decisions:{},new_items:[]},ACTIVE="1",LAST_SCRIPTED="1",UNDO_STACK=[];
+
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2200)}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function ini(n){return String(n||"?").split(/\s+/).slice(0,2).map(w=>w[0]||"").join("").toUpperCase()||"?"}
+function getDirty(){try{return JSON.parse(localStorage.getItem(LS_DIRTY)||"{}")}catch(e){return{}}}
+function setDirty(d){localStorage.setItem(LS_DIRTY,JSON.stringify(d));updateSyncBtn()}
+function updateSyncBtn(){const n=Object.keys(getDirty()).length;document.getElementById("syncBtn").textContent=n?`Sync (${n})`:"Sync"}
+function scriptedTabs(){const its=(DATA.items||[]).filter(x=>!STATE.decisions[x.key]);const out=[];for(let i=0;i<its.length;i+=25)out.push({id:String(i/25+1),items:its.slice(i,i+25)});return out}
+function rdTab(){return (DATA.tabs||[]).find(t=>String(t.id)==="rd")||null}
+
+function void(0){document.getElementById("erabar").classList.toggle("open")}
+function jumpEra(yrMin,yrMax){
+  const st=scriptedTabs();
+  let target=st[0];
+  for(const t of st){
+    const y=parseInt(((t.items||[])[0]||{}).watched_label||"0",10);
+    if(y && y>=yrMin && y<=yrMax){target=t;break}
+  }
+  if(target){ACTIVE=String(target.id);LAST_SCRIPTED=ACTIVE}
+  document.getElementById("erabar").classList.remove("open");
+  render();window.scrollTo(0,0);
+}
+function buildEraBar(){
+  const eras=[["2026",2026,2026],["2025",2025,2025],["2020-24",2020,2024],["2010s",2010,2019],["2000s",2000,2009],["Pre-2000",1900,1999]];
+  document.getElementById("erabar").innerHTML=eras.map(e=>`<button class="erabtn" onclick="jumpEra(${e[1]},${e[2]})">${e[0]}</button>`).join("");
+}
+
+function stepTab(dir){
+  const st=scriptedTabs();if(!st.length)return;
+  let idx=st.findIndex(t=>String(t.id)===String(ACTIVE));
+  if(idx<0)idx=Math.max(0,st.findIndex(t=>String(t.id)===String(LAST_SCRIPTED)));
+  const nxt=st[Math.min(st.length-1,Math.max(0,idx+dir))];
+  if(nxt){ACTIVE=String(nxt.id);LAST_SCRIPTED=ACTIVE;render();window.scrollTo(0,0)}
+}
+
+async function init(){
+  try{
+    const [dr,sr]=await Promise.all([fetch(DATA_PATH+"?t="+Date.now()),fetch("mfzatt_state.json?t="+Date.now())]);
+    DATA=await dr.json();
+    const rem=await sr.json();
+    const bid=DATA.build_id||rem.build_id||"v4";
+    if(localStorage.getItem(LS_BUILD)!==bid){localStorage.removeItem(LS_STATE);localStorage.setItem(LS_BUILD,bid)}
+    let loc=null;try{loc=JSON.parse(localStorage.getItem(LS_STATE)||"null")}catch(e){}
+    STATE=Object.assign({full_state:{},new_watches:[],reconsider:[],no_by_title:{}},rem,loc||{});
+    const dirty=getDirty();
+    for(const [k,v] of Object.entries(dirty)){if(v&&v.v)STATE.decisions[k]=v;else delete STATE.decisions[k]}
+    localStorage.setItem(LS_STATE,JSON.stringify(STATE));
+    const st=scriptedTabs();
+    if((STATE.new_items||[]).length)ACTIVE="new";
+    else if((STATE.reconsider||[]).length)ACTIVE="rec";
+    else if(st.length){ACTIVE=String(st[0].id);LAST_SCRIPTED=ACTIVE}
+    buildEraBar();updateSyncBtn();render();
+  }catch(e){document.getElementById("list").innerHTML=`<div class="empty">Load error: ${esc(e.message)}</div>`}
+}
+
+function saveLocal(){localStorage.setItem(LS_STATE,JSON.stringify(STATE))}
+
+function vote(key,val,meta){
+  const prev=STATE.decisions[key]?JSON.parse(JSON.stringify(STATE.decisions[key])):null;
+  const cur=prev?prev.v:null;
+  const nxt=(cur===val)?null:val;
+  UNDO_STACK.push([{key,prev,meta}]);
+  applyVote(key,nxt,meta);
+  saveLocal();render();
+}
+
+function applyVote(key,nxt,meta){
+  const dirty=getDirty();
+  const now=new Date().toISOString();
+  if(!nxt){
+    delete STATE.decisions[key];
+    dirty[key]=null;
+  }else{
+    const rec={v:nxt,slug:meta.slug||"",title:meta.title||"",name:meta.title||meta.name||"",tid:meta.tid||null,wt_pid:meta.wt_pid||null,img:meta.img||"",role:meta.role||"",titles:meta.titles||meta.title||"",at:now};
+    STATE.decisions[key]=rec;
+    dirty[key]=rec;
+    if(nxt==="no" && meta.title_key){
+      STATE.no_by_title[meta.key||key]=STATE.no_by_title[meta.key||key]||{};
+      STATE.no_by_title[meta.key||key][meta.title_key]=now;
+    }
+  }
+  setDirty(dirty);
+}
+
+function undoLast(){
+  const batch=UNDO_STACK.pop();
+  if(!batch)return;
+  for(const item of batch){
+    if(item.prev){
+      STATE.decisions[item.key]=item.prev;
+      const d=getDirty();d[item.key]=item.prev;setDirty(d);
+    }else{
+      applyVote(item.key,null,item.meta||{});
+    }
+  }
+  saveLocal();render();toast("Undid last action");
+}
+
+function visibleItems(){
+  const q=document.getElementById("q").value.trim().toLowerCase();
+  let items=[];
+  if(ACTIVE==="new")items=(STATE.new_items||[]).filter(x=>!STATE.decisions[x.key]);
+  else if(ACTIVE==="rec")items=(STATE.reconsider||[]).filter(x=>!STATE.decisions[x.key]||STATE.decisions[x.key].v!=="yes");
+  else if(ACTIVE==="no")items=Object.entries(STATE.decisions).filter(([,v])=>v&&v.v==="no").map(([k,v])=>Object.assign({key:k},v));
+  else if(ACTIVE==="rd")items=(rdTab()||{}).items||[];
+  else{const t=scriptedTabs().find(x=>String(x.id)===String(ACTIVE));items=t?t.items:[]}
+  if(!q)return items;
+  return items.filter(x=>(x.name||"").toLowerCase().includes(q)||(x.titles||x.title||x.group_title||"").toLowerCase().includes(q)||(x.role||"").toLowerCase().includes(q));
+}
+
+function markRestNo(){
+  if(ACTIVE==="no"){toast("Already on NO tab");return}
+  const items=visibleItems().filter(x=>!STATE.decisions[x.key]);
+  if(!items.length){toast("No undecided actors here");return}
+  const batch=[];
+  for(const x of items){
+    batch.push({key:x.key,prev:null,meta:x});
+    applyVote(x.key,"no",x);
+  }
+  UNDO_STACK.push(batch);
+  saveLocal();render();toast(`Marked ${items.length} as PASS`);
+}
+
+function setTab(id){
+  ACTIVE=String(id);
+  if(ACTIVE!=="new"&&ACTIVE!=="rec"&&ACTIVE!=="rd"&&ACTIVE!=="no")LAST_SCRIPTED=ACTIVE;
+  render();window.scrollTo(0,0);
+}
+
+function render(){
+  let yesN=0,noN=0;
+  for(const v of Object.values(STATE.decisions)){if(v&&v.v==="yes")yesN++;else if(v&&v.v==="no")noN++}
+  document.getElementById("counts").innerHTML=`<b>${yesN}</b> ADD &middot; <b>${noN}</b> PASS`;
+  document.getElementById("undoBtn").disabled=!UNDO_STACK.length;
+
+  const newList=(STATE.new_items||[]).filter(x=>!STATE.decisions[x.key]);
+  const recList=(STATE.reconsider||[]).filter(x=>!STATE.decisions[x.key]||STATE.decisions[x.key].v!=="yes");
+  const rd=rdTab();
+  const r1=[];
+  if(newList.length)r1.push({id:"new",lbl:`New (${newList.length})`});
+  if(recList.length)r1.push({id:"rec",lbl:`Retry (${recList.length})`});
+  if(rd)r1.push({id:"rd",lbl:`Reality/Doc`});
+  r1.push({id:"no",lbl:`PASS (${noN})`});
+  document.getElementById("row1").innerHTML=r1.map(t=>`<button class="tab ${String(ACTIVE)===String(t.id)?"active":""}" onclick="setTab('${t.id}')">${esc(t.lbl)}</button>`).join("");
+
+  const st=scriptedTabs();
+  let sIdx=st.findIndex(t=>String(t.id)===String(ACTIVE));
+  const isScripted=(sIdx>=0);
+  if(!isScripted)sIdx=Math.max(0,st.findIndex(t=>String(t.id)===String(LAST_SCRIPTED)));
+  const curSt=st[sIdx];
+  const yr=curSt&&curSt.items&&curSt.items[0]&&curSt.items[0].watched_label?` (${curSt.items[0].watched_label.slice(0,4)})`:"";
+  const mid=document.getElementById("midBtn");
+  mid.textContent=curSt?`Tab ${sIdx+1} of ${st.length}${yr}`:"Scripted Tabs";
+  mid.classList.toggle("active",isScripted);
+  mid.onclick=()=>{if(!isScripted&&curSt){setTab(curSt.id)}else{void(0)}};
+  document.getElementById("prevBtn").disabled=(!st.length||sIdx<=0);
+  document.getElementById("nextBtn").disabled=(!st.length||sIdx>=st.length-1);
+
+  const items=visibleItems();
+  const el=document.getElementById("list");
+  if(!items.length){el.innerHTML=`<div class="empty">Nothing to review in this tab.</div>`;return}
+  let html="",lastGrp="";
+  for(const x of items){
+    const gt=x.group_title||x.title||"";
+    if(gt && gt!==lastGrp && ACTIVE!=="no"){
+      lastGrp=gt;
+      html+=`<div class="grp"><span class="gt">${esc(gt)}</span><span class="gd">${esc(x.watched_label||"")}</span></div>`;
+    }
+    const v=(STATE.decisions[x.key]||{}).v||"";
+    const imgHtml=x.img?`<img class="av" loading="lazy" src="${esc(x.img)}" onerror="this.outerHTML='<div class=\\'av ph\\'>${esc(ini(x.name))}</div>'"/>`:`<div class="av ph">${esc(ini(x.name))}</div>`;
+    const sub=(x.year||"")+(x.overview?" &middot; "+x.overview:"");
+    const also=(x.titles&&x.titles.includes(","))?`Also in: ${x.titles}`:(!x.role?"":(x.titles&&x.titles!==x.group_title?x.titles:""));
+    html+=`<div class="card ${v?"v-"+v:""}" data-k="${esc(x.key)}">${imgHtml}<div class="info"><div class="nm">${esc(x.title||x.name)}</div><div class="sub">${esc(sub)}</div>${also?`<div class="meta">${esc(also)}</div>`:""}</div><div class="acts"><button class="vbtn yes ${v==="yes"?"on":""}" data-v="yes">ADD</button><button class="vbtn no ${v==="no"?"on":""}" data-v="no">PASS</button></div></div>`;
+  }
+  el.innerHTML=html;
+}
+
+function openTok(){document.getElementById("tokInput").value=localStorage.getItem(LS_PAT)||"";document.getElementById("tokModal").classList.add("open")}
+function closeTok(){document.getElementById("tokModal").classList.remove("open")}
+function saveTok(){localStorage.setItem(LS_PAT,document.getElementById("tokInput").value.trim());closeTok();toast("Token saved")}
+
+function ghUrl(p){return ["https://","api.","github.com","/repos/",GH_OWNER,"/",GH_REPO,"/contents/",p].join("")}
+async function syncGitHub(){
+  const pat=localStorage.getItem(LS_PAT);
+  if(!pat){openTok();return}
+  const btn=document.getElementById("syncBtn");
+  btn.disabled=true;btn.textContent="Syncing...";
+  const hdrs={"Authorization":"Bearer "+pat,"Accept":"application/vnd.github+json","Content-Type":"application/json"};
+  try{
+    for(let attempt=0;attempt<3;attempt++){
+      const gr=await fetch(ghUrl(STATE_PATH)+"?ref=main&t="+Date.now(),{headers:hdrs});
+      if(!gr.ok)throw new Error("GitHub GET "+gr.status);
+      const gj=await gr.json();
+      let b64=(gj.content||"").replace(/\n/g,"");if(!b64&&gj.sha){const br=await fetch(["https://","api.","github.com","/repos/",GH_OWNER,"/",GH_REPO,"/git/blobs/",gj.sha].join(""),{headers:hdrs});if(!br.ok)throw new Error("Blob GET "+br.status);b64=((await br.json()).content||"").replace(/\n/g,"")}const rem=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b64),c=>c.charCodeAt(0))));
+      const dirty=getDirty();
+      rem.decisions=rem.decisions||{};
+      rem.no_by_title=rem.no_by_title||{};
+      for(const [k,v] of Object.entries(dirty)){
+        if(v&&v.v){rem.decisions[k]=v;if(v.v==="no"&&STATE.no_by_title[k])rem.no_by_title[k]=Object.assign(rem.no_by_title[k]||{},STATE.no_by_title[k])}
+        else delete rem.decisions[k];
+      }
+      const voted=new Set(Object.keys(rem.decisions));
+      rem.new_items=(rem.new_items||[]).filter(x=>!voted.has(x.key));
+      rem.reconsider=(rem.reconsider||[]).filter(x=>!rem.decisions[x.key]||rem.decisions[x.key].v!=="yes");
+      const app=Object.entries(rem.decisions).filter(([,v])=>v&&v.v==="yes").map(([k,v])=>({key:k,name:v.name||"",tid:v.tid||null}));
+      rem.yes_count=app.length;rem.approved_yes=app;rem.updated_at=new Date().toISOString();
+      const body={message:"Sync MFZatt votes",content:(()=>{const u=new TextEncoder().encode(JSON.stringify(rem,null,2));let s="";for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)})(),sha:gj.sha,branch:"main"};
+      const pr=await fetch(ghUrl(STATE_PATH),{method:"PUT",headers:hdrs,body:JSON.stringify(body)});
+      if(pr.status===409)continue;
+      if(!pr.ok)throw new Error("GitHub PUT "+pr.status);
+      STATE=rem;localStorage.setItem(LS_STATE,JSON.stringify(STATE));setDirty({});render();toast("Synced to GitHub!");return;
+    }
+    throw new Error("Sync conflict, try again");
+  }catch(e){toast(e.message)}finally{btn.disabled=false;updateSyncBtn()}
+}
+
+function exportJson(){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(STATE,null,2)],{type:"application/json"}));
+  a.download="mfzatt_state.json";a.click();
+}
+let _stmr=null,isSyncing=false;const _os=syncGitHub;syncGitHub=async function(){if(isSyncing)return;isSyncing=true;try{await _os()}finally{isSyncing=false}};
+function schedSync(){clearTimeout(_stmr);_stmr=setTimeout(()=>{if(!isSyncing&&Object.keys(getDirty()).length)syncGitHub()},3500)}
+const _ov=vote,_om=markRestNo;vote=function(k,v,m){_ov(k,v,m);schedSync()};markRestNo=function(){_om();schedSync()};
+document.getElementById("list").addEventListener("click",e=>{const b=e.target.closest(".vbtn");if(!b)return;const c=b.closest(".card");const k=c&&c.dataset.k;if(!k)return;const m=visibleItems().find(x=>String(x.key)===k)||{key:k};vote(k,b.dataset.v,m)});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&!isSyncing&&Object.keys(getDirty()).length)syncGitHub()});
+init();
+</script>
+</body>
+</html>
