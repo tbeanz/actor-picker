@@ -23,17 +23,18 @@
   .stepmid.active{border-color:var(--acc);color:var(--acc)}
   .controls{display:flex;gap:8px;align-items:center}
   input[type=search]{flex:1;min-width:0;background:var(--card);border:1px solid var(--bdr);color:var(--txt);padding:8px 11px;border-radius:10px;font-size:14px}
-  .btn{background:var(--card2);border:1px solid var(--bdr);color:var(--txt);padding:8px 11px;border-radius:10px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+  .btn{background:var(--card2);border:1px solid var(--bdr);color:var(--txt);padding:8px 11px;border-radius:10px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
   .btn.primary{background:var(--acc);color:#06121e;border-color:var(--acc)}
   main{padding:10px 14px;max-width:760px;margin:0 auto}
   .card{display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:9px;margin-bottom:8px}
   .card.v-yes{border-color:rgba(34,197,94,.55);background:rgba(34,197,94,.08)}
   .card.v-no{border-color:rgba(239,68,68,.55);background:rgba(239,68,68,.08)}
+  .tap{display:flex;align-items:center;gap:11px;flex:1;min-width:0;cursor:pointer}
   .av{width:54px;height:78px;border-radius:8px;object-fit:cover;background:#1e293b;flex-shrink:0}
   .av.ph{display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--mut);font-size:14px}
   .info{flex:1;min-width:0}
   .nm{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .sub{font-size:12px;color:var(--acc);margin-top:2px}
+  .sub{font-size:12px;color:var(--acc);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .meta{font-size:11px;color:var(--mut);margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .acts{display:flex;flex-direction:column;gap:6px;flex-shrink:0}
   .vbtn{width:64px;padding:7px 0;border-radius:8px;border:1px solid var(--bdr);background:var(--card2);color:var(--txt);font-weight:700;font-size:12px;cursor:pointer}
@@ -43,11 +44,11 @@
   .toast{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:8px 14px;border-radius:999px;font-size:12px;border:1px solid var(--bdr);opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
   .toast.show{opacity:1}
   .empty{text-align:center;color:var(--mut);padding:36px 12px;font-size:14px}
-  .modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:40}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.76);display:none;align-items:center;justify-content:center;padding:16px;z-index:40}
   .modal.open{display:flex}
-  .mbox{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:16px;width:100%;max-width:420px}
-  .mbox h3{margin:0 0 8px;font-size:16px}
-  .mbox p{margin:0 0 10px;font-size:12px;color:var(--mut)}
+  .mbox{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:16px;width:100%;max-width:440px;max-height:85vh;overflow-y:auto}
+  .mbox h3{margin:0 0 6px;font-size:17px}
+  .mbox p{margin:0 0 12px;font-size:13px;color:var(--mut);line-height:1.45}
   .mbox input{width:100%;background:var(--bg);border:1px solid var(--bdr);color:var(--txt);padding:9px;border-radius:8px;margin-bottom:10px;font-size:13px}
 </style>
 </head>
@@ -64,7 +65,7 @@
     <button class="stepbtn" id="nextBtn">Next &#9654;</button>
   </div>
   <div class="controls">
-    <input type="search" id="q" placeholder="Search movie title..."/>
+    <input type="search" id="q" placeholder="Search title, actor, or director..."/>
     <button class="btn" id="undoBtn" disabled>Undo</button>
     <button class="btn" id="restBtn">Pass Rest</button>
   </div>
@@ -87,13 +88,17 @@
     </div>
   </div>
 </div>
+<div class="modal" id="detModal">
+  <div class="mbox" id="detBody"></div>
+</div>
 <script>
 const GH_OWNER="tbeanz",GH_REPO="actor-picker",STATE_PATH="mfzatt/mfzatt_state.json";
 const DATA_URL="/actor-picker/mfzatt/mfzatt_data.json",STATE_URL="/actor-picker/mfzatt/mfzatt_state.json";
 const LS_STATE="mfz_st",LS_BUILD="mfz_bid",LS_PAT="actor_gh_pat",LS_DIRTY="mfz_dirty";
 let DATA={items:[]},STATE={decisions:{},new_items:[]},ACTIVE="1",LAST_PG="1",UNDO=[],_stmr=null,isSyncing=false;
 
-const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const unent=s=>{const t=document.createElement("textarea");t.innerHTML=String(s||"");return t.value};
+const esc=s=>unent(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toast=m=>{const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2200)};
 const getDirty=()=>{try{return JSON.parse(localStorage.getItem(LS_DIRTY)||"{}")}catch(e){return{}}};
 const setDirty=d=>{localStorage.setItem(LS_DIRTY,JSON.stringify(d));const n=Object.keys(d).length;document.getElementById("syncBtn").textContent=n?`Sync (${n})`:"Sync"};
@@ -123,7 +128,7 @@ function applyVote(key,nxt,meta){
   const dirty=getDirty();
   if(!nxt){delete STATE.decisions[key];dirty[key]=null}
   else{
-    const rec={v:nxt,slug:meta.slug||"",title:meta.title||"",name:meta.title||"",year:meta.year||"",img:meta.img||"",overview:meta.overview||"",at:new Date().toISOString()};
+    const rec={v:nxt,slug:meta.slug||"",title:unent(meta.title||""),name:unent(meta.title||""),year:meta.year||"",img:meta.img||"",overview:unent(meta.overview||""),credits:unent(meta.credits||""),at:new Date().toISOString()};
     STATE.decisions[key]=rec;dirty[key]=rec;
   }
   setDirty(dirty);render();localStorage.setItem(LS_STATE,JSON.stringify(STATE));
@@ -134,24 +139,47 @@ function vote(key,val,meta){
   const prev=STATE.decisions[key]?JSON.parse(JSON.stringify(STATE.decisions[key])):null;
   const nxt=(prev&&prev.v===val)?null:val;
   UNDO.push([{key,prev,meta}]);
-  applyVote(key,nxt,meta);render();
+  applyVote(key,nxt,meta);
+}
+
+function openDetails(m){
+  const lbBase=["https://","letterboxd.com","/film/"].join("");
+  const tmBase=["https://www.","themoviedb.org","/"].join("");
+  const lbUrl=m.slug?lbBase+encodeURIComponent(m.slug)+"/":"";
+  const tmUrl=m.tid?tmBase+"movie/"+encodeURIComponent(m.tid):tmBase+"search?query="+encodeURIComponent(unent(m.title||""));
+  document.getElementById("detBody").innerHTML=`
+    <div style="display:flex;gap:12px;margin-bottom:12px">
+      ${m.img?`<img src="${esc(m.img)}" style="width:78px;height:114px;border-radius:8px;object-fit:cover;flex-shrink:0"/>`:""}
+      <div><h3>${esc(m.title||m.name)}</h3><div class="sub">${esc(m.year||"Unknown year")}</div>${m.credits?`<div class="meta" style="-webkit-line-clamp:3;margin-top:6px">${esc(m.credits)}</div>`:""}</div>
+    </div>
+    <p>${esc(m.overview||"No plot overview cached — tap Letterboxd or TMDB below for full details.")}</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
+      ${lbUrl?`<a class="btn" href="${lbUrl}" target="_blank" rel="noopener">Letterboxd</a>`:""}
+      <a class="btn primary" href="${tmUrl}" target="_blank" rel="noopener">TMDB</a>
+      <button class="btn" id="detClose">Close</button>
+    </div>`;
+  document.getElementById("detModal").classList.add("open");
+  document.getElementById("detClose").onclick=()=>document.getElementById("detModal").classList.remove("open");
 }
 
 function visibleItems(){
   const q=document.getElementById("q").value.trim().toLowerCase();
-  let items=[];
-  if(ACTIVE==="new")items=(STATE.new_items||[]).filter(x=>!STATE.decisions[x.key]);
-  else if(ACTIVE==="yes")items=Object.entries(STATE.decisions).filter(([,v])=>v&&v.v==="yes").map(([k,v])=>Object.assign({key:k},v));
-  else if(ACTIVE==="no")items=Object.entries(STATE.decisions).filter(([,v])=>v&&v.v==="no").map(([k,v])=>Object.assign({key:k},v));
-  else{const p=pages().find(x=>x.id===String(ACTIVE));items=p?p.items:[]}
-  if(!q)return items;
-  return items.filter(x=>(x.title||x.name||"").toLowerCase().includes(q)||(x.overview||"").toLowerCase().includes(q));
+  if(q){
+    const all=(DATA.items||[]).filter(x=>!STATE.decisions[x.key]);
+    return all.filter(x=>unent(x.title||x.name||"").toLowerCase().includes(q)||unent(x.credits||"").toLowerCase().includes(q)||unent(x.overview||"").toLowerCase().includes(q));
+  }
+  if(ACTIVE==="new")return (STATE.new_items||[]).filter(x=>!STATE.decisions[x.key]);
+  if(ACTIVE==="yes")return Object.entries(STATE.decisions).filter(([,v])=>v&&v.v==="yes").map(([k,v])=>Object.assign({key:k},v));
+  if(ACTIVE==="no")return Object.entries(STATE.decisions).filter(([,v])=>v&&v.v==="no").map(([k,v])=>Object.assign({key:k},v));
+  const p=pages().find(x=>x.id===String(ACTIVE));
+  return p?p.items:[];
 }
 
 function render(){
   let addN=0,passN=0;
   for(const v of Object.values(STATE.decisions)){if(v&&v.v==="yes")addN++;else if(v&&v.v==="no")passN++}
-  const dn=Object.keys(getDirty()).length;document.getElementById("counts").innerHTML=`<b>${addN}</b> ADD &middot; <b>${passN}</b> PASS &middot; <span style="color:${dn?"#f59e0b":"#22c55e"}">${dn?"Unsynced ("+dn+")":"Synced"}</span>`;
+  const dn=Object.keys(getDirty()).length;
+  document.getElementById("counts").innerHTML=`<b>${addN}</b> ADD &middot; <b>${passN}</b> PASS &middot; <span style="color:${dn?"#f59e0b":"#22c55e"}">${dn?"Unsynced ("+dn+")":"Synced"}</span>`;
   document.getElementById("undoBtn").disabled=!UNDO.length;
   const newList=(STATE.new_items||[]).filter(x=>!STATE.decisions[x.key]);
   const r1=[];
@@ -159,23 +187,24 @@ function render(){
   r1.push({id:"yes",lbl:`Added (${addN})`});
   r1.push({id:"no",lbl:`Passed (${passN})`});
   document.getElementById("row1").innerHTML=r1.map(t=>`<button class="tab ${ACTIVE===t.id?"active":""}" data-tab="${t.id}">${esc(t.lbl)}</button>`).join("");
-  const pgs=pages();
+  const pgs=pages(),q=document.getElementById("q").value.trim();
   let idx=pgs.findIndex(t=>t.id===String(ACTIVE));
-  const isPg=idx>=0;
-  if(!isPg)idx=Math.max(0,pgs.findIndex(t=>t.id===String(LAST_PG)));
+  const isPg=idx>=0&&!q;
+  if(idx<0)idx=Math.max(0,pgs.findIndex(t=>t.id===String(LAST_PG)));
   const cur=pgs[idx];
   const mid=document.getElementById("midBtn");
-  mid.textContent=cur?`Page ${idx+1} of ${pgs.length}`:"All Reviewed";
+  mid.textContent=q?"Search Results":(cur?`Page ${idx+1} of ${pgs.length}`:"All Reviewed");
   mid.classList.toggle("active",isPg);
-  document.getElementById("prevBtn").disabled=!pgs.length||idx<=0;
-  document.getElementById("nextBtn").disabled=!pgs.length||idx>=pgs.length-1;
+  document.getElementById("prevBtn").disabled=!!q||!pgs.length||idx<=0;
+  document.getElementById("nextBtn").disabled=!!q||!pgs.length||idx>=pgs.length-1;
   const items=visibleItems();
   const el=document.getElementById("list");
   if(!items.length){el.innerHTML=`<div class="empty">Nothing to review here.</div>`;return}
   el.innerHTML=items.map(x=>{
     const v=(STATE.decisions[x.key]||{}).v||"";
     const img=x.img?`<img class="av" loading="lazy" src="${esc(x.img)}"/>`:`<div class="av ph">FILM</div>`;
-    return `<div class="card ${v?"v-"+v:""}" data-k="${esc(x.key)}">${img}<div class="info"><div class="nm">${esc(x.title||x.name)}</div><div class="sub">${esc(x.year||"")}</div>${x.overview?`<div class="meta">${esc(x.overview)}</div>`:""}</div><div class="acts"><button class="vbtn yes ${v==="yes"?"on":""}" data-v="yes">ADD</button><button class="vbtn no ${v==="no"?"on":""}" data-v="no">PASS</button></div></div>`;
+    const sub=(x.year||"")+(x.credits?" \u00b7 "+x.credits:"");
+    return `<div class="card ${v?"v-"+v:""}" data-k="${esc(x.key)}"><div class="tap">${img}<div class="info"><div class="nm">${esc(x.title||x.name)}</div><div class="sub">${esc(sub)}</div>${x.overview?`<div class="meta">${esc(x.overview)}</div>`:""}</div></div><div class="acts"><button class="vbtn yes ${v==="yes"?"on":""}" data-v="yes">ADD</button><button class="vbtn no ${v==="no"?"on":""}" data-v="no">PASS</button></div></div>`;
   }).join("");
 }
 
@@ -208,14 +237,21 @@ async function syncGitHub(){
   }catch(e){toast(e.message)}finally{isSyncing=false;btn.disabled=false;setDirty(getDirty())}
 }
 
-document.getElementById("list").addEventListener("click",e=>{const b=e.target.closest(".vbtn");if(!b)return;const k=b.closest(".card").dataset.k;const m=visibleItems().find(x=>String(x.key)===k)||{key:k};vote(k,b.dataset.v,m)});
+document.getElementById("list").addEventListener("click",e=>{
+  const c=e.target.closest(".card");if(!c)return;
+  const k=c.dataset.k,m=visibleItems().find(x=>String(x.key)===k)||(DATA.items||[]).find(x=>String(x.key)===k)||{key:k};
+  const b=e.target.closest(".vbtn");
+  if(b){vote(k,b.dataset.v,m);return}
+  if(e.target.closest(".tap"))openDetails(m);
+});
+document.getElementById("detModal").addEventListener("click",e=>{if(e.target.id==="detModal")document.getElementById("detModal").classList.remove("open")});
 document.getElementById("row1").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){ACTIVE=b.dataset.tab;render();window.scrollTo(0,0)}});
 document.getElementById("prevBtn").onclick=()=>{const p=pages(),i=p.findIndex(t=>t.id===ACTIVE);if(i>0){ACTIVE=p[i-1].id;LAST_PG=ACTIVE;render();window.scrollTo(0,0)}};
 document.getElementById("nextBtn").onclick=()=>{const p=pages(),i=p.findIndex(t=>t.id===ACTIVE);if(i>=0&&i<p.length-1){ACTIVE=p[i+1].id;LAST_PG=ACTIVE;render();window.scrollTo(0,0)}};
 document.getElementById("midBtn").onclick=()=>{const p=pages();if(p.length&&!p.some(t=>t.id===ACTIVE)){ACTIVE=LAST_PG||p[0].id;render();window.scrollTo(0,0)}};
 document.getElementById("q").oninput=render;
-document.getElementById("undoBtn").onclick=()=>{const b=UNDO.pop();if(!b)return;for(const it of b)applyVote(it.key,it.prev?it.prev.v:null,it.prev||it.meta||{});render();toast("Undid")};
-document.getElementById("restBtn").onclick=()=>{const its=visibleItems().filter(x=>!STATE.decisions[x.key]);if(!its.length)return;UNDO.push(its.map(x=>({key:x.key,prev:null,meta:x})));for(const x of its)applyVote(x.key,"no",x);render();toast(`Passed ${its.length}`)};
+document.getElementById("undoBtn").onclick=()=>{const b=UNDO.pop();if(!b)return;for(const it of b)applyVote(it.key,it.prev?it.prev.v:null,it.prev||it.meta||{});toast("Undid")};
+document.getElementById("restBtn").onclick=()=>{const its=visibleItems().filter(x=>!STATE.decisions[x.key]);if(!its.length)return;UNDO.push(its.map(x=>({key:x.key,prev:null,meta:x})));for(const x of its)applyVote(x.key,"no",x);toast(`Passed ${its.length}`)};
 document.getElementById("tokBtn").onclick=()=>{document.getElementById("tokInput").value=localStorage.getItem(LS_PAT)||"";document.getElementById("tokModal").classList.add("open")};
 document.getElementById("tokCancel").onclick=()=>document.getElementById("tokModal").classList.remove("open");
 document.getElementById("tokSave").onclick=()=>{localStorage.setItem(LS_PAT,document.getElementById("tokInput").value.trim());document.getElementById("tokModal").classList.remove("open");toast("Token saved")};
