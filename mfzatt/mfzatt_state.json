@@ -547,7 +547,8 @@
       "year": "2026",
       "img": "",
       "overview": "",
-      "at": "2026-12-31T21:55:58.315Z"
+      "at": "2026-12-31T21:55:58.315Z",
+      "synced": true
     },
     "lb:wuthering-heights-2026": {
       "v": "no",
@@ -586,7 +587,7 @@
       "name": "A Streetcar Named Desire",
       "year": "1951",
       "img": "https://image.tmdb.org/t/p/w185/aicdlO5vt7z2ARm279eGzJeYCLQ.jpg",
-      "overview": "A disturbed, aging Southern belle moves in with her sister for solace — but being face-to-face with her brutish brother-in-law accelerates her downward spiral.",
+      "overview": "A disturbed, aging Southern belle moves in with her sister for solace \u2014 but being face-to-face with her brutish brother-in-law accelerates her downward spiral.",
       "at": "2026-12-31T23:08:43.729Z"
     },
     "lb:top-gun": {
@@ -832,11 +833,11 @@
     "lb:tar-2022": {
       "v": "no",
       "slug": "tar-2022",
-      "title": "TÁR",
-      "name": "TÁR",
+      "title": "T\u00c1R",
+      "name": "T\u00c1R",
       "year": "2022",
       "img": "https://image.tmdb.org/t/p/w185/dRVAlaU0vbG6hMf2K45NSiIyoUe.jpg",
-      "overview": "As celebrated conductor Lydia Tár starts rehearsals for a career-defining symphony, the consequences of her past choices begin to echo in the present.",
+      "overview": "As celebrated conductor Lydia T\u00e1r starts rehearsals for a career-defining symphony, the consequences of her past choices begin to echo in the present.",
       "at": "2026-12-31T23:20:02.738Z"
     },
     "lb:disenchanted": {
@@ -846,7 +847,7 @@
       "name": "Disenchanted",
       "year": "2022",
       "img": "https://image.tmdb.org/t/p/w185/uyNLq2Dc3s4IOdcYTU8ZtM2lTjb.jpg",
-      "overview": "Disillusioned with life in the city, feeling out of place in suburbia, and frustrated that her happily ever after hasn’t been so easy to find, Giselle turns to the magic of Andalasia for help. Accidentally transforming t",
+      "overview": "Disillusioned with life in the city, feeling out of place in suburbia, and frustrated that her happily ever after hasn\u2019t been so easy to find, Giselle turns to the magic of Andalasia for help. Accidentally transforming t",
       "at": "2026-12-31T23:20:26.352Z"
     },
     "lb:anora": {
@@ -860,5 +861,5 @@
       "at": "2026-12-31T23:21:12.028Z"
     }
   },
-  "updated_at": "2026-12-31T23:21:16.385Z"
+  "updated_at": "2026-12-31T23:24:57.444280+00:00"
 }
