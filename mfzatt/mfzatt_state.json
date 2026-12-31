@@ -788,7 +788,17 @@
       "img": "https://image.tmdb.org/t/p/w185/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
       "overview": "All unemployed, Ki-taek's family takes peculiar interest in the wealthy and glamorous Parks for their livelihood until they get entangled in an unexpected incident.",
       "at": "2026-12-31T23:17:45.757Z"
+    },
+    "lb:once-upon-a-time-in-hollywood": {
+      "v": "no",
+      "slug": "once-upon-a-time-in-hollywood",
+      "title": "Once Upon a Time... in Hollywood",
+      "name": "Once Upon a Time... in Hollywood",
+      "year": "2019",
+      "img": "https://image.tmdb.org/t/p/w185/8j58iEBw9pOXFD2L0nt0ZXeHviB.jpg",
+      "overview": "Los Angeles, 1969. TV star Rick Dalton, a struggling actor specializing in westerns, and stuntman Cliff Booth, his best friend, try to survive in a constantly changing movie industry. Dalton is the neighbor of the young ",
+      "at": "2026-12-31T23:17:53.228Z"
     }
   },
-  "updated_at": "2026-12-31T23:17:50.033Z"
+  "updated_at": "2026-12-31T23:17:57.121Z"
 }
