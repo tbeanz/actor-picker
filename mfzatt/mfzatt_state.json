@@ -758,7 +758,17 @@
       "img": "https://image.tmdb.org/t/p/w185/eCOtqtfvn7mxGl6nfmq4b1exJRc.jpg",
       "overview": "In the not so distant future, Theodore, a lonely writer, purchases a newly developed operating system designed to meet the user's every need. To Theodore's surprise, a romantic relationship develops between him and his o",
       "at": "2026-12-31T23:14:10.484Z"
+    },
+    "lb:free-solo": {
+      "v": "no",
+      "slug": "free-solo",
+      "title": "Free Solo",
+      "name": "Free Solo",
+      "year": "2018",
+      "img": "https://image.tmdb.org/t/p/w185/v4QfYZMACODlWul9doN9RxE99ag.jpg",
+      "overview": "Follow Alex Honnold as he attempts to become the first person to ever free solo climb Yosemite's 3,000 foot high El Capitan wall. With no ropes or safety gear, this would arguably be the greatest feat in rock climbing hi",
+      "at": "2026-12-31T23:16:29.744Z"
     }
   },
-  "updated_at": "2026-12-31T23:14:14.416Z"
+  "updated_at": "2026-12-31T23:16:33.835Z"
 }
