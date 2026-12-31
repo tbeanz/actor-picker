@@ -587,7 +587,7 @@
       "name": "A Streetcar Named Desire",
       "year": "1951",
       "img": "https://image.tmdb.org/t/p/w185/aicdlO5vt7z2ARm279eGzJeYCLQ.jpg",
-      "overview": "A disturbed, aging Southern belle moves in with her sister for solace \u2014 but being face-to-face with her brutish brother-in-law accelerates her downward spiral.",
+      "overview": "A disturbed, aging Southern belle moves in with her sister for solace — but being face-to-face with her brutish brother-in-law accelerates her downward spiral.",
       "at": "2026-12-31T23:08:43.729Z"
     },
     "lb:top-gun": {
@@ -833,11 +833,11 @@
     "lb:tar-2022": {
       "v": "no",
       "slug": "tar-2022",
-      "title": "T\u00c1R",
-      "name": "T\u00c1R",
+      "title": "TÁR",
+      "name": "TÁR",
       "year": "2022",
       "img": "https://image.tmdb.org/t/p/w185/dRVAlaU0vbG6hMf2K45NSiIyoUe.jpg",
-      "overview": "As celebrated conductor Lydia T\u00e1r starts rehearsals for a career-defining symphony, the consequences of her past choices begin to echo in the present.",
+      "overview": "As celebrated conductor Lydia Tár starts rehearsals for a career-defining symphony, the consequences of her past choices begin to echo in the present.",
       "at": "2026-12-31T23:20:02.738Z"
     },
     "lb:disenchanted": {
@@ -847,7 +847,7 @@
       "name": "Disenchanted",
       "year": "2022",
       "img": "https://image.tmdb.org/t/p/w185/uyNLq2Dc3s4IOdcYTU8ZtM2lTjb.jpg",
-      "overview": "Disillusioned with life in the city, feeling out of place in suburbia, and frustrated that her happily ever after hasn\u2019t been so easy to find, Giselle turns to the magic of Andalasia for help. Accidentally transforming t",
+      "overview": "Disillusioned with life in the city, feeling out of place in suburbia, and frustrated that her happily ever after hasn’t been so easy to find, Giselle turns to the magic of Andalasia for help. Accidentally transforming t",
       "at": "2026-12-31T23:20:26.352Z"
     },
     "lb:anora": {
@@ -859,7 +859,18 @@
       "img": "https://image.tmdb.org/t/p/w185/cgXk2tNYhJZLXdBDO5DidAVzQ82.jpg",
       "overview": "A young sex worker from Brooklyn gets her chance at a Cinderella story when she meets and impulsively marries the son of an oligarch. Once the news reaches Russia, her fairytale is threatened as his parents set out to ge",
       "at": "2026-12-31T23:21:12.028Z"
+    },
+    "lb:the-tree-of-life-2011": {
+      "v": "no",
+      "slug": "the-tree-of-life-2011",
+      "title": "The Tree of Life",
+      "name": "The Tree of Life",
+      "year": "2011",
+      "img": "https://image.tmdb.org/t/p/w185/l8cwuB5WJSoj4uMAsnzuHBOMaSJ.jpg",
+      "overview": "The impressionistic story of a Texas family in the 1950s. The film follows the life journey of the eldest son, Jack, through the innocence of childhood to his disillusioned adult years as he tries to reconcile a complicated relationship with his father. Jack f",
+      "credits": "Terrence Malick, Brad Pitt, Jessica Chastain, Hunter McCracken, Sean Penn, Fiona Shaw, Tye Sheridan, Laramie Eppler, Will Wallace, Nicolas Gonda, Jessica Fuselier, Kelly Koonce, Bryce Boudoin, Jimmy Donaldson, Kameron Vaughn, Cole Cockburn",
+      "at": "2026-12-31T23:51:15.504Z"
     }
   },
-  "updated_at": "2026-12-31T23:50:01.368764+00:00"
+  "updated_at": "2026-12-31T23:51:19.418Z"
 }
