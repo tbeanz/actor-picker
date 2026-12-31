@@ -538,6 +538,17 @@
     "your-monster-2024"
   ],
   "new_items": [],
-  "decisions": {},
-  "updated_at": "2026-12-31T21:39:41.835088+00:00"
+  "decisions": {
+    "lb:la-bola-negra": {
+      "v": "yes",
+      "slug": "la-bola-negra",
+      "title": "La Bola Negra",
+      "name": "La Bola Negra",
+      "year": "2026",
+      "img": "",
+      "overview": "",
+      "at": "2026-12-31T21:55:58.315Z"
+    }
+  },
+  "updated_at": "2026-12-31T21:56:02.236Z"
 }
