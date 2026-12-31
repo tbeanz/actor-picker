@@ -828,7 +828,17 @@
       "img": "https://image.tmdb.org/t/p/w185/zjrJE0fpzPvX8saJXj8VNfcjBoU.jpg",
       "overview": "King Charles VI declares that Knight Jean de Carrouges settle his dispute with his squire, Jacques Le Gris, by challenging him to a duel.",
       "at": "2026-12-31T23:18:58.160Z"
+    },
+    "lb:tar-2022": {
+      "v": "no",
+      "slug": "tar-2022",
+      "title": "TÁR",
+      "name": "TÁR",
+      "year": "2022",
+      "img": "https://image.tmdb.org/t/p/w185/dRVAlaU0vbG6hMf2K45NSiIyoUe.jpg",
+      "overview": "As celebrated conductor Lydia Tár starts rehearsals for a career-defining symphony, the consequences of her past choices begin to echo in the present.",
+      "at": "2026-12-31T23:20:02.738Z"
     }
   },
-  "updated_at": "2026-12-31T23:19:02.082Z"
+  "updated_at": "2026-12-31T23:20:06.638Z"
 }
