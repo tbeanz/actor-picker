@@ -97,7 +97,7 @@ const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const toast=m=>{const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2200)};
 const getDirty=()=>{try{return JSON.parse(localStorage.getItem(LS_DIRTY)||"{}")}catch(e){return{}}};
 const setDirty=d=>{localStorage.setItem(LS_DIRTY,JSON.stringify(d));const n=Object.keys(d).length;document.getElementById("syncBtn").textContent=n?`Sync (${n})`:"Sync"};
-const pages=()=>{const its=(DATA.items||[]).filter(x=>!STATE.decisions[x.key]);const o=[];for(let i=0;i<its.length;i+=25)o.push({id:String(i/25+1),items:its.slice(i,i+25)});return o};
+const pages=()=>{const its=(DATA.items||[]).filter(x=>!STATE.decisions[x.key]).sort((a,b)=>String(b.year||"").localeCompare(String(a.year||"")));const o=[];for(let i=0;i<its.length;i+=25)o.push({id:String(i/25+1),items:its.slice(i,i+25)});return o};
 
 async function init(){
   try{
@@ -126,7 +126,7 @@ function applyVote(key,nxt,meta){
     const rec={v:nxt,slug:meta.slug||"",title:meta.title||"",name:meta.title||"",year:meta.year||"",img:meta.img||"",overview:meta.overview||"",at:new Date().toISOString()};
     STATE.decisions[key]=rec;dirty[key]=rec;
   }
-  setDirty(dirty);localStorage.setItem(LS_STATE,JSON.stringify(STATE));
+  setDirty(dirty);render();localStorage.setItem(LS_STATE,JSON.stringify(STATE));
   clearTimeout(_stmr);_stmr=setTimeout(()=>{if(!isSyncing&&Object.keys(getDirty()).length)syncGitHub()},3500);
 }
 
@@ -151,7 +151,7 @@ function visibleItems(){
 function render(){
   let addN=0,passN=0;
   for(const v of Object.values(STATE.decisions)){if(v&&v.v==="yes")addN++;else if(v&&v.v==="no")passN++}
-  document.getElementById("counts").innerHTML=`<b>${addN}</b> ADD &middot; <b>${passN}</b> PASS`;
+  const dn=Object.keys(getDirty()).length;document.getElementById("counts").innerHTML=`<b>${addN}</b> ADD &middot; <b>${passN}</b> PASS &middot; <span style="color:${dn?"#f59e0b":"#22c55e"}">${dn?"Unsynced ("+dn+")":"Synced"}</span>`;
   document.getElementById("undoBtn").disabled=!UNDO.length;
   const newList=(STATE.new_items||[]).filter(x=>!STATE.decisions[x.key]);
   const r1=[];
