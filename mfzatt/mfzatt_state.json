@@ -798,7 +798,27 @@
       "img": "https://image.tmdb.org/t/p/w185/8j58iEBw9pOXFD2L0nt0ZXeHviB.jpg",
       "overview": "Los Angeles, 1969. TV star Rick Dalton, a struggling actor specializing in westerns, and stuntman Cliff Booth, his best friend, try to survive in a constantly changing movie industry. Dalton is the neighbor of the young ",
       "at": "2026-12-31T23:17:53.228Z"
+    },
+    "lb:jojo-rabbit": {
+      "v": "no",
+      "slug": "jojo-rabbit",
+      "title": "Jojo Rabbit",
+      "name": "Jojo Rabbit",
+      "year": "2019",
+      "img": "https://image.tmdb.org/t/p/w185/1mqL7VG4Ix8wmxwypmCA1HTHBky.jpg",
+      "overview": "Jojo, a lonely German boy during World War II has his world shaken when he learns that his single mother is hiding a Jewish girl in their home. Influenced by a buffoonish imaginary version of Adolf Hitler, he begins to q",
+      "at": "2026-12-31T23:18:00.913Z"
+    },
+    "lb:frozen-2": {
+      "v": "no",
+      "slug": "frozen-2",
+      "title": "Frozen II",
+      "name": "Frozen II",
+      "year": "2019",
+      "img": "https://image.tmdb.org/t/p/w185/mINJaa34MtknCYl5AjtNJzWj8cD.jpg",
+      "overview": "Elsa, Anna, Kristoff and Olaf head far into the forest to learn the truth about an ancient mystery of their kingdom.",
+      "at": "2026-12-31T23:18:02.947Z"
     }
   },
-  "updated_at": "2026-12-31T23:17:57.121Z"
+  "updated_at": "2026-12-31T23:18:06.951Z"
 }
