@@ -139,7 +139,7 @@ async function init(){
     DATA=await dr.json();
     const rem=await sr.json();
     const bid=DATA.build_id||rem.build_id||"v4";
-    if(localStorage.getItem(LS_BUILD)!==bid){localStorage.removeItem(LS_STATE);localStorage.removeItem(LS_DIRTY);localStorage.setItem(LS_BUILD,bid)}
+    if(localStorage.getItem(LS_BUILD)!==bid){localStorage.removeItem(LS_STATE);localStorage.setItem(LS_BUILD,bid)}
     let loc=null;try{loc=JSON.parse(localStorage.getItem(LS_STATE)||"null")}catch(e){}
     STATE=Object.assign({full_state:{},new_watches:[],reconsider:[],no_by_title:{}},rem,loc||{});
     const dirty=getDirty();
@@ -270,8 +270,7 @@ function render(){
     const imgHtml=x.img?`<img class="av" loading="lazy" src="${esc(x.img)}" onerror="this.outerHTML='<div class=\\'av ph\\'>${esc(ini(x.name))}</div>'"/>`:`<div class="av ph">${esc(ini(x.name))}</div>`;
     const sub=x.role?x.role:(x.titles||x.title||"");
     const also=(x.titles&&x.titles.includes(","))?`Also in: ${x.titles}`:(!x.role?"":(x.titles&&x.titles!==x.group_title?x.titles:""));
-    const payload=esc(JSON.stringify({key:x.key,name:x.name,tid:x.tid,wt_pid:x.wt_pid,img:x.img,role:x.role,title:x.title,titles:x.titles,title_key:x.title_key}));
-    html+=`<div class="card ${v?"v-"+v:""}">${imgHtml}<div class="info"><div class="nm">${esc(x.name)}</div><div class="sub">${esc(sub)}</div>${also?`<div class="meta">${esc(also)}</div>`:""}</div><div class="acts"><button class="vbtn yes ${v==="yes"?"on":""}" onclick='vote("${esc(x.key)}","yes",${payload})'>YES</button><button class="vbtn no ${v==="no"?"on":""}" onclick='vote("${esc(x.key)}","no",${payload})'>NO</button></div></div>`;
+    html+=`<div class="card ${v?"v-"+v:""}" data-k="${esc(x.key)}">${imgHtml}<div class="info"><div class="nm">${esc(x.name)}</div><div class="sub">${esc(sub)}</div>${also?`<div class="meta">${esc(also)}</div>`:""}</div><div class="acts"><button class="vbtn yes ${v==="yes"?"on":""}" data-v="yes">YES</button><button class="vbtn no ${v==="no"?"on":""}" data-v="no">NO</button></div></div>`;
   }
   el.innerHTML=html;
 }
@@ -292,7 +291,7 @@ async function syncGitHub(){
       const gr=await fetch(ghUrl(STATE_PATH)+"?ref=main&t="+Date.now(),{headers:hdrs});
       if(!gr.ok)throw new Error("GitHub GET "+gr.status);
       const gj=await gr.json();
-      let b64=(gj.content||"").replace(/\n/g,"");if(!b64&&gj.sha){const br=await fetch(["https://","api.","github.com","/repos/",GH_OWNER,"/",GH_REPO,"/git/blobs/",gj.sha].join(""),{headers:hdrs});if(!br.ok)throw new Error("Blob GET "+br.status);b64=((await br.json()).content||"").replace(/\n/g,"")}const rem=JSON.parse(decodeURIComponent(escape(atob(b64))));
+      let b64=(gj.content||"").replace(/\n/g,"");if(!b64&&gj.sha){const br=await fetch(["https://","api.","github.com","/repos/",GH_OWNER,"/",GH_REPO,"/git/blobs/",gj.sha].join(""),{headers:hdrs});if(!br.ok)throw new Error("Blob GET "+br.status);b64=((await br.json()).content||"").replace(/\n/g,"")}const rem=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b64),c=>c.charCodeAt(0))));
       const dirty=getDirty();
       rem.full_state=rem.full_state||{};
       rem.no_by_title=rem.no_by_title||{};
@@ -305,7 +304,7 @@ async function syncGitHub(){
       rem.reconsider=(rem.reconsider||[]).filter(x=>!rem.full_state[x.key]||rem.full_state[x.key].v!=="yes");
       const app=Object.entries(rem.full_state).filter(([,v])=>v&&v.v==="yes").map(([k,v])=>({key:k,name:v.name||"",tid:v.tid||null}));
       rem.yes_count=app.length;rem.approved_yes=app;rem.updated_at=new Date().toISOString();
-      const body={message:"Sync actor votes",content:btoa(unescape(encodeURIComponent(JSON.stringify(rem,null,2)))),sha:gj.sha,branch:"main"};
+      const body={message:"Sync actor votes",content:(()=>{const u=new TextEncoder().encode(JSON.stringify(rem,null,2));let s="";for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)})(),sha:gj.sha,branch:"main"};
       const pr=await fetch(ghUrl(STATE_PATH),{method:"PUT",headers:hdrs,body:JSON.stringify(body)});
       if(pr.status===409)continue;
       if(!pr.ok)throw new Error("GitHub PUT "+pr.status);
@@ -320,6 +319,11 @@ function exportJson(){
   a.href=URL.createObjectURL(new Blob([JSON.stringify(STATE,null,2)],{type:"application/json"}));
   a.download="actor_state.json";a.click();
 }
+let _stmr=null,isSyncing=false;const _os=syncGitHub;syncGitHub=async function(){if(isSyncing)return;isSyncing=true;try{await _os()}finally{isSyncing=false}};
+function schedSync(){clearTimeout(_stmr);_stmr=setTimeout(()=>{if(!isSyncing&&Object.keys(getDirty()).length)syncGitHub()},3500)}
+const _ov=vote,_om=markRestNo;vote=function(k,v,m){_ov(k,v,m);schedSync()};markRestNo=function(){_om();schedSync()};
+document.getElementById("list").addEventListener("click",e=>{const b=e.target.closest(".vbtn");if(!b)return;const c=b.closest(".card");const k=c&&c.dataset.k;if(!k)return;const m=visibleItems().find(x=>String(x.key)===k)||{key:k};vote(k,b.dataset.v,m)});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&!isSyncing&&Object.keys(getDirty()).length)syncGitHub()});
 init();
 </script>
 </body>
