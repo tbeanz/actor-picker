@@ -1,6 +1,6 @@
 {
   "build_id": "v4_20261218_192747",
-  "yes_count": 1313,
+  "yes_count": 1314,
   "approved_yes": [
     {
       "key": "tmdb:198150",
@@ -6566,6 +6566,11 @@
       "key": "tmdb:987035",
       "name": "Charlie Barnett",
       "tid": 987035
+    },
+    {
+      "key": "tmdb:30616",
+      "name": "Rebecca Henderson",
+      "tid": 30616
     }
   ],
   "full_state": {
@@ -56668,6 +56673,16 @@
       "role": "Alan Zaveri",
       "titles": "Russian Doll",
       "at": "2026-12-31T22:07:58.327Z"
+    },
+    "tmdb:30616": {
+      "v": "yes",
+      "name": "Rebecca Henderson",
+      "tid": 30616,
+      "wt_pid": null,
+      "img": "https://image.tmdb.org/t/p/w185/6e9M5qhNr0TaziQxWLS91SZiS0D.jpg",
+      "role": "Lizzy",
+      "titles": "Russian Doll",
+      "at": "2026-12-31T22:13:04.912Z"
     }
   },
   "no_by_title": {
@@ -63743,19 +63758,6 @@
       "watched_label": "2026-12-21"
     },
     {
-      "key": "tmdb:30616",
-      "tid": 30616,
-      "wt_pid": null,
-      "name": "Rebecca Henderson",
-      "img": "https://image.tmdb.org/t/p/w185/6e9M5qhNr0TaziQxWLS91SZiS0D.jpg",
-      "role": "Lizzy",
-      "group_title": "Russian Doll",
-      "title": "Russian Doll",
-      "titles": "Russian Doll",
-      "title_key": "tv:84977",
-      "watched_label": "2026-12-21"
-    },
-    {
       "key": "tmdb:2838",
       "tid": 2838,
       "wt_pid": null,
@@ -70441,5 +70443,5 @@
     }
   ],
   "last_journal_cursor": "2026-12-31T20:58:40.365Z",
-  "updated_at": "2026-12-31T22:12:56.228Z"
+  "updated_at": "2026-12-31T22:13:09.641Z"
 }
