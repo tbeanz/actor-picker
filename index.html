@@ -97,7 +97,7 @@
 <script>
 const GH_OWNER="tbeanz",GH_REPO="actor-picker",STATE_PATH="actor_state.json",DATA_PATH="actor_data.json";
 const LS_STATE="actor_st",LS_BUILD="actor_bid",LS_PAT="actor_gh_pat",LS_DIRTY="actor_dirty";
-let DATA={tabs:[]},STATE={full_state:{},new_watches:[],reconsider:[],no_by_title:{}},ACTIVE="1",LAST_SCRIPTED="1",UNDO_STACK=[];
+let DATA={tabs:[]},STATE={full_state:{},new_watches:[],reconsider:[],no_by_title:{}},ACTIVE="1",LAST_SCRIPTED="1",UNDO_STACK=[],DISMISSED_REC=new Set();
 
 function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2200)}
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -176,7 +176,7 @@ function applyVote(key,nxt,meta){
     dirty[key]=rec;
     const tk=meta.title_key||(meta.title?"title:"+String(meta.title).toLowerCase().trim():"");if(nxt==="no"&&tk){
       STATE.no_by_title[meta.key||key]=STATE.no_by_title[meta.key||key]||{};
-      STATE.no_by_title[meta.key||key][tk]=now;if(ACTIVE==="rec")STATE.reconsider=(STATE.reconsider||[]).filter(x=>x.key!==key);
+      STATE.no_by_title[meta.key||key][tk]=now;if(ACTIVE==="rec"){DISMISSED_REC.add(key);STATE.reconsider=(STATE.reconsider||[]).filter(x=>x.key!==key);}
     }
   }
   setDirty(dirty);
@@ -186,7 +186,7 @@ function undoLast(){
   const batch=UNDO_STACK.pop();
   if(!batch)return;
   for(const item of batch){
-    if(item.prevRec&&!(STATE.reconsider||[]).some(x=>x.key===item.key))STATE.reconsider.unshift(item.prevRec);if(item.prevNb)STATE.no_by_title[item.key]=item.prevNb;else delete STATE.no_by_title[item.key];if(item.prev){
+    DISMISSED_REC.delete(item.key);if(item.prevRec&&!(STATE.reconsider||[]).some(x=>x.key===item.key))STATE.reconsider.unshift(item.prevRec);if(item.prevNb)STATE.no_by_title[item.key]=item.prevNb;else delete STATE.no_by_title[item.key];if(item.prev){
       STATE.full_state[item.key]=item.prev;
       const d=getDirty();d[item.key]=item.prev;setDirty(d);
     }else{
@@ -301,14 +301,14 @@ async function syncGitHub(){
       }
       const voted=new Set(Object.keys(rem.full_state));
       rem.new_watches=(rem.new_watches||[]).filter(x=>!voted.has(x.key));
-      const remIds=new Set((STATE.reconsider||[]).map(x=>x.key));rem.reconsider=(rem.reconsider||[]).filter(x=>remIds.has(x.key)&&(!rem.full_state[x.key]||rem.full_state[x.key].v!=="yes"));
+      rem.reconsider=(rem.reconsider||[]).filter(x=>!DISMISSED_REC.has(x.key)&&(!rem.full_state[x.key]||rem.full_state[x.key].v!=="yes"));
       const app=Object.entries(rem.full_state).filter(([,v])=>v&&v.v==="yes").map(([k,v])=>({key:k,name:v.name||"",tid:v.tid||null}));
       rem.yes_count=app.length;rem.approved_yes=app;rem.updated_at=new Date().toISOString();
       const body={message:"Sync actor votes",content:(()=>{const u=new TextEncoder().encode(JSON.stringify(rem,null,2));let s="";for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)})(),sha:gj.sha,branch:"main"};
       const pr=await fetch(ghUrl(STATE_PATH),{method:"PUT",headers:hdrs,body:JSON.stringify(body)});
       if(pr.status===409)continue;
       if(!pr.ok)throw new Error("GitHub PUT "+pr.status);
-      STATE=rem;localStorage.setItem(LS_STATE,JSON.stringify(STATE));setDirty({});render();toast("Synced to GitHub!");return;
+      STATE=rem;localStorage.setItem(LS_STATE,JSON.stringify(STATE));DISMISSED_REC.clear();setDirty({});render();toast("Synced to GitHub!");return;
     }
     throw new Error("Sync conflict, try again");
   }catch(e){toast(e.message)}finally{btn.disabled=false;updateSyncBtn()}
