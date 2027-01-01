@@ -128,7 +128,7 @@ function applyVote(key,nxt,meta){
   const dirty=getDirty();
   if(!nxt){delete STATE.decisions[key];dirty[key]=null}
   else{
-    const rec={v:nxt,slug:meta.slug||"",title:unent(meta.title||""),name:unent(meta.title||""),year:meta.year||"",img:meta.img||"",overview:unent(meta.overview||""),credits:unent(meta.credits||""),at:new Date().toISOString()};
+    const rec={v:nxt,tid:meta.tid||null,imdb:meta.imdb||"",src:meta.src||"watchlist",rel:meta.rel||"",slug:meta.slug||"",title:unent(meta.title||""),name:unent(meta.title||""),year:meta.year||"",img:meta.img||"",overview:unent(meta.overview||""),credits:unent(meta.credits||""),at:new Date().toISOString()};
     STATE.decisions[key]=rec;dirty[key]=rec;
   }
   setDirty(dirty);render();localStorage.setItem(LS_STATE,JSON.stringify(STATE));
@@ -203,7 +203,7 @@ function render(){
   el.innerHTML=items.map(x=>{
     const v=(STATE.decisions[x.key]||{}).v||"";
     const img=x.img?`<img class="av" loading="lazy" src="${esc(x.img)}"/>`:`<div class="av ph">FILM</div>`;
-    const sub=(x.year||"")+(x.credits?" \u00b7 "+x.credits:"");
+    const bgs=[x.src==="watched"?"Watched by Maggie":"On Maggie\x27s Watchlist",x.unrel?"Unreleased":""].filter(Boolean).join(" \u00b7 ");const sub=(x.year||"")+(bgs?" \u00b7 "+bgs:"")+(x.credits?" \u00b7 "+x.credits:"");
     return `<div class="card ${v?"v-"+v:""}" data-k="${esc(x.key)}"><div class="tap">${img}<div class="info"><div class="nm">${esc(x.title||x.name)}</div><div class="sub">${esc(sub)}</div>${x.overview?`<div class="meta">${esc(x.overview)}</div>`:""}</div></div><div class="acts"><button class="vbtn yes ${v==="yes"?"on":""}" data-v="yes">ADD</button><button class="vbtn no ${v==="no"?"on":""}" data-v="no">PASS</button></div></div>`;
   }).join("");
 }
@@ -220,8 +220,7 @@ async function syncGitHub(){
       const gr=await fetch(u+"?ref=main&t="+Date.now(),{headers:hdrs});
       if(!gr.ok)throw new Error("GitHub GET "+gr.status);
       const gj=await gr.json();
-      const b64=(gj.content||"").replace(/\n/g,"");
-      const rem=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b64),c=>c.charCodeAt(0))));
+      const rr=await fetch(u+"?ref=main&t="+Date.now(),{headers:Object.assign({},hdrs,{"Accept":"application/vnd.github.raw+json"})});if(!rr.ok)throw new Error("Raw GET "+rr.status);const rem=await rr.json();
       const dirty=getDirty();rem.decisions=rem.decisions||{};
       for(const [k,v] of Object.entries(dirty)){if(v&&v.v)rem.decisions[k]=v;else delete rem.decisions[k]}
       const voted=new Set(Object.keys(rem.decisions));
