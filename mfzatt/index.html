@@ -128,7 +128,7 @@ function applyVote(key,nxt,meta){
   const dirty=getDirty();
   if(!nxt){delete STATE.decisions[key];dirty[key]=null}
   else{
-    const rec={v:nxt,tid:meta.tid||null,imdb:meta.imdb||"",src:meta.src||"watchlist",rel:meta.rel||"",slug:meta.slug||"",title:unent(meta.title||""),name:unent(meta.title||""),year:meta.year||"",img:meta.img||"",overview:unent(meta.overview||""),credits:unent(meta.credits||""),at:new Date().toISOString()};
+    const rec={v:nxt,tid:meta.tid||null,imdb:meta.imdb||"",src:meta.src||"watchlist",rel:meta.rel||"",unrel:!!meta.unrel,slug:meta.slug||"",title:unent(meta.title||""),name:unent(meta.title||""),year:meta.year||"",img:meta.img||"",overview:unent(meta.overview||""),credits:unent(meta.credits||""),at:new Date().toISOString()};
     STATE.decisions[key]=rec;dirty[key]=rec;
   }
   setDirty(dirty);render();localStorage.setItem(LS_STATE,JSON.stringify(STATE));
@@ -138,7 +138,7 @@ function applyVote(key,nxt,meta){
 function vote(key,val,meta){
   const prev=STATE.decisions[key]?JSON.parse(JSON.stringify(STATE.decisions[key])):null;
   const nxt=(prev&&prev.v===val)?null:val;
-  UNDO.push([{key,prev,meta}]);
+  const prevNew=(STATE.new_items||[]).find(x=>x.key===key)||null;UNDO.push([{key,prev,prevNew,meta}]);
   applyVote(key,nxt,meta);
 }
 
@@ -249,7 +249,7 @@ document.getElementById("prevBtn").onclick=()=>{const p=pages(),i=p.findIndex(t=
 document.getElementById("nextBtn").onclick=()=>{const p=pages(),i=p.findIndex(t=>t.id===ACTIVE);if(i>=0&&i<p.length-1){ACTIVE=p[i+1].id;LAST_PG=ACTIVE;render();window.scrollTo(0,0)}};
 document.getElementById("midBtn").onclick=()=>{const p=pages();if(p.length&&!p.some(t=>t.id===ACTIVE)){ACTIVE=LAST_PG||p[0].id;render();window.scrollTo(0,0)}};
 document.getElementById("q").oninput=render;
-document.getElementById("undoBtn").onclick=()=>{const b=UNDO.pop();if(!b)return;for(const it of b)applyVote(it.key,it.prev?it.prev.v:null,it.prev||it.meta||{});toast("Undid")};
+document.getElementById("undoBtn").onclick=()=>{const b=UNDO.pop();if(!b)return;for(const it of b){if(it.prevNew&&!(STATE.new_items||[]).some(x=>x.key===it.key))STATE.new_items.unshift(it.prevNew);applyVote(it.key,it.prev?it.prev.v:null,it.prev||it.meta||{});}toast("Undid")};
 document.getElementById("restBtn").onclick=()=>{const its=visibleItems().filter(x=>!STATE.decisions[x.key]);if(!its.length)return;UNDO.push(its.map(x=>({key:x.key,prev:null,meta:x})));for(const x of its)applyVote(x.key,"no",x);toast(`Passed ${its.length}`)};
 document.getElementById("tokBtn").onclick=()=>{document.getElementById("tokInput").value=localStorage.getItem(LS_PAT)||"";document.getElementById("tokModal").classList.add("open")};
 document.getElementById("tokCancel").onclick=()=>document.getElementById("tokModal").classList.remove("open");
