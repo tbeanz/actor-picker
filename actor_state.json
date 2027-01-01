@@ -1,6 +1,6 @@
 {
   "build_id": "v4_20261218_192747",
-  "yes_count": 1319,
+  "yes_count": 1320,
   "approved_yes": [
     {
       "key": "tmdb:198150",
@@ -3131,6 +3131,11 @@
       "key": "tmdb:222143",
       "name": "Jordan Gavaris",
       "tid": 222143
+    },
+    {
+      "key": "tmdb:964792",
+      "name": "Jacob Anderson",
+      "tid": 964792
     },
     {
       "key": "tmdb:2416321",
@@ -42360,14 +42365,14 @@
       "at": "2026-12-19T23:55:10.065Z"
     },
     "tmdb:964792": {
-      "v": "no",
+      "v": "yes",
       "name": "Jacob Anderson",
       "tid": 964792,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/pyF5Zzt1PeumURQwBFcRtJPIwOF.jpg",
-      "role": "Grey Worm",
-      "titles": "Game of Thrones, Broadchurch",
-      "at": "2026-12-19T23:55:14.586Z"
+      "role": "Inston-Vee Vinder",
+      "titles": "Doctor Who",
+      "at": "2027-01-01T00:40:41.307Z"
     },
     "tmdb:213395": {
       "v": "no",
@@ -69973,19 +69978,6 @@
       "watched_label": "2026-12-25"
     },
     {
-      "key": "tmdb:964792",
-      "tid": 964792,
-      "wt_pid": null,
-      "name": "Jacob Anderson",
-      "img": "https://image.tmdb.org/t/p/w185/pyF5Zzt1PeumURQwBFcRtJPIwOF.jpg",
-      "role": "Inston-Vee Vinder",
-      "group_title": "Doctor Who",
-      "title": "Doctor Who",
-      "titles": "Doctor Who",
-      "title_key": "tv:57243",
-      "watched_label": "2026-12-25"
-    },
-    {
       "key": "tmdb:1260677",
       "tid": 1260677,
       "wt_pid": null,
@@ -70520,5 +70512,5 @@
     }
   ],
   "last_journal_cursor": "2026-12-31T23:37:18.120Z",
-  "updated_at": "2027-01-01T00:40:17.233Z"
+  "updated_at": "2027-01-01T00:40:45.387Z"
 }
