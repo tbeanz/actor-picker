@@ -1,6 +1,6 @@
 {
   "build_id": "v4_20261218_192747",
-  "yes_count": 1321,
+  "yes_count": 1323,
   "approved_yes": [
     {
       "key": "tmdb:198150",
@@ -6606,6 +6606,16 @@
       "key": "tmdb:30616",
       "name": "Rebecca Henderson",
       "tid": 30616
+    },
+    {
+      "key": "tmdb:2559506",
+      "name": "Hannah Einbinder",
+      "tid": 2559506
+    },
+    {
+      "key": "tmdb:5376",
+      "name": "Jean Smart",
+      "tid": 5376
     }
   ],
   "full_state": {
@@ -56718,6 +56728,26 @@
       "role": "Lizzy",
       "titles": "Russian Doll",
       "at": "2026-12-31T22:13:04.912Z"
+    },
+    "tmdb:2559506": {
+      "v": "yes",
+      "name": "Hannah Einbinder",
+      "tid": 2559506,
+      "wt_pid": null,
+      "img": "https://image.tmdb.org/t/p/w185/iWMeyJAghUYP3zxmOxzcYLU5G8Z.jpg",
+      "role": "Ava",
+      "titles": "Hacks",
+      "at": "2027-01-01T00:46:05.234Z"
+    },
+    "tmdb:5376": {
+      "v": "yes",
+      "name": "Jean Smart",
+      "tid": 5376,
+      "wt_pid": null,
+      "img": "https://image.tmdb.org/t/p/w185/gOvEAOtrtedfgS7oQvPgHuJV4F8.jpg",
+      "role": "Deborah Vance",
+      "titles": "Hacks",
+      "at": "2027-01-01T00:46:06.427Z"
     }
   },
   "no_by_title": {
@@ -66146,32 +66176,6 @@
       "watched_label": ""
     },
     {
-      "key": "tmdb:5376",
-      "tid": 5376,
-      "wt_pid": null,
-      "name": "Jean Smart",
-      "img": "https://image.tmdb.org/t/p/w185/gOvEAOtrtedfgS7oQvPgHuJV4F8.jpg",
-      "role": "Deborah Vance",
-      "group_title": "Hacks",
-      "title": "Hacks",
-      "titles": "Hacks",
-      "title_key": "tv:124101",
-      "watched_label": "2026-12-31"
-    },
-    {
-      "key": "tmdb:2559506",
-      "tid": 2559506,
-      "wt_pid": null,
-      "name": "Hannah Einbinder",
-      "img": "https://image.tmdb.org/t/p/w185/iWMeyJAghUYP3zxmOxzcYLU5G8Z.jpg",
-      "role": "Ava",
-      "group_title": "Hacks",
-      "title": "Hacks",
-      "titles": "Hacks",
-      "title_key": "tv:124101",
-      "watched_label": "2026-12-31"
-    },
-    {
       "key": "tmdb:2185770",
       "tid": 2185770,
       "wt_pid": null,
@@ -70504,5 +70508,5 @@
     }
   ],
   "last_journal_cursor": "2026-12-31T23:37:18.120Z",
-  "updated_at": "2027-01-01T00:40:54.911Z"
+  "updated_at": "2027-01-01T00:46:11.379Z"
 }
