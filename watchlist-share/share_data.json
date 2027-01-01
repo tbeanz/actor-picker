@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T16:57:18.143756+00:00",
+  "updated_at": "2027-01-01T23:23:29.928595+00:00",
   "known_plan_keys": [
     "movie:1003596",
     "movie:1008409",
@@ -1788,25 +1788,6 @@
     "tv:99747"
   ],
   "planning": [
-    {
-      "key": "movie:615121",
-      "type": "movie",
-      "tid": 615121,
-      "slug": "",
-      "title": "The Thomas Crown Affair",
-      "year": "2027",
-      "rel": "2027-03-03",
-      "unrel": true,
-      "img": "https://image.tmdb.org/t/p/w185/sT1TQeAy1PdRfPIb6rrM2DB7DB.jpg",
-      "overview": "A debonair, adventuresome man believes he has pulled off the perfect multi-million dollar heist, only to match wits with an insurance investigator who will do anything to get her man.",
-      "credits": "Michael B. Jordan, Adria Arjona, Kenneth Branagh, Lily Gladstone, Danai Gurira, Pilou Asb\u00e6k, Aiysha Hart",
-      "genres": "Crime, Romance, Thriller",
-      "runtime": 130,
-      "seasons": 0,
-      "rank": 0,
-      "added_at": "",
-      "is_new": false
-    },
     {
       "key": "movie:953295",
       "type": "movie",
@@ -10300,25 +10281,6 @@
       "seasons": 0,
       "rank": 75,
       "watched_at": "2026-08-06T12:06:00.000Z",
-      "is_new": false
-    },
-    {
-      "key": "movie:312221",
-      "type": "movie",
-      "tid": 312221,
-      "slug": "",
-      "title": "Creed",
-      "year": "2015",
-      "rel": "2015-11-25",
-      "unrel": false,
-      "img": "https://image.tmdb.org/t/p/w185/1BfTsk5VWuw8FCocAhCyqnRbEzq.jpg",
-      "overview": "The former World Heavyweight Champion Rocky Balboa serves as a trainer and mentor to Adonis Johnson, the son of his late friend and former rival Apollo Creed.",
-      "credits": "Ryan Coogler, Michael B. Jordan, Sylvester Stallone, Tessa Thompson, Phylicia Rash\u0101d, Andre Ward, Tony Bellew, Ritchie Coster, Jacob 'Stitch' Duran, Graham McTavish, Malik Bazille, Ricardo 'Padman' McGill, Gabriel Rosado",
-      "genres": "Drama",
-      "runtime": 133,
-      "seasons": 0,
-      "rank": 76,
-      "watched_at": "2026-08-02T19:22:00.000Z",
       "is_new": false
     },
     {
