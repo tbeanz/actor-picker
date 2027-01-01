@@ -1,6 +1,6 @@
 {
   "build_id": "v4_20261218_192747",
-  "yes_count": 1315,
+  "yes_count": 1316,
   "approved_yes": [
     {
       "key": "tmdb:198150",
@@ -176,6 +176,11 @@
       "key": "tmdb:9576",
       "name": "Gina Torres",
       "tid": 9576
+    },
+    {
+      "key": "tmdb:36669",
+      "name": "Rupert Friend",
+      "tid": 36669
     },
     {
       "key": "tmdb:94266",
@@ -13080,14 +13085,14 @@
       "at": "2026-12-18T22:31:04.673Z"
     },
     "tmdb:36669": {
-      "v": "no",
+      "v": "yes",
       "name": "Rupert Friend",
       "tid": 36669,
       "wt_pid": null,
-      "img": "https://image.tmdb.org/t/p/w185/aMOUdXtTlqtscPumbuvfcH1JB42.jpg",
-      "role": "Mr. Wickham",
-      "titles": "Pride & Prejudice, Jurassic World Rebirth",
-      "at": "2026-12-18T22:31:04.674Z"
+      "img": "https://image.tmdb.org/t/p/w185/a3HeMHmlXnoRlHLX9h31ZdZgCXM.jpg",
+      "role": "Patrick",
+      "titles": "Youth",
+      "at": "2027-01-01T00:39:43.589Z"
     },
     "tmdb:36663": {
       "v": "no",
@@ -69654,19 +69659,6 @@
       "watched_label": "2026-12-19"
     },
     {
-      "key": "tmdb:36669",
-      "tid": 36669,
-      "wt_pid": null,
-      "name": "Rupert Friend",
-      "img": "https://image.tmdb.org/t/p/w185/a3HeMHmlXnoRlHLX9h31ZdZgCXM.jpg",
-      "role": "Patrick",
-      "group_title": "Youth",
-      "title": "Youth",
-      "titles": "Youth",
-      "title_key": "tv:285418",
-      "watched_label": ""
-    },
-    {
       "key": "tmdb:22125",
       "tid": 22125,
       "wt_pid": null,
@@ -70552,5 +70544,5 @@
     }
   ],
   "last_journal_cursor": "2026-12-31T23:37:18.120Z",
-  "updated_at": "2027-01-01T00:39:12.487Z"
+  "updated_at": "2027-01-01T00:39:47.940Z"
 }
