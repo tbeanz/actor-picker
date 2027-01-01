@@ -1,6 +1,6 @@
 {
   "build_id": "v4_20261218_192747",
-  "yes_count": 1320,
+  "yes_count": 1321,
   "approved_yes": [
     {
       "key": "tmdb:198150",
@@ -3136,6 +3136,11 @@
       "key": "tmdb:964792",
       "name": "Jacob Anderson",
       "tid": 964792
+    },
+    {
+      "key": "tmdb:1216606",
+      "name": "Gugu Mbatha-Raw",
+      "tid": 1216606
     },
     {
       "key": "tmdb:2416321",
@@ -45335,14 +45340,14 @@
       "at": "2026-12-20T00:08:08.918Z"
     },
     "tmdb:1216606": {
-      "v": "no",
+      "v": "yes",
       "name": "Gugu Mbatha-Raw",
       "tid": 1216606,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/sHAnv0kw5JHzWBOP7gAezwqgl8J.jpg",
-      "role": "Hannah Shoenfeld",
-      "titles": "The Morning Show, The Woman in Cabin 10, Loki",
-      "at": "2026-12-20T00:09:20.788Z"
+      "role": "Tish Jones",
+      "titles": "Doctor Who",
+      "at": "2027-01-01T00:40:50.954Z"
     },
     "tmdb:1398879": {
       "v": "no",
@@ -70030,19 +70035,6 @@
       "watched_label": "2026-12-25"
     },
     {
-      "key": "tmdb:1216606",
-      "tid": 1216606,
-      "wt_pid": null,
-      "name": "Gugu Mbatha-Raw",
-      "img": "https://image.tmdb.org/t/p/w185/sHAnv0kw5JHzWBOP7gAezwqgl8J.jpg",
-      "role": "Tish Jones",
-      "group_title": "Doctor Who",
-      "title": "Doctor Who",
-      "titles": "Doctor Who",
-      "title_key": "tv:57243",
-      "watched_label": "2026-12-25"
-    },
-    {
       "key": "tmdb:222051",
       "tid": 222051,
       "wt_pid": null,
@@ -70512,5 +70504,5 @@
     }
   ],
   "last_journal_cursor": "2026-12-31T23:37:18.120Z",
-  "updated_at": "2027-01-01T00:40:45.387Z"
+  "updated_at": "2027-01-01T00:40:54.911Z"
 }
