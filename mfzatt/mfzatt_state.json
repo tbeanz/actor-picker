@@ -936,7 +936,18 @@
       "overview": "When Mona Friedman is cast in a bit part at a small community theater, she transforms from a shy, unassuming housewife into a zealous method actor willing to do anything to protect the artistic integrity of her marginal role—even if it means waging war against",
       "credits": "Jesse Eisenberg, Julianne Moore, Paul Giamatti, Halle Bailey, Colton Ryan, Eldar Isgandarov, K. Todd Freeman, Susan Blommaert, Bonnie Milligan, Bernadette Peters, Patrick Fabian, Cara Buono, Havana Rose Liu, Megumi Nakamura, Lilli Cooper",
       "at": "2026-12-31T23:59:42.600Z"
+    },
+    "lb:annie-hall": {
+      "v": "no",
+      "slug": "annie-hall",
+      "title": "Annie Hall",
+      "name": "Annie Hall",
+      "year": "1977",
+      "img": "https://image.tmdb.org/t/p/w185/dEtjPywhDbAXYjoFfhBC4U9unU7.jpg",
+      "overview": "New York comedian Alvy Singer falls in love with the ditsy Annie Hall.",
+      "credits": "Woody Allen, Diane Keaton, Tony Roberts, Carol Kane, Paul Simon, Shelley Duvall, Janet Margolin, Colleen Dewhurst, Christopher Walken, Donald Symington, Helen Ludlam, Mordecai Lawner, Joan Neuman, Jonathan Munk, Ruth Volner",
+      "at": "2027-01-01T00:00:56.729Z"
     }
   },
-  "updated_at": "2026-12-31T23:59:46.589Z"
+  "updated_at": "2027-01-01T00:01:00.695Z"
 }
