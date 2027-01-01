@@ -28930,9 +28930,9 @@
       "tid": 2044224,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/xDQyGetUDUehJvZquY2gbFb7Lks.jpg",
-      "role": "British Anchor",
-      "titles": "Spider-Man: No Way Home",
-      "at": "2026-12-19T00:43:23.208Z"
+      "role": "Agent Stinson",
+      "titles": "Stranger Things",
+      "at": "2027-01-01T16:45:22.074Z"
     },
     "tmdb:1370799": {
       "v": "no",
@@ -67656,7 +67656,8 @@
       "movie:634649": "2026-12-19T00:43:23.207Z"
     },
     "tmdb:2044224": {
-      "movie:634649": "2026-12-19T00:43:23.208Z"
+      "movie:634649": "2026-12-19T00:43:23.208Z",
+      "tv:66732": "2027-01-01T16:45:22.074Z"
     },
     "tmdb:1370799": {
       "movie:634649": "2026-12-19T00:43:23.208Z"
@@ -69537,19 +69538,6 @@
   "new_watches": [],
   "reconsider": [
     {
-      "key": "tmdb:2044224",
-      "tid": 2044224,
-      "wt_pid": null,
-      "name": "Paris Benjamin",
-      "img": "https://image.tmdb.org/t/p/w185/xDQyGetUDUehJvZquY2gbFb7Lks.jpg",
-      "role": "Agent Stinson",
-      "group_title": "Stranger Things",
-      "title": "Stranger Things",
-      "titles": "Stranger Things",
-      "title_key": "tv:66732",
-      "watched_label": "2027-01-01"
-    },
-    {
       "key": "tmdb:2149560",
       "tid": 2149560,
       "wt_pid": null,
@@ -70539,5 +70527,5 @@
     }
   ],
   "last_journal_cursor": "2027-01-01T12:07:24.586Z",
-  "updated_at": "2027-01-01T16:45:08.275Z"
+  "updated_at": "2027-01-01T16:45:26.064Z"
 }
