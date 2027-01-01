@@ -158,8 +158,8 @@ function saveLocal(){localStorage.setItem(LS_STATE,JSON.stringify(STATE))}
 function vote(key,val,meta){
   const prev=STATE.full_state[key]?JSON.parse(JSON.stringify(STATE.full_state[key])):null;
   const cur=prev?prev.v:null;
-  const nxt=(cur===val)?null:val;
-  UNDO_STACK.push([{key,prev,meta}]);
+  const nxt=(ACTIVE==="rec"&&val==="no")?"no":((cur===val)?null:val);
+  const prevRec=(STATE.reconsider||[]).find(x=>x.key===key)||null;const prevNb=STATE.no_by_title[key]?JSON.parse(JSON.stringify(STATE.no_by_title[key])):null;UNDO_STACK.push([{key,prev,prevRec,prevNb,meta}]);
   applyVote(key,nxt,meta);
   saveLocal();render();
 }
@@ -174,9 +174,9 @@ function applyVote(key,nxt,meta){
     const rec={v:nxt,name:meta.name||"",tid:meta.tid||null,wt_pid:meta.wt_pid||null,img:meta.img||"",role:meta.role||"",titles:meta.titles||meta.title||"",at:now};
     STATE.full_state[key]=rec;
     dirty[key]=rec;
-    if(nxt==="no" && meta.title_key){
+    const tk=meta.title_key||(meta.title?"title:"+String(meta.title).toLowerCase().trim():"");if(nxt==="no"&&tk){
       STATE.no_by_title[meta.key||key]=STATE.no_by_title[meta.key||key]||{};
-      STATE.no_by_title[meta.key||key][meta.title_key]=now;
+      STATE.no_by_title[meta.key||key][tk]=now;if(ACTIVE==="rec")STATE.reconsider=(STATE.reconsider||[]).filter(x=>x.key!==key);
     }
   }
   setDirty(dirty);
@@ -186,7 +186,7 @@ function undoLast(){
   const batch=UNDO_STACK.pop();
   if(!batch)return;
   for(const item of batch){
-    if(item.prev){
+    if(item.prevRec&&!(STATE.reconsider||[]).some(x=>x.key===item.key))STATE.reconsider.unshift(item.prevRec);if(item.prevNb)STATE.no_by_title[item.key]=item.prevNb;else delete STATE.no_by_title[item.key];if(item.prev){
       STATE.full_state[item.key]=item.prev;
       const d=getDirty();d[item.key]=item.prev;setDirty(d);
     }else{
@@ -210,11 +210,11 @@ function visibleItems(){
 
 function markRestNo(){
   if(ACTIVE==="no"){toast("Already on NO tab");return}
-  const items=visibleItems().filter(x=>!STATE.full_state[x.key]);
+  const items=ACTIVE==="rec"?visibleItems():visibleItems().filter(x=>!STATE.full_state[x.key]);
   if(!items.length){toast("No undecided actors here");return}
   const batch=[];
   for(const x of items){
-    batch.push({key:x.key,prev:null,meta:x});
+    batch.push({key:x.key,prev:STATE.full_state[x.key]||null,prevRec:x,prevNb:STATE.no_by_title[x.key]?JSON.parse(JSON.stringify(STATE.no_by_title[x.key])):null,meta:x});
     applyVote(x.key,"no",x);
   }
   UNDO_STACK.push(batch);
@@ -301,7 +301,7 @@ async function syncGitHub(){
       }
       const voted=new Set(Object.keys(rem.full_state));
       rem.new_watches=(rem.new_watches||[]).filter(x=>!voted.has(x.key));
-      rem.reconsider=(rem.reconsider||[]).filter(x=>!rem.full_state[x.key]||rem.full_state[x.key].v!=="yes");
+      const remIds=new Set((STATE.reconsider||[]).map(x=>x.key));rem.reconsider=(rem.reconsider||[]).filter(x=>remIds.has(x.key)&&(!rem.full_state[x.key]||rem.full_state[x.key].v!=="yes"));
       const app=Object.entries(rem.full_state).filter(([,v])=>v&&v.v==="yes").map(([k,v])=>({key:k,name:v.name||"",tid:v.tid||null}));
       rem.yes_count=app.length;rem.approved_yes=app;rem.updated_at=new Date().toISOString();
       const body={message:"Sync actor votes",content:(()=>{const u=new TextEncoder().encode(JSON.stringify(rem,null,2));let s="";for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)})(),sha:gj.sha,branch:"main"};
