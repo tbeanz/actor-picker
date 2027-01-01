@@ -1,6 +1,6 @@
 {
   "build_id": "v4_20261218_192747",
-  "yes_count": 1316,
+  "yes_count": 1318,
   "approved_yes": [
     {
       "key": "tmdb:198150",
@@ -298,6 +298,11 @@
       "tid": 1683343
     },
     {
+      "key": "tmdb:1607044",
+      "name": "Paul W. Downs",
+      "tid": 1607044
+    },
+    {
       "key": "tmdb:1475127",
       "name": "Gemma Whelan",
       "tid": 1475127
@@ -396,6 +401,11 @@
       "key": "tmdb:3700041",
       "name": "Paul Robalino",
       "tid": 3700041
+    },
+    {
+      "key": "tmdb:31507",
+      "name": "Rose Abdoo",
+      "tid": 31507
     },
     {
       "key": "tmdb:12835",
@@ -20445,14 +20455,14 @@
       "at": "2026-12-19T00:16:04.031Z"
     },
     "tmdb:1607044": {
-      "v": "no",
+      "v": "yes",
       "name": "Paul W. Downs",
       "tid": 1607044,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/xM5ssVi6fZPAtBuQcPM1qRBQSI1.jpg",
-      "role": "Sal",
-      "titles": "How It Ends, Broad City, Rough Night",
-      "at": "2026-12-19T00:16:04.032Z"
+      "role": "Jimmy",
+      "titles": "Hacks",
+      "at": "2027-01-01T00:40:06.106Z"
     },
     "tmdb:1398114": {
       "v": "no",
@@ -29735,14 +29745,14 @@
       "at": "2026-12-19T00:48:29.716Z"
     },
     "tmdb:31507": {
-      "v": "no",
+      "v": "yes",
       "name": "Rose Abdoo",
       "tid": 31507,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/6gl2EerGV1p4LS2smamymwgU6jH.jpg",
-      "role": "Gwen Chambers",
-      "titles": "Parenthood, Barb & Star Go to Vista Del Mar, Bless This Mess, My Best Friend's Wedding, Gilmore Girls: A Year in the Life",
-      "at": "2026-12-19T00:48:29.717Z"
+      "role": "Josefina",
+      "titles": "Hacks",
+      "at": "2027-01-01T00:40:09.866Z"
     },
     "tmdb:47953": {
       "v": "no",
@@ -69867,32 +69877,6 @@
       "watched_label": "2026-12-22"
     },
     {
-      "key": "tmdb:1607044",
-      "tid": 1607044,
-      "wt_pid": null,
-      "name": "Paul W. Downs",
-      "img": "https://image.tmdb.org/t/p/w185/xM5ssVi6fZPAtBuQcPM1qRBQSI1.jpg",
-      "role": "Jimmy",
-      "group_title": "Hacks",
-      "title": "Hacks",
-      "titles": "Hacks",
-      "title_key": "tv:124101",
-      "watched_label": "2026-12-31"
-    },
-    {
-      "key": "tmdb:31507",
-      "tid": 31507,
-      "wt_pid": null,
-      "name": "Rose Abdoo",
-      "img": "https://image.tmdb.org/t/p/w185/6gl2EerGV1p4LS2smamymwgU6jH.jpg",
-      "role": "Josefina",
-      "group_title": "Hacks",
-      "title": "Hacks",
-      "titles": "Hacks",
-      "title_key": "tv:124101",
-      "watched_label": "2026-12-31"
-    },
-    {
       "key": "tmdb:95102",
       "tid": 95102,
       "wt_pid": null,
@@ -70544,5 +70528,5 @@
     }
   ],
   "last_journal_cursor": "2026-12-31T23:37:18.120Z",
-  "updated_at": "2027-01-01T00:39:47.940Z"
+  "updated_at": "2027-01-01T00:40:10.397Z"
 }
