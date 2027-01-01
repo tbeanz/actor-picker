@@ -1,6 +1,6 @@
 {
   "build_id": "v4_20261218_192747",
-  "yes_count": 1323,
+  "yes_count": 1324,
   "approved_yes": [
     {
       "key": "tmdb:198150",
@@ -6616,6 +6616,11 @@
       "key": "tmdb:5376",
       "name": "Jean Smart",
       "tid": 5376
+    },
+    {
+      "key": "tmdb:2392602",
+      "name": "Poppy Liu",
+      "tid": 2392602
     }
   ],
   "full_state": {
@@ -56748,6 +56753,16 @@
       "role": "Deborah Vance",
       "titles": "Hacks",
       "at": "2027-01-01T00:46:06.427Z"
+    },
+    "tmdb:2392602": {
+      "v": "yes",
+      "name": "Poppy Liu",
+      "tid": 2392602,
+      "wt_pid": null,
+      "img": "https://image.tmdb.org/t/p/w185/i36QkUChZN7K8BQa1ReaZHes6L4.jpg",
+      "role": "Kiki",
+      "titles": "Hacks",
+      "at": "2027-01-01T00:46:28.056Z"
     }
   },
   "no_by_title": {
@@ -66228,19 +66243,6 @@
       "watched_label": "2026-12-31"
     },
     {
-      "key": "tmdb:2392602",
-      "tid": 2392602,
-      "wt_pid": null,
-      "name": "Poppy Liu",
-      "img": "https://image.tmdb.org/t/p/w185/i36QkUChZN7K8BQa1ReaZHes6L4.jpg",
-      "role": "Kiki",
-      "group_title": "Hacks",
-      "title": "Hacks",
-      "titles": "Hacks",
-      "title_key": "tv:124101",
-      "watched_label": "2026-12-31"
-    },
-    {
       "key": "tmdb:2417582",
       "tid": 2417582,
       "wt_pid": null,
@@ -70508,5 +70510,5 @@
     }
   ],
   "last_journal_cursor": "2026-12-31T23:37:18.120Z",
-  "updated_at": "2027-01-01T00:46:11.379Z"
+  "updated_at": "2027-01-01T00:46:32.322Z"
 }
