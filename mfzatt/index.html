@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"/>
 <title>MFZatt Watchlist Picker</title>
 <style>
   :root{--bg:#0b0f17;--card:#131a26;--card2:#1a2333;--txt:#f1f5f9;--mut:#94a3b8;--acc:#38bdf8;--yes:#22c55e;--no:#ef4444;--bdr:#243044}
@@ -50,6 +50,12 @@
   .mbox h3{margin:0 0 6px;font-size:17px}
   .mbox p{margin:0 0 12px;font-size:13px;color:var(--mut);line-height:1.45}
   .mbox input{width:100%;background:var(--bg);border:1px solid var(--bdr);color:var(--txt);padding:9px;border-radius:8px;margin-bottom:10px;font-size:13px}
+html, body, button, input, select, textarea, a {
+  touch-action: manipulation;
+}
+input, select, textarea {
+  font-size: 16px !important;
+}
 </style>
 </head>
 <body>
