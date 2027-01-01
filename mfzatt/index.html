@@ -100,6 +100,7 @@ let DATA={items:[]},STATE={decisions:{},new_items:[]},ACTIVE="1",LAST_PG="1",UND
 const unent=s=>{const t=document.createElement("textarea");t.innerHTML=String(s||"");return t.value};
 const esc=s=>unent(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toast=m=>{const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2200)};
+const saveLoc=()=>{const{tmdb_cache,lb_meta_cache,...slim}=STATE;localStorage.setItem(LS_STATE,JSON.stringify(slim))};
 const getDirty=()=>{try{return JSON.parse(localStorage.getItem(LS_DIRTY)||"{}")}catch(e){return{}}};
 const setDirty=d=>{localStorage.setItem(LS_DIRTY,JSON.stringify(d));const n=Object.keys(d).length;document.getElementById("syncBtn").textContent=n?`Sync (${n})`:"Sync"};
 const pages=()=>{const its=(DATA.items||[]).filter(x=>!STATE.decisions[x.key]).sort((a,b)=>String(b.year||"").localeCompare(String(a.year||"")));const o=[];for(let i=0;i<its.length;i+=25)o.push({id:String(i/25+1),items:its.slice(i,i+25)});return o};
@@ -116,7 +117,7 @@ async function init(){
     STATE=Object.assign({decisions:{},new_items:[]},rem,loc||{});
     const dirty=getDirty();
     for(const [k,v] of Object.entries(dirty)){if(v&&v.v)STATE.decisions[k]=v;else delete STATE.decisions[k]}
-    localStorage.setItem(LS_STATE,JSON.stringify(STATE));
+    saveLoc();
     const pgs=pages();
     if((STATE.new_items||[]).some(x=>!STATE.decisions[x.key]))ACTIVE="new";
     else if(pgs.length){ACTIVE=pgs[0].id;LAST_PG=ACTIVE}
@@ -131,7 +132,7 @@ function applyVote(key,nxt,meta){
     const rec={v:nxt,tid:meta.tid||null,imdb:meta.imdb||"",src:meta.src||"watchlist",rel:meta.rel||"",unrel:!!meta.unrel,slug:meta.slug||"",title:unent(meta.title||""),name:unent(meta.title||""),year:meta.year||"",img:meta.img||"",overview:unent(meta.overview||""),credits:unent(meta.credits||""),at:new Date().toISOString()};
     STATE.decisions[key]=rec;dirty[key]=rec;
   }
-  setDirty(dirty);render();localStorage.setItem(LS_STATE,JSON.stringify(STATE));
+  setDirty(dirty);render();saveLoc();
   clearTimeout(_stmr);_stmr=setTimeout(()=>{if(!isSyncing&&Object.keys(getDirty()).length)syncGitHub()},3500);
 }
 
@@ -231,7 +232,7 @@ async function syncGitHub(){
       const pr=await fetch(u,{method:"PUT",headers:hdrs,body:JSON.stringify({message:"Sync MFZatt votes",content:btoa(bin),sha:gj.sha,branch:"main"})});
       if(pr.status===409)continue;
       if(!pr.ok)throw new Error("GitHub PUT "+pr.status);
-      STATE=rem;localStorage.setItem(LS_STATE,JSON.stringify(STATE));setDirty({});render();toast("Synced to GitHub!");return;
+      STATE=rem;saveLoc();setDirty({});render();toast("Synced to GitHub!");return;
     }
   }catch(e){toast(e.message)}finally{isSyncing=false;btn.disabled=false;setDirty(getDirty())}
 }
