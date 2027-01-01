@@ -1194,9 +1194,25 @@
       "overview": "The story of J. Robert Oppenheimer's role in the development of the atomic bomb during World War II.",
       "credits": "Christopher Nolan, Cillian Murphy, Emily Blunt, Matt Damon, Robert Downey Jr., Florence Pugh, Josh Hartnett, Casey Affleck, Rami Malek, Kenneth Branagh, Benny Safdie, Jason Clarke, Dylan Arnold",
       "at": "2027-01-01T21:07:44.481Z"
+    },
+    "lb:interstellar": {
+      "v": "no",
+      "tid": 157336,
+      "imdb": "tt0816692",
+      "src": "watched",
+      "rel": "2014-11-04",
+      "unrel": false,
+      "slug": "interstellar",
+      "title": "Interstellar",
+      "name": "Interstellar",
+      "year": "2014",
+      "img": "https://image.tmdb.org/t/p/w185/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+      "overview": "The adventures of a group of explorers who make use of a newly discovered wormhole to surpass the limitations on human space travel and conquer the vast distances involved in an interstellar voyage.",
+      "credits": "Christopher Nolan, Matthew McConaughey, Anne Hathaway, Michael Caine, Jessica Chastain, Casey Affleck, Wes Bentley, Topher Grace, Mackenzie Foy, Ellen Burstyn, John Lithgow, Bill Irwin, David Gyasi",
+      "at": "2027-01-01T21:08:26.109Z"
     }
   },
-  "updated_at": "2027-01-01T21:07:48.503Z",
+  "updated_at": "2027-01-01T21:08:30.619Z",
   "tmdb_cache": {
     "mv:1288438:2027": {
       "tid": 1288438,
