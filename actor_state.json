@@ -1,6 +1,6 @@
 {
   "build_id": "v4_20261218_192747",
-  "yes_count": 1318,
+  "yes_count": 1319,
   "approved_yes": [
     {
       "key": "tmdb:198150",
@@ -3126,6 +3126,11 @@
       "key": "tmdb:1059597",
       "name": "Zoey Deutch",
       "tid": 1059597
+    },
+    {
+      "key": "tmdb:222143",
+      "name": "Jordan Gavaris",
+      "tid": 222143
     },
     {
       "key": "tmdb:2416321",
@@ -40815,14 +40820,14 @@
       "at": "2026-12-19T21:42:27.864Z"
     },
     "tmdb:222143": {
-      "v": "no",
+      "v": "yes",
       "name": "Jordan Gavaris",
       "tid": 222143,
       "wt_pid": null,
       "img": "https://image.tmdb.org/t/p/w185/ClIWbJx4T93QxRextCaEpMQVHS.jpg",
-      "role": "Felix Dawkins",
-      "titles": "Orphan Black: Echoes, Orphan Black, The Lake",
-      "at": "2026-12-19T21:42:36.132Z"
+      "role": "Logan",
+      "titles": "Hacks",
+      "at": "2027-01-01T00:40:13.214Z"
     },
     "tmdb:1359997": {
       "v": "no",
@@ -69916,19 +69921,6 @@
       "watched_label": "2026-12-31"
     },
     {
-      "key": "tmdb:222143",
-      "tid": 222143,
-      "wt_pid": null,
-      "name": "Jordan Gavaris",
-      "img": "https://image.tmdb.org/t/p/w185/ClIWbJx4T93QxRextCaEpMQVHS.jpg",
-      "role": "Logan",
-      "group_title": "Hacks",
-      "title": "Hacks",
-      "titles": "Hacks",
-      "title_key": "tv:124101",
-      "watched_label": "2026-12-31"
-    },
-    {
       "key": "tmdb:88932",
       "tid": 88932,
       "wt_pid": null,
@@ -70528,5 +70520,5 @@
     }
   ],
   "last_journal_cursor": "2026-12-31T23:37:18.120Z",
-  "updated_at": "2027-01-01T00:40:10.397Z"
+  "updated_at": "2027-01-01T00:40:17.233Z"
 }
