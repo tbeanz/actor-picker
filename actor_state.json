@@ -61113,6 +61113,46 @@
       "role": "Officer Morales",
       "titles": "Panic Room",
       "at": "2027-01-01T00:50:24.675Z"
+    },
+    "tmdb:167640": {
+      "v": "no",
+      "name": "Mayim Bialik",
+      "tid": 167640,
+      "wt_pid": null,
+      "img": "https://image.tmdb.org/t/p/w185/kPsafWVc5H565iTuwS85LtDvvsf.jpg",
+      "role": "Self - Host",
+      "titles": "Jeopardy!, Celebrity Jeopardy!",
+      "at": "2027-01-01T00:50:57.794Z"
+    },
+    "tmdb:1213789": {
+      "v": "no",
+      "name": "Johnny Gilbert",
+      "tid": 1213789,
+      "wt_pid": null,
+      "img": "https://image.tmdb.org/t/p/w185/kaemnryG3n9coES6AwsU2YJHRnD.jpg",
+      "role": "Announcer (voice)",
+      "titles": "Jeopardy!, Jeopardy! Masters, Celebrity Jeopardy!",
+      "at": "2027-01-01T00:50:59.614Z"
+    },
+    "tmdb:1218568": {
+      "v": "no",
+      "name": "Ken Jennings",
+      "tid": 1218568,
+      "wt_pid": null,
+      "img": "https://image.tmdb.org/t/p/w185/8AToAnfRNlIBT8zRKq24JdXVRu4.jpg",
+      "role": "Self - Host",
+      "titles": "Jeopardy!, Platonic, Jeopardy! Masters, Celebrity Jeopardy!, Jeopardy! The Greatest of All Time",
+      "at": "2027-01-01T00:51:00.803Z"
+    },
+    "tmdb:3027": {
+      "v": "no",
+      "name": "Stephen King",
+      "tid": 3027,
+      "wt_pid": null,
+      "img": "https://image.tmdb.org/t/p/w185/7r5nEzNanuEhmxtpsKE1uCBU5Jd.jpg",
+      "role": "Self",
+      "titles": "Jeopardy!",
+      "at": "2027-01-01T00:51:02.724Z"
     }
   },
   "no_by_title": {
@@ -69476,6 +69516,18 @@
     },
     "tmdb:59675": {
       "movie:4547": "2027-01-01T00:50:24.675Z"
+    },
+    "tmdb:167640": {
+      "tv:2912": "2027-01-01T00:50:57.794Z"
+    },
+    "tmdb:1213789": {
+      "tv:2912": "2027-01-01T00:50:59.614Z"
+    },
+    "tmdb:1218568": {
+      "tv:2912": "2027-01-01T00:51:00.803Z"
+    },
+    "tmdb:3027": {
+      "tv:2912": "2027-01-01T00:51:02.724Z"
     }
   },
   "new_watches": [],
@@ -70509,5 +70561,5 @@
     }
   ],
   "last_journal_cursor": "2026-12-31T23:37:18.120Z",
-  "updated_at": "2027-01-01T00:50:29.036Z"
+  "updated_at": "2027-01-01T00:51:07.227Z"
 }
