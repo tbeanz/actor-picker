@@ -1146,9 +1146,25 @@
       "overview": "Andy and her team of immortal warriors fight with renewed purpose as they face a powerful new foe threatening their mission to protect humanity.",
       "credits": "Victoria Mahoney, Charlize Theron, KiKi Layne, Matthias Schoenaerts, Marwan Kenzari, Luca Marinelli, Veronica Ngô, Chiwetel Ejiofor, Uma Thurman, Henry Golding, Kamil Nożyński, Slavko Sobin, Christophe Tek",
       "at": "2027-01-01T19:32:06.498Z"
+    },
+    "lb:the-rip-2026": {
+      "v": "no",
+      "tid": 1306368,
+      "imdb": "tt32642706",
+      "src": "watched",
+      "rel": "2026-01-13",
+      "unrel": false,
+      "slug": "the-rip-2026",
+      "title": "The Rip",
+      "name": "The Rip",
+      "year": "2026",
+      "img": "https://image.tmdb.org/t/p/w185/4wsYWH73Hb1B6noGIFaRQSAkuXj.jpg",
+      "overview": "Trust frays when a team of Miami cops discovers millions in cash inside a run-down stash house, calling everyone — and everything — into question.",
+      "credits": "Joe Carnahan, Matt Damon, Ben Affleck, Teyana Taylor, Steven Yeun, Catalina Sandino Moreno, Sasha Calle, Kyle Chandler, Scott Adkins, Daisuke Tsuji, Nestor Carbonell, Lina Esco, Alex Hernandez",
+      "at": "2027-01-01T21:07:15.098Z"
     }
   },
-  "updated_at": "2027-01-01T19:32:10.954Z",
+  "updated_at": "2027-01-01T21:07:19.860Z",
   "tmdb_cache": {
     "mv:1288438:2027": {
       "tid": 1288438,
