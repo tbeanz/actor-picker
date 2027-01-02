@@ -2,21 +2,6 @@
   "build_id": "v4_20270101",
   "items": [
     {
-      "key": "lb:wife-dog",
-      "slug": "wife-dog",
-      "tid": 1290000,
-      "imdb": "tt32359344",
-      "title": "Wife & Dog",
-      "year": "2027",
-      "img": "https://image.tmdb.org/t/p/w185/aRgu6xEsq3T7LcX0t0NzV6O5eYZ.jpg",
-      "overview": "Behind every great fortune lies a family willing to do anything to keep it. WIFE & DOG plunges into the seductive and treacherous world of the Fairbank family and their inner circle, where privilege is intoxicating, greed knows no bounds and succession is a blood sport. Beneath the veneer of refinement and extravagant ",
-      "added_at": "2026-12-31",
-      "credits": "Guy Ritchie, Benedict Cumberbatch, Rosamund Pike, Cosmo Jarvis, James Norton, Paddy Considine, Anthony Hopkins, Pip Torrens",
-      "src": "watchlist",
-      "rel": "2027-02-11",
-      "unrel": true
-    },
-    {
       "key": "lb:the-nightingale-2027",
       "slug": "the-nightingale-2027",
       "tid": 458896,
@@ -265,7 +250,7 @@
       "overview": "A lonely Frankenstein travels to 1930s Chicago to ask groundbreaking scientist Dr. Euphronious to create a companion for him. The two revive a murdered young woman and The Bride is born. But what ensues is beyond what either of them imagined.",
       "added_at": "2026-12-31",
       "credits": "Maggie Gyllenhaal, Jessie Buckley, Christian Bale, Peter Sarsgaard, John Magaro, Jeannie Berlin, Annette Bening, Jake Gyllenhaal, Pen\u00e9lope Cruz, Zlatko Buri\u0107, Louis Cancelmi, Julianne Hough, Matthew Maher",
-      "src": "watchlist",
+      "src": "watched",
       "rel": "2026-03-04",
       "unrel": false
     },
