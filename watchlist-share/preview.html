@@ -4,230 +4,122 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Maggie Preview">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Watchlist">
 <meta name="robots" content="noindex,nofollow">
-<title>Maggie & Taylor — Watchlist Preview</title>
+<title>Maggie & Taylor — Watchlist</title>
 <style>
-:root{
-  --bg:#0d1017;--card:#161b26;--card2:#1e2534;--text:#f1f5f9;--muted:#94a3b8;
-  --accent:#6366f1;--accent2:#818cf8;--border:#273043;--chip:#1e2638;
-}
-body.light{
-  --bg:#f8fafc;--card:#ffffff;--card2:#f1f5f9;--text:#0f172a;--muted:#475569;
-  --accent:#4f46e5;--accent2:#4338ca;--border:#cbd5e1;--chip:#e2e8f0;
-}
+:root{--bg:#0d1017;--card:#161b26;--card2:#1e2534;--text:#f1f5f9;--muted:#94a3b8;--accent:#6366f1;--accent2:#818cf8;--border:#273043;--chip:#1e2638}
+body.light{--bg:#f8fafc;--card:#ffffff;--card2:#f1f5f9;--text:#0f172a;--muted:#475569;--accent:#4f46e5;--accent2:#4338ca;--border:#cbd5e1;--chip:#e2e8f0}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;overscroll-behavior-y:none}
-input,select,textarea{font-size:16px !important}
-.app{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 28px)}
-.hdr{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:10px}
-.title-wrap{display:flex;align-items:center;gap:5px;flex-shrink:0}
+input,select{font-size:16px !important}
+.app{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 6px) 10px calc(env(safe-area-inset-bottom) + 20px)}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:6px}
 .app-title{font-size:16px;font-weight:700;white-space:nowrap}
-.preview-tag{font-size:9px;font-weight:700;padding:2px 5px;border-radius:99px;background:rgba(99,102,241,.2);color:var(--accent2);text-transform:uppercase;white-space:nowrap}
 .hdr-btns{display:flex;align-items:center;gap:4px;flex-shrink:0}
-.hbtn{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:99px;padding:5px 8px;font-size:11px;font-weight:600;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;cursor:pointer}
+.hbtn{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:99px;padding:4px 8px;font-size:11px;font-weight:600;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;cursor:pointer}
 .hbtn.active{background:var(--accent);border-color:var(--accent);color:#fff}
-.dot{width:7px;height:7px;border-radius:50%;background:#38bdf8;display:inline-block}
-.top-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--card);padding:4px;border-radius:12px;border:1px solid var(--border);margin-bottom:8px}
-.ttab{border:none;background:transparent;color:var(--muted);padding:8px 6px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer}
+.dot{width:6px;height:6px;border-radius:50%;background:#38bdf8;display:inline-block}
+.top-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--card);padding:3px;border-radius:10px;border:1px solid var(--border);margin-bottom:6px}
+.ttab{border:none;background:transparent;color:var(--muted);padding:5px 4px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer}
 .ttab.active{background:var(--accent);color:#fff}
-.sub-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:8px;scrollbar-width:none}
+.sub-tabs{display:flex;gap:5px;overflow-x:auto;margin-bottom:6px;scrollbar-width:none}
 .sub-tabs::-webkit-scrollbar{display:none}
-.stab{border:1px solid var(--border);background:var(--card);color:var(--muted);padding:6px 11px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer}
+.stab{border:1px solid var(--border);background:var(--card);color:var(--muted);padding:4px 9px;border-radius:99px;font-size:11px;font-weight:600;white-space:nowrap;cursor:pointer}
 .stab.active{background:var(--card2);color:var(--text);border-color:var(--accent2)}
-.controls{display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
-.search-row{display:flex;gap:6px}
-.search-in{flex:1;background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 11px;outline:none}
-.clear-btn{border:1px solid var(--border);background:var(--card);color:var(--muted);border-radius:10px;padding:0 11px;font-size:12px;font-weight:600}
-.filter-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.filter-row::-webkit-scrollbar{display:none}
-.sel{width:100%;min-width:0;background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:9px;padding:7px 8px;font-size:12px !important;font-weight:600}
-.meta-bar{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin-bottom:8px;padding:0 2px}
-.bulk-bar{display:flex;gap:6px;margin-bottom:10px}
-.bulk-btn{flex:1;border:1px solid var(--border);background:var(--card2);color:var(--text);border-radius:10px;padding:8px;font-size:12px;font-weight:700;cursor:pointer}
-.list{display:flex;flex-direction:column;gap:10px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px;display:flex;gap:10px}
-.poster-wrap{width:56px;height:84px;border-radius:8px;background:var(--card2);border:1px solid var(--border);flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:3px;font-size:9px;font-weight:700;color:var(--muted);line-height:1.2;cursor:pointer}.poster{width:100%;height:100%;object-fit:cover;display:block}
-.cbody{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between}
-.ctitle{font-size:15px;font-weight:700;line-height:1.25;margin-bottom:3px}
-.csub{font-size:11px;color:var(--muted);margin-bottom:5px}
-.badges{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
-.badge{font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--chip);color:var(--text)}
-.b-nf{background:rgba(229,9,20,.18);color:#ff6b72}
-.b-crave{background:rgba(0,168,225,.18);color:#38bdf8}
-.b-prime{background:rgba(0,168,232,.18);color:#60a5fa}
-.b-disney{background:rgba(59,130,246,.2);color:#93c5fd}
-.b-free{background:rgba(20,184,166,.18);color:#2dd4bf}
-.b-none{background:var(--card2);color:var(--muted)}
-.b-ctx{background:rgba(129,140,248,.16);color:var(--accent2)}
-.b-upd{background:rgba(56,189,248,.16);color:#38bdf8}
-.b-tag{background:transparent;border:1px solid var(--border);color:var(--muted);font-weight:600}
-.csyn{font-size:12px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:8px;line-height:1.35}
-.vote-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
-.vbtn{border:1px solid var(--border);background:var(--card2);color:var(--text);border-radius:8px;padding:7px 4px;font-size:12px;font-weight:700;cursor:pointer}
-.v-yes{border-color:rgba(16,185,129,.45);color:#34d399}
-.v-unsure{border-color:rgba(245,158,11,.45);color:#fbbf24}
-.v-seen{border-color:rgba(56,189,248,.45);color:#38bdf8}
-.v-no{border-color:rgba(239,68,68,.45);color:#f87171}
-.ep-bar{display:flex;align-items:center;justify-content:space-between;background:var(--card2);border:1px solid var(--border);border-radius:9px;padding:6px 8px;margin-top:4px;gap:6px}
-.ep-txt{font-size:12px;font-weight:700}
-.ep-btn{border:none;background:var(--accent);color:#fff;border-radius:7px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer}
-.footer{margin-top:18px;padding:12px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);text-align:center;line-height:1.55}
-.reset-btn{margin-top:8px;border:1px solid var(--border);background:var(--card);color:var(--muted);border-radius:99px;padding:5px 12px;font-size:11px;font-weight:600}
-.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.68);display:none;align-items:flex-end;justify-content:center;z-index:50;padding:12px}
-.modal-bg.open{display:flex}
-.modal{background:var(--card);border:1px solid var(--border);border-radius:18px;width:100%;max-width:500px;max-height:84vh;overflow-y:auto;padding:16px}
-.mhdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
-.mclose{border:1px solid var(--border);background:var(--card2);color:var(--text);border-radius:99px;padding:5px 10px;font-size:12px;font-weight:700}
-.ugroup{margin-bottom:12px}
-.ugtitle{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:5px}
-.uitem{background:var(--card2);border-radius:9px;padding:8px 10px;font-size:12px;margin-bottom:5px;line-height:1.4}
-.toast{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 18px);left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:8px 14px;border-radius:99px;font-size:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;border:1px solid #334155}
-.toast.show{opacity:1}
+.controls{display:flex;flex-direction:column;gap:5px;margin-bottom:7px}
+.search-row{display:flex;gap:5px;align-items:center}
+.search-box{position:relative;flex:1;min-width:0}
+.search-in{width:100%;background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:9px;padding:5px 26px 5px 9px;outline:none;height:32px}
+.x-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:none;background:transparent;color:var(--muted);font-size:15px;font-weight:700;display:none;cursor:pointer;padding:2px 4px}
+.f-tog{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:9px;padding:0 9px;height:32px;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.f-tog.on{border-color:var(--accent2);color:var(--accent2)}
+.filter-row{display:none;grid-template-columns:1fr 1fr;gap:5px}
+.filter-row.open{display:grid}
+.sel{width:100%;min-width:0;background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:5px 7px;font-size:12px !important;font-weight:600}
+.bulk-bar{display:flex;gap:5px;margin-bottom:6px}
+.bulk-btn{flex:1;border:1px solid var(--border);background:var(--card2);color:var(--text);border-radius:8px;padding:6px;font-size:11px;font-weight:700;cursor:pointer}
+.list{display:flex;flex-direction:column;gap:6px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:7px;display:flex;gap:8px;align-items:stretch}
+.poster-wrap{width:46px;height:69px;border-radius:6px;background:var(--card2);border:1px solid var(--border);flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:2px;font-size:8px;font-weight:700;color:var(--muted);line-height:1.15;cursor:pointer}.poster{width:100%;height:100%;object-fit:cover;display:block}
+.cbody{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:4px}
+.ctitle{font-size:13.5px;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.csub{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badges{display:inline-flex;gap:4px;margin-left:4px;vertical-align:middle}
+.badge{font-size:9.5px;font-weight:700;padding:1px 5px;border-radius:4px;background:var(--chip);color:var(--text);white-space:nowrap}
+.b-nf{background:rgba(229,9,20,.18);color:#ff6b72}.b-crave{background:rgba(0,168,225,.18);color:#38bdf8}.b-prime{background:rgba(0,168,232,.18);color:#60a5fa}.b-disney{background:rgba(59,130,246,.2);color:#93c5fd}.b-free{background:rgba(20,184,166,.18);color:#2dd4bf}.b-ctx{background:rgba(129,140,248,.16);color:var(--accent2)}.b-upd{background:rgba(56,189,248,.16);color:#38bdf8}
+.csyn{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+.vote-row{display:grid;gap:4px}
+.vbtn{border:1px solid var(--border);background:var(--card2);color:var(--text);border-radius:6px;padding:4px 2px;font-size:11px;font-weight:700;cursor:pointer}
+.v-yes{border-color:rgba(16,185,129,.45);color:#34d399}.v-unsure{border-color:rgba(245,158,11,.45);color:#fbbf24}.v-seen{border-color:rgba(56,189,248,.45);color:#38bdf8}.v-no{border-color:rgba(239,68,68,.45);color:#f87171}
+.footer{margin-top:12px;padding:8px 4px;border-top:1px solid var(--border);font-size:10px;color:var(--muted);text-align:center;line-height:1.4}
+.reset-btn{margin-top:5px;border:1px solid var(--border);background:var(--card);color:var(--muted);border-radius:99px;padding:3px 10px;font-size:10px;font-weight:600}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.68);display:none;align-items:flex-end;justify-content:center;z-index:50;padding:10px}.modal-bg.open{display:flex}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:16px;width:100%;max-width:500px;max-height:82vh;overflow-y:auto;padding:12px}
+.mhdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px;font-size:13px}
+.mclose{border:1px solid var(--border);background:var(--card2);color:var(--text);border-radius:99px;padding:4px 9px;font-size:11px;font-weight:700}
+.ugtitle{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;margin:6px 0 3px}
+.uitem{background:var(--card2);border-radius:6px;padding:5px 8px;font-size:11.5px;margin-bottom:3px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 14px);left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:6px 12px;border-radius:99px;font-size:11px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;border:1px solid #334155}.toast.show{opacity:1}
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="hdr">
-    <div class="title-wrap">
-      <span class="app-title">Watchlist</span>
-      <span class="preview-tag">Preview</span>
-    </div>
-    <div class="hdr-btns">
-      <button class="hbtn" id="updBtn">Updates <span class="dot" id="updDot"></span></button>
-      <button class="hbtn" id="savedBtn"><span id="savedLbl">Saved (0)</span></button>
-      <button class="hbtn" id="undoBtn">Undo</button>
-      <button class="hbtn" id="themeBtn">☀</button>
-    </div>
-  </div>
-
-  <div class="top-tabs" id="topTabs">
-    <button class="ttab active" data-top="mine">Mine</button>
-    <button class="ttab" data-top="taylor">Taylor</button>
-    <button class="ttab" data-top="shared">Shared</button>
-  </div>
-
+  <div class="hdr"><span class="app-title">Watchlist</span><div class="hdr-btns"><button class="hbtn" id="updBtn">Updates <span class="dot" id="updDot"></span></button><button class="hbtn" id="savedBtn"><span id="savedLbl">Saved (0)</span></button><button class="hbtn" id="undoBtn">Undo</button><button class="hbtn" id="themeBtn">☀</button></div></div>
+  <div class="top-tabs" id="topTabs"><button class="ttab" data-top="mine">Mine</button><button class="ttab active" data-top="taylor">Taylor</button><button class="ttab" data-top="shared">Shared</button></div>
   <div class="sub-tabs" id="subTabs"></div><div class="sub-tabs" id="tagBar" style="display:none"></div>
-
   <div class="controls">
-    <div class="search-row">
-      <input class="search-in" id="q" placeholder="Search title, actor, director, tag...">
-      <button class="clear-btn" id="clearQ">Clear</button>
-    </div>
-    <div class="filter-row">
-      <select class="sel" id="fType">
-        <option value="all">All Types</option>
-        <option value="movie">Movies</option>
-        <option value="tv">TV</option>
-      </select>
-      <select class="sel" id="fAvail">
-        <option value="all">Any Status</option>
-        <option value="avail">Available Now</option>
-        <option value="released">Released</option>
-        <option value="upcoming">Upcoming</option>
-        <option value="updated">Recent Updates</option>
-      </select>
-      <select class="sel" id="fStream">
-        <option value="all">All Services</option>
-        <option value="Netflix">Netflix</option>
-        <option value="Crave">Crave</option>
-        <option value="Prime">Prime</option>
-        <option value="Disney+">Disney+</option>
-        <option value="Tubi">Free (Tubi)</option>
-      </select>
-      <select class="sel" id="fSort">
-        <option value="added_desc">Added (New)</option>
-        <option value="added_asc">Added (Old)</option>
-        <option value="year_desc">Year (New)</option>
-        <option value="year_asc">Year (Old)</option>
-        <option value="az">A → Z</option>
-        <option value="za">Z → A</option>
-        <option value="rt_asc">Runtime (Short)</option>
-        <option value="rt_desc">Runtime (Long)</option>
-      </select>
-    </div>
+    <div class="search-row"><div class="search-box"><input class="search-in" id="q" placeholder="Search title, cast, director, tag..."><button class="x-btn" id="clearQ">×</button></div><button class="f-tog" id="fTog">Filters ▾</button></div>
+    <div class="filter-row" id="filterRow"><select class="sel" id="fType"><option value="all">All Types</option><option value="movie">Movies</option><option value="tv">TV</option></select><select class="sel" id="fAvail"><option value="all">Any Status</option><option value="avail">Available Now</option><option value="released">Released</option><option value="upcoming">Upcoming</option><option value="updated">Recent Updates</option></select><select class="sel" id="fStream"><option value="all">All Services</option><option value="Netflix">Netflix</option><option value="Crave">Crave</option><option value="Prime">Prime</option><option value="Disney+">Disney+</option><option value="Tubi">Free (Tubi)</option></select><select class="sel" id="fSort"><option value="added_desc">Added (New)</option><option value="added_asc">Added (Old)</option><option value="year_desc">Year (New)</option><option value="year_asc">Year (Old)</option><option value="az">A → Z</option><option value="za">Z → A</option><option value="rt_asc">Runtime (Short)</option><option value="rt_desc">Runtime (Long)</option></select></div>
   </div>
-
-  <div class="meta-bar">
-    <span id="countTxt">0 items</span>
-    <span id="modeHint"></span>
-  </div>
-
-  <div id="bulkArea"></div>
-  <div class="list" id="list"></div>
-
-  <div class="footer">
-    Updates around 10:25 AM, 12:25 PM, 2:25 PM, 5:25 PM, 8:25 PM, 10:25 PM &amp; 12:55 AM ET<br>
-    <span id="lastUpdTxt">Loading live data...</span><br>
-    <button class="reset-btn" id="resetDemoBtn">Reset Preview Demo Data</button>
-  </div>
+  <div id="bulkArea"></div><div class="list" id="list"></div>
+  <div class="footer">Updates ~10a, 12p, 2p, 5p, 8p, 10p, 1a ET · <span id="lastUpdTxt">Loading...</span><br><button class="reset-btn" id="resetDemoBtn">Reset Demo Data</button></div>
 </div>
-
-<div class="modal-bg" id="updModal">
-  <div class="modal">
-    <div class="mhdr">
-      <strong>Recent Watchlist &amp; Shared Updates</strong>
-      <button class="mclose" id="closeUpd">Done</button>
-    </div>
-    <div class="ugroup">
-      <div class="ugtitle">Streaming Changes</div>
-      <div class="uitem"><strong>All of Us Strangers</strong> (2023) is now on <strong>Crave</strong></div>
-      <div class="uitem"><strong>Poor Things</strong> (2023) is now on <strong>Disney+</strong></div>
-      <div class="uitem"><strong>Aftersun</strong> (2022) left <strong>Crave</strong> (No longer on your services)</div>
-    </div>
-    <div class="ugroup">
-      <div class="ugtitle">Release Dates &amp; TV Seasons</div>
-      <div class="uitem"><strong>The Odyssey</strong> — Release date announced: <strong>Jul 17, 2026</strong></div>
-      <div class="uitem"><strong>The Bear</strong> — Season 4 finished airing (<strong>Full Season Complete</strong>)</div>
-      <div class="uitem"><strong>Severance</strong> — Season 2 airing <strong>Weekly (Fridays)</strong></div>
-    </div>
-  </div>
-</div>
-
-<div class="modal-bg" id="detModal">
-  <div class="modal" id="detBody"></div>
-</div>
-
+<div class="modal-bg" id="updModal"><div class="modal"><div class="mhdr"><strong>Updates</strong><button class="mclose" id="closeUpd">Done</button></div><div id="updBody"></div></div></div>
+<div class="modal-bg" id="detModal"><div class="modal" id="detBody"></div></div>
 <div class="toast" id="toast"></div>
-
 <script>
-const P="https://image."+"tmdb.org/t/p/w185",LS_KEY="maggie_pwa_preview_v2";
+const P="https://image."+"tmdb.org/t/p/w185",LS_KEY="maggie_pwa_preview_v3";
 let ITEMS=[
   {id:"m1",isDemo:true,src:"mine",sub:"planning",type:"movie",title:"All of Us Strangers",year:2023,rt:105,added:1735700000,status:"released",streamers:["Crave"],ctx:"In: Favorites",upd:"✨ Now on Crave",poster:"",actors:["Andrew Scott","Paul Mescal"],dir:"Andrew Haigh",writer:"Andrew Haigh",genres:["Drama","Romance"],tags:["andrew scott","emotional"],syn:"A screenwriter drawn back to his childhood home enters a mysterious relationship with his neighbor."},
-  {id:"m2",isDemo:true,src:"mine",sub:"planning",type:"tv",title:"Ripley",year:2024,rt:55,added:1720000000,status:"released",streamers:["Netflix"],ctx:"In: 2027 To Watch",upd:"",poster:"",s:1,e:1,maxS:1,eps:{1:8},returning:false,actors:["Andrew Scott","Dakota Fanning"],dir:"Steven Zaillian",writer:"Steven Zaillian",genres:["Crime","Thriller"],tags:["andrew scott","miniseries"],syn:"A grifter scraping by in early 1960s New York is hired by a wealthy man to travel to Italy."},
+  {id:"m2",isDemo:true,src:"mine",sub:"planning",type:"tv",title:"Ripley",year:2024,rt:55,added:1720000000,status:"released",streamers:["Netflix"],ctx:"In: 2027 To Watch",upd:"",poster:"",actors:["Andrew Scott","Dakota Fanning"],dir:"Steven Zaillian",writer:"Steven Zaillian",genres:["Crime","Thriller"],tags:["andrew scott","miniseries"],syn:"A grifter scraping by in early 1960s New York is hired by a wealthy man to travel to Italy."},
   {id:"m3",isDemo:true,src:"mine",sub:"planning",type:"movie",title:"The Holdovers",year:2023,rt:133,added:1705000000,status:"released",streamers:["Prime"],ctx:"In: Holiday",upd:"",poster:P+"/VHSzNBTwxV8vh7wylo7O9CLdac.jpg",actors:["Paul Giamatti","Da'Vine Joy Randolph"],dir:"Alexander Payne",writer:"David Hemingson",genres:["Comedy","Drama"],tags:["holiday"],syn:"A cranky history teacher at a prep school is forced to remain on campus over the holidays."},
   {id:"m4",isDemo:true,src:"mine",sub:"planning",type:"movie",title:"20th Century Women",year:2016,rt:119,added:1610000000,status:"released",streamers:["Tubi"],ctx:"On Live Letterboxd",upd:"",poster:"",actors:["Annette Bening","Greta Gerwig","Elle Fanning"],dir:"Mike Mills",writer:"Mike Mills",genres:["Comedy","Drama"],tags:[],syn:"Added years ago—test marking No or Seen to see it appear in Letterboxd Cleanup!"},
   {id:"m5",isDemo:true,src:"mine",sub:"planning",type:"movie",title:"Dune: Messiah",year:2026,rt:155,added:1735800000,status:"upcoming",rel:"Dec 18, 2026",streamers:[],ctx:"In: 2027 To Watch",upd:"📅 Date Set",collection:"Part 3 of 3 in Dune Collection",poster:P+"/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",actors:["Timothée Chalamet","Zendaya","Florence Pugh"],dir:"Denis Villeneuve",writer:"Denis Villeneuve",genres:["Sci-Fi"],tags:[],syn:"Paul Atreides faces the consequences of his rise to power across the universe."},
-  {id:"m6",isDemo:true,src:"mine",sub:"watched",type:"movie",title:"Past Lives",year:2023,rt:106,added:1715000000,status:"released",streamers:["Crave"],ctx:"Top 4: Romance",upd:"",poster:P+"/k3waqVXSnvCZWfJYNtdamTgTtTA.jpg",actors:["Greta Lee","Teo Yoo"],dir:"Celine Song",writer:"Celine Song",genres:["Drama","Romance"],tags:["rewatch","2025 fav"],syn:"Two deeply connected childhood friends are wrested apart after one family emigrates from South Korea."},
-  {id:"m7",isDemo:true,src:"mine",sub:"discover",type:"movie",title:"Blue Moon",year:2025,rt:100,added:1735850000,status:"released",streamers:["Prime"],ctx:"Liked: Andrew Scott",upd:"",poster:"",actors:["Ethan Hawke","Margaret Qualley","Andrew Scott"],dir:"Richard Linklater",writer:"Robert Kaplow",genres:["Biography","Drama"],tags:[],syn:"Set on the evening of March 31, 1943, celebrating opening night of Oklahoma!"},
-  {id:"m8",isDemo:true,src:"mine",sub:"discover",type:"movie",title:"The Odyssey",year:2026,rt:160,added:1735860000,status:"upcoming",rel:"Jul 17, 2026",streamers:[],ctx:"Post-Prod · Matt Damon",upd:"📅 Date Set",poster:"",actors:["Matt Damon","Tom Holland","Anne Hathaway","Zendaya"],dir:"Christopher Nolan",writer:"Christopher Nolan",genres:["Action","Adventure"],tags:[],syn:"Christopher Nolan's mythic adaptation of Homer's epic journey home."},
-  {id:"tv1",isDemo:true,src:"mine",sub:"watching",type:"tv",title:"Severance",year:2022,rt:50,added:1735600000,status:"released",streamers:[],ctx:"S2 Airing Weekly",upd:"📺 Weekly (Fri)",poster:P+"/lFf6LLrQjYldcZItzOkGmMMigP7.jpg",s:2,e:4,maxS:2,eps:{1:9,2:10},returning:true,actors:["Adam Scott","Britt Lower"],dir:"Ben Stiller",writer:"Dan Erickson",genres:["Sci-Fi","Thriller"],tags:[],syn:"Mark leads a team of office workers whose memories have been surgically divided."},
-  {id:"tv2",isDemo:true,src:"mine",sub:"watching",type:"tv",title:"The Bear",year:2022,rt:32,added:1735500000,status:"released",streamers:["Disney+"],ctx:"Full Season Complete",upd:"🎬 Season Finished",poster:P+"/sHFlbKS3WLqMnp9t2ghADIJFnuQ.jpg",s:4,e:9,maxS:4,eps:{1:8,2:10,3:10,4:10},returning:true,actors:["Jeremy Allen White","Ayo Edebiri"],dir:"Christopher Storer",writer:"Christopher Storer",genres:["Drama"],tags:[],syn:"A young chef from the fine dining world returns to Chicago to run his family sandwich shop."}
+  {id:"m6",isDemo:true,src:"mine",sub:"watched",type:"movie",title:"Past Lives",year:2023,rt:106,added:1715000000,status:"released",streamers:["Crave"],ctx:"Top 4: Romance",upd:"",poster:P+"/k3waqVXSnvCZWfJYNtdamTgTtTA.jpg",actors:["Greta Lee","Teo Yoo"],dir:"Celine Song",writer:"Celine Song",genres:["Drama","Romance"],tags:["rewatch","2025 fav"],syn:"Two deeply connected childhood friends are wrested apart after one family emigrates from South Korea."}
 ];
-let pageLimit=40,activeTag="";
-function defaultState(){return{top:"mine",sub:"planning",savedTab:"yes",inSaved:false,votes:{},hist:[],updSeen:false,light:false,watchingIds:["tv1","tv2"],caughtUpIds:[],tvProg:{tv1:{s:2,e:4},tv2:{s:4,e:9}},liveLbWatchlist:["m1","m3","m4","m5"]};}
+let pageLimit=50,activeTag="",filtersOpen=false;
+function defaultState(){return{top:"taylor",sub:"new",savedTab:"yes",inSaved:false,votes:{},hist:[],updSeen:false,light:false,liveLbWatchlist:["m1","m3","m4","m5"]};}
 let state=JSON.parse(localStorage.getItem(LS_KEY)||"null")||defaultState();
 function save(){localStorage.setItem(LS_KEY,JSON.stringify(state));}
-function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),1800);}
-function badgeHtml(s){const m={Netflix:"b-nf",Crave:"b-crave",Prime:"b-prime","Disney+":"b-disney",Tubi:"b-free"};return`<span class="badge ${m[s]||'b-none'}">${s==="Tubi"?"Free (Tubi)":s}</span>`;}
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),1600);}
+function fmtRt(m){m=Number(m)||0;if(m<=0)return"";const h=Math.floor(m/60),r=m%60;return h?(r?`${h}h ${r}m`:`${h}h`):`${r}m`;}
+function badgeHtml(s){const m={Netflix:"b-nf",Crave:"b-crave",Prime:"b-prime","Disney+":"b-disney",Tubi:"b-free"};return`<span class="badge ${m[s]||'b-ctx'}">${s==="Tubi"?"Free (Tubi)":s}</span>`;}
 function getCleanupIds(){return ITEMS.filter(it=>it.type==="movie"&&state.liveLbWatchlist.includes(it.id)&&(state.votes[it.id]==="no"||state.votes[it.id]==="seen")).map(x=>x.id);}
+function byTab(top,sub){
+  return ITEMS.filter(it=>{
+    if(top==="mine"){if(sub==="watched")return it.src==="mine"&&it.sub==="watched";return!state.votes[it.id]&&it.src==="mine"&&it.sub===sub;}
+    if(top==="taylor")return!state.votes[it.id]&&it.src==="taylor"&&(sub==="new"?it.isNew:it.sub===sub);
+    return!(state.votes[it.id]==="no"||state.votes[it.id]==="seen")&&it.src==="shared"&&it.sub===sub;
+  });
+}
 function renderSubTabs(){
   const el=document.getElementById("subTabs"),tb=document.getElementById("tagBar");tb.style.display="none";
-  if(state.inSaved){const c=getCleanupIds();el.innerHTML=[["yes","Yes"],["unsure","Unsure"],["seen","Seen"],["no","No"],["cleanup",`Letterboxd Cleanup (${c.length})`]].map(([k,l])=>`<button class="stab ${state.savedTab===k?'active':''}" data-stab="${k}">${l}</button>`).join("");return;}
-  let tabs=state.top==="mine"?[["planning","Planning"],["watched","Watched"],["discover","Discover"],["watching",`Watching (${state.watchingIds.length})`]]:state.top==="taylor"?[["new",`New (${ITEMS.filter(x=>x.src==="taylor"&&x.isNew&&!state.votes[x.id]).length})`],["planning","Planning"],["watched","Watched"]]:[["released","Released"],["upcoming","Upcoming"]];
+  if(state.inSaved){const c=getCleanupIds();el.innerHTML=[["yes","Yes"],["unsure","Unsure"],["seen","Seen"],["no","No"],["cleanup",`Cleanup (${c.length})`]].map(([k,l])=>`<button class="stab ${state.savedTab===k?'active':''}" data-stab="${k}">${l}</button>`).join("");return;}
+  let tabs=state.top==="mine"?[["planning",`Planning (${byTab("mine","planning").length})`],["watched",`Watched (${byTab("mine","watched").length})`]]:state.top==="taylor"?[["new",`New (${byTab("taylor","new").length})`],["planning",`Planning (${byTab("taylor","planning").length})`],["watched",`Watched (${byTab("taylor","watched").length})`]]:[["released",`Released (${byTab("shared","released").length})`],["upcoming",`Upcoming (${byTab("shared","upcoming").length})`]];
   if(!tabs.some(t=>t[0]===state.sub))state.sub=tabs[0][0];
   el.innerHTML=tabs.map(([k,l])=>`<button class="stab ${state.sub===k?'active':''}" data-sub="${k}">${l}</button>`).join("");
   if(state.top==="mine"&&state.sub==="watched"){const tags=[...new Set(ITEMS.filter(x=>x.src==="mine"&&x.sub==="watched").flatMap(x=>x.tags))];if(tags.length){tb.style.display="flex";tb.innerHTML=tags.map(t=>`<button class="stab ${activeTag===t?'active':''}" data-tag="${t}">#${t}</button>`).join("");}}
 }
 function getFiltered(){
   const q=document.getElementById("q").value.trim().toLowerCase(),fType=document.getElementById("fType").value,fAvail=document.getElementById("fAvail").value,fStream=document.getElementById("fStream").value,fSort=document.getElementById("fSort").value;
-  return ITEMS.filter(it=>{
-    if(state.inSaved)return state.savedTab==="cleanup"?getCleanupIds().includes(it.id):state.votes[it.id]===state.savedTab;
-    if(state.top==="mine"){if(state.sub==="watching")return state.watchingIds.includes(it.id);if(state.sub==="watched")return it.src==="mine"&&it.sub==="watched"&&(!activeTag||it.tags.includes(activeTag));return!state.votes[it.id]&&it.src==="mine"&&it.sub===state.sub;}
-    if(state.top==="taylor")return!state.votes[it.id]&&it.src==="taylor"&&(state.sub==="new"?it.isNew:it.sub===state.sub);
-    return!(state.votes[it.id]==="no"||state.votes[it.id]==="seen")&&it.src==="shared"&&it.sub===state.sub;
-  }).filter(it=>{
+  document.getElementById("clearQ").style.display=q?"block":"none";
+  const hasF=fType!=="all"||fAvail!=="all"||fStream!=="all"||fSort!=="added_desc";
+  const ft=document.getElementById("fTog");ft.classList.toggle("on",hasF);ft.textContent=(hasF?"Filters • ":"Filters ")+(filtersOpen?"▴":"▾");
+  let arr=state.inSaved?ITEMS.filter(it=>state.savedTab==="cleanup"?getCleanupIds().includes(it.id):state.votes[it.id]===state.savedTab):byTab(state.top,state.sub);
+  return arr.filter(it=>{
+    if(!state.inSaved&&state.top==="mine"&&state.sub==="watched"&&activeTag&&!it.tags.includes(activeTag))return false;
     if(fType!=="all"&&it.type!==fType)return false;
     if(fAvail==="avail"&&!it.streamers.length)return false;
     if(fAvail==="released"&&it.status!=="released")return false;
@@ -242,42 +134,39 @@ function render(){
   document.getElementById("savedLbl").textContent=`Saved (${Object.keys(state.votes).length})`;document.getElementById("savedBtn").classList.toggle("active",state.inSaved);
   document.querySelectorAll(".ttab").forEach(b=>b.classList.toggle("active",!state.inSaved&&b.dataset.top===state.top));
   renderSubTabs();const rows=getFiltered();
-  document.getElementById("countTxt").textContent=`${rows.length} ${rows.length===1?"item":"items"}`;document.getElementById("modeHint").textContent=state.inSaved?`Saved → ${state.savedTab.toUpperCase()}`:`${state.top.toUpperCase()} → ${state.sub.toUpperCase()}`;
-  document.getElementById("bulkArea").innerHTML=state.inSaved&&state.savedTab==="yes"&&rows.length?`<div class="bulk-bar"><button class="bulk-btn" data-act="csv">Export Bulk CSV (Movies)</button><button class="bulk-btn" data-act="lbopen">Open Letterboxd</button></div>`:state.inSaved&&state.savedTab==="cleanup"&&rows.length?`<div class="bulk-bar"><button class="bulk-btn" data-act="lbsync">Simulate Letterboxd Sync (Auto-Clear)</button></div>`:"";
-  const list=document.getElementById("list");if(!rows.length){list.innerHTML=`<div class="card" style="justify-content:center;color:var(--muted);padding:24px;font-size:13px">No titles match this view/filter.</div>`;return;}
+  document.getElementById("bulkArea").innerHTML=state.inSaved&&state.savedTab==="yes"&&rows.length?`<div class="bulk-bar"><button class="bulk-btn" data-act="csv">Export Bulk CSV (Movies)</button><button class="bulk-btn" data-act="lbopen">Open Letterboxd</button></div>`:state.inSaved&&state.savedTab==="cleanup"&&rows.length?`<div class="bulk-bar"><button class="bulk-btn" data-act="lbsync">Simulate Letterboxd Sync</button></div>`:"";
+  const list=document.getElementById("list");if(!rows.length){list.innerHTML=`<div class="card" style="justify-content:center;color:var(--muted);padding:18px;font-size:12px">No titles match this view/filter.</div>`;return;}
   list.innerHTML=rows.slice(0,pageLimit).map(it=>{
-    const b1=it.status==="upcoming"?`<span class="badge b-ctx">${it.rel||"Upcoming"}</span>`:it.streamers.length?badgeHtml(it.streamers[0]):it.isDemo?`<span class="badge b-none">Not on Your Services</span>`:"";
-    const b2=state.caughtUpIds.includes(it.id)?`<span class="badge b-ctx">Caught Up · Waiting</span>`:it.upd?`<span class="badge b-upd">${it.upd}</span>`:it.ctx?`<span class="badge b-ctx">${it.ctx}</span>`:"";
+    const b1=it.status==="upcoming"?`<span class="badge b-ctx">${it.rel||"Upcoming"}</span>`:it.streamers.length?badgeHtml(it.streamers[0]):"";
+    const b2=it.upd?`<span class="badge b-upd">${it.upd}</span>`:it.ctx?`<span class="badge b-ctx">${it.ctx}</span>`:"";
+    const bHtml=(b1||b2)?`<span class="badges">${b1}${b2}</span>`:"";
     let act="";
-    if(state.inSaved&&state.savedTab==="cleanup")act=`<div class="vote-grid"><button class="vbtn v-no" data-act="rmlb" data-id="${it.id}">Remove on Letterboxd</button><button class="vbtn" data-act="unvote" data-id="${it.id}">Keep on Watchlist</button></div>`;
-    else if(state.inSaved)act=`<div class="vote-grid">${state.savedTab==="no"?`<button class="vbtn v-seen" data-act="vote" data-val="seen" data-id="${it.id}">Move to Seen</button>`:`<button class="vbtn v-yes" data-act="extadd" data-id="${it.id}">Add on ${it.type==='movie'?'Letterboxd':'Trakt'}</button>`}<button class="vbtn" data-act="unvote" data-id="${it.id}">Remove</button></div>`;
-    else if(state.top==="mine"&&state.sub==="watching"){const p=state.tvProg[it.id]||{s:it.s||1,e:it.e||1};act=`<div class="ep-bar"><span class="ep-txt">S${p.s} · E${p.e} / ${(it.eps&&it.eps[p.s])||"?"}</span><button class="ep-btn" data-act="bumpep" data-id="${it.id}">+1 Ep</button></div>`;}
+    if(state.inSaved&&state.savedTab==="cleanup")act=`<div class="vote-row" style="grid-template-columns:1fr 1fr"><button class="vbtn v-no" data-act="rmlb" data-id="${it.id}">Remove on LB</button><button class="vbtn" data-act="unvote" data-id="${it.id}">Keep</button></div>`;
+    else if(state.inSaved)act=`<div class="vote-row" style="grid-template-columns:1fr 1fr">${state.savedTab==="no"?`<button class="vbtn v-seen" data-act="vote" data-val="seen" data-id="${it.id}">Move to Seen</button>`:`<button class="vbtn v-yes" data-act="extadd" data-id="${it.id}">Add on ${it.type==='movie'?'LB':'Trakt'}</button>`}<button class="vbtn" data-act="unvote" data-id="${it.id}">Remove</button></div>`;
     else if(state.top==="mine"&&state.sub==="watched")act="";
-    else if(state.top==="mine"||state.top==="shared")act=`<div class="vote-grid" style="grid-template-columns:${it.type==='tv'?'1fr 1fr 1fr':'1fr 1fr'}">${it.type==='tv'?`<button class="vbtn v-yes" data-act="starttv" data-id="${it.id}">Track TV</button>`:""}<button class="vbtn v-seen" data-act="vote" data-val="seen" data-id="${it.id}">Seen</button><button class="vbtn v-no" data-act="vote" data-val="no" data-id="${it.id}">No</button></div>`;
-    else act=`<div class="vote-grid"><button class="vbtn v-yes" data-act="vote" data-val="yes" data-id="${it.id}">Yes</button><button class="vbtn v-unsure" data-act="vote" data-val="unsure" data-id="${it.id}">Unsure</button><button class="vbtn v-seen" data-act="vote" data-val="seen" data-id="${it.id}">Seen</button><button class="vbtn v-no" data-act="vote" data-val="no" data-id="${it.id}">No</button></div>`;
-    const meta=[it.type==="movie"?"Movie":"TV",it.rt>0?`${it.rt}m`:"",it.dir].filter(Boolean).join(" · "),yr=it.year?` <span style="font-weight:400;color:var(--muted);font-size:13px">(${it.year})</span>`:"";
-    return`<div class="card"><div class="poster-wrap" data-act="det" data-id="${it.id}">${it.poster?`<img class="poster" src="${it.poster}" alt="${it.title}" onerror="this.parentNode.textContent=this.alt">`:it.title}</div><div class="cbody"><div data-act="det" data-id="${it.id}"><div class="ctitle">${it.title}${yr}</div><div class="csub">${meta}</div><div class="badges">${b1}${b2}</div><div class="csyn">${it.syn}</div></div>${act}</div></div>`;
-  }).join("")+(rows.length>pageLimit?`<button class="bulk-btn" style="width:100%" onclick="pageLimit+=40;render()">Show More (${rows.length-pageLimit} remaining)</button>`:"");
+    else if(state.top==="mine"||state.top==="shared")act=`<div class="vote-row" style="grid-template-columns:1fr 1fr"><button class="vbtn v-seen" data-act="vote" data-val="seen" data-id="${it.id}">Seen</button><button class="vbtn v-no" data-act="vote" data-val="no" data-id="${it.id}">No</button></div>`;
+    else act=`<div class="vote-row" style="grid-template-columns:repeat(4,1fr)"><button class="vbtn v-yes" data-act="vote" data-val="yes" data-id="${it.id}">Yes</button><button class="vbtn v-unsure" data-act="vote" data-val="unsure" data-id="${it.id}">Unsure</button><button class="vbtn v-seen" data-act="vote" data-val="seen" data-id="${it.id}">Seen</button><button class="vbtn v-no" data-act="vote" data-val="no" data-id="${it.id}">No</button></div>`;
+    const cast=it.actors.slice(0,2).join(", "),meta=[it.type==="movie"?"Movie":"TV",fmtRt(it.rt),it.dir?`Dir. ${it.dir}`:"",cast].filter(Boolean).join(" · "),yr=it.year?` <span style="font-weight:400;color:var(--muted);font-size:11.5px">(${it.year})</span>`:"";
+    return`<div class="card"><div class="poster-wrap" data-act="det" data-id="${it.id}">${it.poster?`<img class="poster" src="${it.poster}" alt="${it.title}" onerror="this.parentNode.textContent=this.alt">`:it.title}</div><div class="cbody"><div data-act="det" data-id="${it.id}"><div class="ctitle">${it.title}${yr}${bHtml}</div><div class="csub">${meta}</div>${it.syn?`<div class="csyn">${it.syn}</div>`:""}</div>${act}</div></div>`;
+  }).join("")+(rows.length>pageLimit?`<button class="bulk-btn" style="width:100%" onclick="pageLimit+=50;render()">Show More (${rows.length-pageLimit} left)</button>`:"");
 }
 function vote(id,val){state.hist.push({type:"vote",id,prev:state.votes[id]||null});state.votes[id]=val;save();render();toast(`Marked ${val.toUpperCase()}`);}
-function unvote(id){state.hist.push({type:"vote",id,prev:state.votes[id]||null});delete state.votes[id];save();render();toast("Restored to list");}
-function startWatching(id){if(!state.watchingIds.includes(id))state.watchingIds.push(id);state.caughtUpIds=state.caughtUpIds.filter(x=>x!==id);if(!state.tvProg[id])state.tvProg[id]={s:1,e:1};state.inSaved=false;state.top="mine";state.sub="watching";save();render();toast("Moved to Mine → Watching");}
-function markSeasonWatched(id){const it=ITEMS.find(x=>x.id===id),p={...(state.tvProg[id]||{s:it.s||1,e:it.e||1})};if(p.s<(it.maxS||1)){p.s++;p.e=1;state.tvProg[id]=p;if(!state.watchingIds.includes(id))state.watchingIds.push(id);toast(`Season ${p.s-1} watched → Now S${p.s}·E1`);}else{state.watchingIds=state.watchingIds.filter(x=>x!==id);if(it.returning){if(!state.caughtUpIds.includes(id))state.caughtUpIds.push(id);toast(`${it.title}: Caught Up & Waiting!`);}else{state.votes[id]="seen";toast(`${it.title}: Finished → Moved to Seen!`);}}save();render();}
-function bumpEp(id){const it=ITEMS.find(x=>x.id===id),p={...(state.tvProg[id]||{s:it.s||1,e:it.e||1})},mx=(it.eps&&it.eps[p.s])||99;state.hist.push({type:"ep",id,prev:{...p},prevVote:state.votes[id]||null,wasWatching:state.watchingIds.includes(id)});if(p.e<mx){p.e++;toast(`${it.title}: S${p.s}·E${p.e}`);}else if(p.s<(it.maxS||1)){p.s++;p.e=1;toast(`${it.title}: Rolled to S${p.s}·E1`);}else{state.watchingIds=state.watchingIds.filter(x=>x!==id);if(it.returning){if(!state.caughtUpIds.includes(id))state.caughtUpIds.push(id);toast(`${it.title}: Caught Up & Waiting!`);}else{state.votes[id]="seen";toast(`${it.title}: Finished → Moved to Seen!`);}}state.tvProg[id]=p;save();render();}
-function openDet(id){const it=ITEMS.find(x=>x.id===id),b=document.getElementById("detBody"),tv=it.type==="tv"?`<div style="display:flex;gap:6px;margin-top:10px"><button class="bulk-btn" data-act="starttv" data-id="${it.id}">Track in Watching</button><button class="bulk-btn" data-act="seasonok" data-id="${it.id}">Mark Season Watched</button></div>`:"";b.innerHTML=`<div class="mhdr"><strong>${it.title}${it.year?` (${it.year})`:""}</strong><button class="mclose" id="closeDet">Close</button></div><p style="font-size:12px;color:var(--muted);margin-top:0">${[it.type==="movie"?"Movie":"TV",it.genres.join(", "),it.rt>0?`${it.rt} min`:""].filter(Boolean).join(" · ")}</p>${it.collection?`<p style="font-size:12px;color:var(--accent2);font-weight:700">${it.collection}</p>`:""}<p style="font-size:13px;line-height:1.45">${it.syn}</p><p style="font-size:12px">${it.actors.length?`<strong>Cast:</strong> ${it.actors.join(", ")}<br>`:""}${it.dir?`<strong>Director:</strong> ${it.dir}`:""}</p>${it.tags.length?`<p style="font-size:12px;color:var(--muted)"><strong>Tags:</strong> ${it.tags.map(t=>'#'+t).join(' ')}</p>`:""}${tv}`;document.getElementById("detModal").classList.add("open");}
-document.addEventListener("click",e=>{const btn=e.target.closest("[data-act]");if(btn){const a=btn.dataset.act,id=btn.dataset.id;if(a==="vote")vote(id,btn.dataset.val);else if(a==="unvote")unvote(id);else if(a==="bumpep")bumpEp(id);else if(a==="det")openDet(id);else if(a==="starttv"){document.getElementById("detModal").classList.remove("open");startWatching(id);}else if(a==="seasonok"){document.getElementById("detModal").classList.remove("open");markSeasonWatched(id);}else if(a==="rmlb"){state.liveLbWatchlist=state.liveLbWatchlist.filter(x=>x!==id);save();render();toast("Removed on Letterboxd — cleared!");}else if(a==="lbsync"){state.liveLbWatchlist=state.liveLbWatchlist.filter(x=>!(state.votes[x]==="no"||state.votes[x]==="seen"));save();render();toast("Synced with Letterboxd — Cleanup cleared!");}else if(a==="csv")toast("Exported Bulk CSV for Letterboxd!");else if(a==="lbopen")toast("Opened Letterboxd Importer");else if(a==="extadd"){const it=ITEMS.find(x=>x.id===id);toast(`Opened ${it.type==='movie'?'Letterboxd':'Trakt'}`);}return;}if(e.target.id==="closeDet"||e.target.id==="detModal")document.getElementById("detModal").classList.remove("open");if(e.target.id==="updModal")document.getElementById("updModal").classList.remove("open");});
-document.getElementById("topTabs").onclick=e=>{if(!e.target.dataset.top)return;pageLimit=40;activeTag="";state.inSaved=false;state.top=e.target.dataset.top;save();render();};
-document.getElementById("subTabs").onclick=e=>{if(e.target.dataset.sub){pageLimit=40;activeTag="";state.sub=e.target.dataset.sub;save();render();}if(e.target.dataset.stab){pageLimit=40;state.savedTab=e.target.dataset.stab;save();render();}};
+function unvote(id){state.hist.push({type:"vote",id,prev:state.votes[id]||null});delete state.votes[id];save();render();toast("Restored");}
+function openDet(id){const it=ITEMS.find(x=>x.id===id),b=document.getElementById("detBody");b.innerHTML=`<div class="mhdr"><strong>${it.title}${it.year?` (${it.year})`:""}</strong><button class="mclose" id="closeDet">Close</button></div><p style="font-size:11.5px;color:var(--muted);margin:0 0 6px">${[it.type==="movie"?"Movie":"TV",it.genres.join(", "),fmtRt(it.rt)].filter(Boolean).join(" · ")}</p>${it.collection?`<p style="font-size:11.5px;color:var(--accent2);font-weight:700;margin:0 0 6px">${it.collection}</p>`:""}<p style="font-size:12.5px;line-height:1.4;margin:0 0 6px">${it.syn}</p><p style="font-size:11.5px;margin:0">${it.actors.length?`<strong>Cast:</strong> ${it.actors.join(", ")}<br>`:""}${it.dir?`<strong>Director:</strong> ${it.dir}`:""}</p>${it.tags.length?`<p style="font-size:11px;color:var(--muted);margin:6px 0 0"><strong>Tags:</strong> ${it.tags.map(t=>'#'+t).join(' ')}</p>`:""}`;document.getElementById("detModal").classList.add("open");}
+document.addEventListener("click",e=>{const btn=e.target.closest("[data-act]");if(btn){const a=btn.dataset.act,id=btn.dataset.id;if(a==="vote")vote(id,btn.dataset.val);else if(a==="unvote")unvote(id);else if(a==="det")openDet(id);else if(a==="rmlb"){state.liveLbWatchlist=state.liveLbWatchlist.filter(x=>x!==id);save();render();toast("Removed on Letterboxd!");}else if(a==="lbsync"){state.liveLbWatchlist=state.liveLbWatchlist.filter(x=>!(state.votes[x]==="no"||state.votes[x]==="seen"));save();render();toast("Cleanup synced!");}else if(a==="csv")toast("Exported Bulk CSV!");else if(a==="lbopen")toast("Opened Letterboxd");else if(a==="extadd"){const it=ITEMS.find(x=>x.id===id);toast(`Opened ${it.type==='movie'?'Letterboxd':'Trakt'}`);}return;}if(e.target.id==="closeDet"||e.target.id==="detModal")document.getElementById("detModal").classList.remove("open");if(e.target.id==="updModal")document.getElementById("updModal").classList.remove("open");});
+document.getElementById("fTog").onclick=()=>{filtersOpen=!filtersOpen;document.getElementById("filterRow").classList.toggle("open",filtersOpen);render();};
+document.getElementById("topTabs").onclick=e=>{if(!e.target.dataset.top)return;pageLimit=50;activeTag="";state.inSaved=false;state.top=e.target.dataset.top;save();render();};
+document.getElementById("subTabs").onclick=e=>{if(e.target.dataset.sub){pageLimit=50;activeTag="";state.sub=e.target.dataset.sub;save();render();}if(e.target.dataset.stab){pageLimit=50;state.savedTab=e.target.dataset.stab;save();render();}};
 document.getElementById("tagBar").onclick=e=>{if(!e.target.dataset.tag)return;activeTag=activeTag===e.target.dataset.tag?"":e.target.dataset.tag;render();};
-document.getElementById("savedBtn").onclick=()=>{pageLimit=40;state.inSaved=!state.inSaved;save();render();};
+document.getElementById("savedBtn").onclick=()=>{pageLimit=50;state.inSaved=!state.inSaved;save();render();};
 document.getElementById("updBtn").onclick=()=>{state.updSeen=true;save();render();document.getElementById("updModal").classList.add("open");};
 document.getElementById("closeUpd").onclick=()=>document.getElementById("updModal").classList.remove("open");
 document.getElementById("themeBtn").onclick=()=>{state.light=!state.light;save();render();};
-document.getElementById("resetDemoBtn").onclick=()=>{state=defaultState();pageLimit=40;activeTag="";save();render();toast("Preview demo reset!");};
-document.getElementById("undoBtn").onclick=()=>{const l=state.hist.pop();if(!l){toast("Nothing to undo");return;}if(l.type==="vote"){if(l.prev)state.votes[l.id]=l.prev;else delete state.votes[l.id];}if(l.type==="ep"){state.tvProg[l.id]=l.prev;if(l.prevVote)state.votes[l.id]=l.prevVote;else delete state.votes[l.id];if(l.wasWatching&&!state.watchingIds.includes(l.id))state.watchingIds.push(l.id);}save();render();toast("Undone");};
-["q","fType","fAvail","fStream","fSort"].forEach(id=>document.getElementById(id).oninput=()=>{pageLimit=40;save();render();});
-document.getElementById("clearQ").onclick=()=>{document.getElementById("q").value="";pageLimit=40;render();};
-async function loadLive(){try{const r=await fetch("./share_data.json?t="+Date.now());if(!r.ok)throw 0;const d=await r.json(),mapIt=(x,sub,isNew)=>{const cr=(x.credits||"").split(",").map(s=>s.trim()).filter(Boolean);return{id:x.key,isDemo:false,src:"taylor",sub,isNew:!!isNew,type:x.type||"movie",title:x.title,year:Number(x.year)||"",rt:x.runtime||0,added:1735000000-(x.rank||0),status:x.unrel?"upcoming":"released",rel:x.rel||"",streamers:[],ctx:sub==="watched"?"Taylor Watched":isNew?"New from Taylor":"Taylor Planning",upd:x.unrel&&x.rel?"Date Set":"",poster:x.img||"",actors:cr.slice(1,6),dir:cr[0]||"",writer:cr[0]||"",genres:(x.genres||"").split(",").map(s=>s.trim()).filter(Boolean),tags:[],s:1,e:1,maxS:Number(x.seasons)||1,eps:{1:10},returning:true,syn:x.overview||""};};const tP=(d.planning||[]).map(x=>mapIt(x,"planning",x.is_new)),tW=(d.watched||[]).map(x=>mapIt(x,"watched",false)),sh=(d.shared||[]).map(x=>{const o=mapIt(x,x.unrel?"upcoming":"released",false);o.src="shared";o.ctx="Shared Co-Watch";return o;});ITEMS=[...ITEMS.filter(x=>x.isDemo),...tP,...tW,...sh];if(d.updated_at)document.getElementById("lastUpdTxt").textContent="Last updated: "+new Date(d.updated_at).toLocaleString();const nw=tP.filter(x=>x.isNew);if(nw.length){const m=document.querySelector("#updModal .modal");m.innerHTML=`<div class="mhdr"><strong>Recent Watchlist & Shared Updates (${nw.length} New)</strong><button class="mclose" id="closeUpd">Done</button></div><div class="ugroup"><div class="ugtitle">New From Taylor</div>${nw.slice(0,25).map(x=>`<div class="uitem"><strong>${x.title}</strong>${x.year?` (${x.year})`:""}</div>`).join("")}</div>`;document.getElementById("closeUpd").onclick=()=>document.getElementById("updModal").classList.remove("open");}render();}catch(e){document.getElementById("lastUpdTxt").textContent="Preview Demo Mode";}}
+document.getElementById("resetDemoBtn").onclick=()=>{state=defaultState();pageLimit=50;activeTag="";save();render();toast("Demo reset!");};
+document.getElementById("undoBtn").onclick=()=>{const l=state.hist.pop();if(!l){toast("Nothing to undo");return;}if(l.prev)state.votes[l.id]=l.prev;else delete state.votes[l.id];save();render();toast("Undone");};
+["q","fType","fAvail","fStream","fSort"].forEach(id=>document.getElementById(id).oninput=()=>{pageLimit=50;save();render();});
+document.getElementById("clearQ").onclick=()=>{document.getElementById("q").value="";pageLimit=50;render();};
+async function loadLive(){try{const r=await fetch("./share_data.json?t="+Date.now());if(!r.ok)throw 0;const d=await r.json(),mapIt=(x,sub,isNew)=>{const cr=(x.credits||"").split(",").map(s=>s.trim()).filter(Boolean);return{id:x.key,isDemo:false,src:"taylor",sub,isNew:!!isNew,type:x.type||"movie",title:x.title,year:Number(x.year)||"",rt:x.runtime||0,added:1735000000-(x.rank||0),status:x.unrel?"upcoming":"released",rel:x.rel||"",streamers:[],ctx:"",upd:x.unrel&&x.rel?"Date Set":"",poster:x.img||"",actors:cr.slice(1,6),dir:cr[0]||"",writer:cr[0]||"",genres:(x.genres||"").split(",").map(s=>s.trim()).filter(Boolean),tags:[],syn:x.overview||""};};const tP=(d.planning||[]).map(x=>mapIt(x,"planning",x.is_new)),tW=(d.watched||[]).map(x=>mapIt(x,"watched",false)),sh=(d.shared||[]).map(x=>{const o=mapIt(x,x.unrel?"upcoming":"released",false);o.src="shared";return o;});ITEMS=[...ITEMS.filter(x=>x.isDemo),...tP,...tW,...sh];const nw=tP.filter(x=>x.isNew);if(!Object.keys(state.votes).length&&nw.length){state.top="taylor";state.sub="new";}if(d.updated_at){const dt=new Date(d.updated_at);document.getElementById("lastUpdTxt").textContent="Last: "+dt.toLocaleDateString([],{month:"short",day:"numeric"})+", "+dt.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});}document.getElementById("updBody").innerHTML=`<div class="ugtitle">Streaming</div><div class="uitem"><strong>All of Us Strangers</strong> → Crave</div><div class="uitem"><strong>Poor Things</strong> → Disney+</div>`+(nw.length?`<div class="ugtitle">New From Taylor (${nw.length})</div>`+nw.slice(0,25).map(x=>`<div class="uitem"><strong>${x.title}</strong>${x.year?` (${x.year})`:""}</div>`).join(""):"");render();}catch(e){document.getElementById("lastUpdTxt").textContent="Demo Mode";document.getElementById("updBody").innerHTML=`<div class="ugtitle">Streaming</div><div class="uitem"><strong>All of Us Strangers</strong> → Crave</div><div class="uitem"><strong>Poor Things</strong> → Disney+</div>`;}}
 loadLive();render();
 </script>
 </body>
