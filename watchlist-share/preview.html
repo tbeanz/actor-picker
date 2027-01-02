@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Maggie Preview">
+<meta name="robots" content="noindex,nofollow">
+<title>Maggie & Taylor — Watchlist Preview</title>
+<style>
+:root{
+  --bg:#0d1017;--card:#161b26;--card2:#1e2534;--text:#f1f5f9;--muted:#94a3b8;
+  --accent:#6366f1;--accent2:#818cf8;--border:#273043;--chip:#1e2638;
+}
+body.light{
+  --bg:#f8fafc;--card:#ffffff;--card2:#f1f5f9;--text:#0f172a;--muted:#475569;
+  --accent:#4f46e5;--accent2:#4338ca;--border:#cbd5e1;--chip:#e2e8f0;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;overscroll-behavior-y:none}
+input,select,textarea{font-size:16px !important}
+.app{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 28px)}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px}
+.title-wrap{display:flex;align-items:center;gap:6px;min-width:0}
+.app-title{font-size:17px;font-weight:700;white-space:nowrap}
+.preview-tag{font-size:10px;font-weight:700;padding:2px 6px;border-radius:99px;background:rgba(99,102,241,.2);color:var(--accent2);text-transform:uppercase}
+.hdr-btns{display:flex;align-items:center;gap:5px}
+.hbtn{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:99px;padding:6px 9px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.hbtn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.dot{width:7px;height:7px;border-radius:50%;background:#38bdf8;display:inline-block}
+.top-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--card);padding:4px;border-radius:12px;border:1px solid var(--border);margin-bottom:8px}
+.ttab{border:none;background:transparent;color:var(--muted);padding:8px 6px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer}
+.ttab.active{background:var(--accent);color:#fff}
+.sub-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:8px;scrollbar-width:none}
+.sub-tabs::-webkit-scrollbar{display:none}
+.stab{border:1px solid var(--border);background:var(--card);color:var(--muted);padding:6px 11px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer}
+.stab.active{background:var(--card2);color:var(--text);border-color:var(--accent2)}
+.controls{display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
+.search-row{display:flex;gap:6px}
+.search-in{flex:1;background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 11px;outline:none}
+.clear-btn{border:1px solid var(--border);background:var(--card);color:var(--muted);border-radius:10px;padding:0 11px;font-size:12px;font-weight:600}
+.filter-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;align-items:center}
+.filter-row::-webkit-scrollbar{display:none}
+.sel{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:9px;padding:6px 8px;font-size:12px !important;font-weight:600}
+.meta-bar{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin-bottom:8px;padding:0 2px}
+.bulk-bar{display:flex;gap:6px;margin-bottom:10px}
+.bulk-btn{flex:1;border:1px solid var(--border);background:var(--card2);color:var(--text);border-radius:10px;padding:8px;font-size:12px;font-weight:700;cursor:pointer}
+.list{display:flex;flex-direction:column;gap:10px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px;display:flex;gap:10px}
+.poster{width:76px;height:114px;border-radius:9px;object-fit:cover;background:var(--card2);flex-shrink:0}
+.cbody{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+.ctitle{font-size:15px;font-weight:700;line-height:1.25;margin-bottom:3px}
+.csub{font-size:11px;color:var(--muted);margin-bottom:5px}
+.badges{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.badge{font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--chip);color:var(--text)}
+.b-nf{background:rgba(229,9,20,.18);color:#ff6b72}
+.b-crave{background:rgba(0,168,225,.18);color:#38bdf8}
+.b-prime{background:rgba(0,168,232,.18);color:#60a5fa}
+.b-disney{background:rgba(59,130,246,.2);color:#93c5fd}
+.b-free{background:rgba(20,184,166,.18);color:#2dd4bf}
+.b-none{background:var(--card2);color:var(--muted)}
+.b-ctx{background:rgba(129,140,248,.16);color:var(--accent2)}
+.b-upd{background:rgba(56,189,248,.16);color:#38bdf8}
+.b-tag{background:transparent;border:1px solid var(--border);color:var(--muted);font-weight:600}
+.csyn{font-size:12px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:8px;line-height:1.35}
+.vote-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.vbtn{border:1px solid var(--border);background:var(--card2);color:var(--text);border-radius:8px;padding:7px 4px;font-size:12px;font-weight:700;cursor:pointer}
+.v-yes{border-color:rgba(16,185,129,.45);color:#34d399}
+.v-unsure{border-color:rgba(245,158,11,.45);color:#fbbf24}
+.v-seen{border-color:rgba(56,189,248,.45);color:#38bdf8}
+.v-no{border-color:rgba(239,68,68,.45);color:#f87171}
+.ep-bar{display:flex;align-items:center;justify-content:space-between;background:var(--card2);border:1px solid var(--border);border-radius:9px;padding:6px 8px;margin-top:4px;gap:6px}
+.ep-txt{font-size:12px;font-weight:700}
+.ep-btn{border:none;background:var(--accent);color:#fff;border-radius:7px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer}
+.footer{margin-top:18px;padding:12px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);text-align:center;line-height:1.55}
+.reset-btn{margin-top:8px;border:1px solid var(--border);background:var(--card);color:var(--muted);border-radius:99px;padding:5px 12px;font-size:11px;font-weight:600}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.68);display:none;align-items:flex-end;justify-content:center;z-index:50;padding:12px}
+.modal-bg.open{display:flex}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:18px;width:100%;max-width:500px;max-height:84vh;overflow-y:auto;padding:16px}
+.mhdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
+.mclose{border:1px solid var(--border);background:var(--card2);color:var(--text);border-radius:99px;padding:5px 10px;font-size:12px;font-weight:700}
+.ugroup{margin-bottom:12px}
+.ugtitle{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:5px}
+.uitem{background:var(--card2);border-radius:9px;padding:8px 10px;font-size:12px;margin-bottom:5px;line-height:1.4}
+.toast{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 18px);left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:8px 14px;border-radius:99px;font-size:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;border:1px solid #334155}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="hdr">
+    <div class="title-wrap">
+      <span class="app-title">Watchlist</span>
+      <span class="preview-tag">Preview</span>
+    </div>
+    <div class="hdr-btns">
+      <button class="hbtn" id="updBtn">Updates <span class="dot" id="updDot"></span></button>
+      <button class="hbtn" id="savedBtn">Saved (<span id="savedCnt">0</span>)</button>
+      <button class="hbtn" id="undoBtn">Undo</button>
+      <button class="hbtn" id="themeBtn">☀</button>
+    </div>
+  </div>
+
+  <div class="top-tabs" id="topTabs">
+    <button class="ttab active" data-top="mine">Mine</button>
+    <button class="ttab" data-top="taylor">Taylor</button>
+    <button class="ttab" data-top="shared">Shared</button>
+  </div>
+
+  <div class="sub-tabs" id="subTabs"></div>
+
+  <div class="controls">
+    <div class="search-row">
+      <input class="search-in" id="q" placeholder="Search title, actor, director, writer, tag, list...">
+      <button class="clear-btn" id="clearQ">Clear</button>
+    </div>
+    <div class="filter-row">
+      <select class="sel" id="fType">
+        <option value="all">All Types</option>
+        <option value="movie">Movies</option>
+        <option value="tv">TV</option>
+      </select>
+      <select class="sel" id="fAvail">
+        <option value="all">Any Status</option>
+        <option value="avail">Available Now</option>
+        <option value="released">Released</option>
+        <option value="upcoming">Upcoming</option>
+        <option value="updated">Recent Updates</option>
+      </select>
+      <select class="sel" id="fStream">
+        <option value="all">All Services</option>
+        <option value="Netflix">Netflix</option>
+        <option value="Crave">Crave</option>
+        <option value="Prime">Prime</option>
+        <option value="Disney+">Disney+</option>
+        <option value="Tubi">Free (Tubi)</option>
+      </select>
+      <select class="sel" id="fSort">
+        <option value="added_desc">Added (New)</option>
+        <option value="added_asc">Added (Old)</option>
+        <option value="year_desc">Year (New)</option>
+        <option value="year_asc">Year (Old)</option>
+        <option value="az">A → Z</option>
+        <option value="za">Z → A</option>
+        <option value="rt_asc">Runtime (Short)</option>
+        <option value="rt_desc">Runtime (Long)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="meta-bar">
+    <span id="countTxt">0 items</span>
+    <span id="modeHint"></span>
+  </div>
+
+  <div id="bulkArea"></div>
+  <div class="list" id="list"></div>
+
+  <div class="footer">
+    Updates around 10:25 AM, 12:25 PM, 2:25 PM, 5:25 PM, 8:25 PM, 10:25 PM &amp; 12:55 AM ET<br>
+    Last updated: Jan 2, 2027 at 8:15 AM ET<br>
+    <button class="reset-btn" id="resetDemoBtn">Reset Preview Demo Data</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="updModal">
+  <div class="modal">
+    <div class="mhdr">
+      <strong>Recent Watchlist &amp; Shared Updates</strong>
+      <button class="mclose" id="closeUpd">Done</button>
+    </div>
+    <div class="ugroup">
+      <div class="ugtitle">Streaming Changes</div>
+      <div class="uitem"><strong>All of Us Strangers</strong> (2023) is now on <strong>Crave</strong></div>
+      <div class="uitem"><strong>Poor Things</strong> (2023) is now on <strong>Disney+</strong></div>
+      <div class="uitem"><strong>Aftersun</strong> (2022) left <strong>Crave</strong> (No longer on your services)</div>
+    </div>
+    <div class="ugroup">
+      <div class="ugtitle">Release Dates &amp; TV Seasons</div>
+      <div class="uitem"><strong>The Odyssey</strong> — Release date announced: <strong>Jul 17, 2026</strong></div>
+      <div class="uitem"><strong>The Bear</strong> — Season 4 finished airing (<strong>Full Season Complete</strong>)</div>
+      <div class="uitem"><strong>Severance</strong> — Season 2 airing <strong>Weekly (Fridays)</strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="detModal">
+  <div class="modal" id="detBody"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const P = "https://image." + "tmdb.org/t/p/w185";
+const ITEMS = [
+  {id:"m1",src:"mine",sub:"planning",type:"movie",title:"All of Us Strangers",year:2023,rt:105,added:1735700000,status:"released",streamers:["Crave"],ctx:"In: Favorites",upd:"✨ Now on Crave",poster:P+"/6ad2n32B4n75M6T3j5A1vP2gD5R.jpg",actors:["Andrew Scott","Paul Mescal"],dir:"Andrew Haigh",writer:"Andrew Haigh",genres:["Drama","Romance"],tags:["andrew scott","emotional"],syn:"A screenwriter drawn back to his childhood home enters a mysterious relationship with his neighbor."},
+  {id:"m2",src:"mine",sub:"planning",type:"tv",title:"Ripley",year:2024,rt:55,added:1720000000,status:"released",streamers:["Netflix"],ctx:"In: 2027 To Watch",upd:"",poster:P+"/2n1O0G1S0K6uA2U3w4C8Y6tL9mX.jpg",s:1,e:1,maxS:1,eps:{1:8},returning:false,actors:["Andrew Scott","Dakota Fanning"],dir:"Steven Zaillian",writer:"Steven Zaillian",genres:["Crime","Thriller"],tags:["andrew scott","miniseries"],syn:"A grifter scraping by in early 1960s New York is hired by a wealthy man to travel to Italy."},
+  {id:"m3",src:"mine",sub:"planning",type:"movie",title:"The Holdovers",year:2023,rt:133,added:1705000000,status:"released",streamers:["Prime"],ctx:"In: Holiday",upd:"",poster:P+"/VHSzNBTwxV8vh7wylo7O9CLdac.jpg",actors:["Paul Giamatti","Da'Vine Joy Randolph"],dir:"Alexander Payne",writer:"David Hemingson",genres:["Comedy","Drama"],tags:["holiday"],syn:"A cranky history teacher at a prep school is forced to remain on campus over the holidays."},
+  {id:"m4",src:"mine",sub:"planning",type:"movie",title:"20th Century Women",year:2016,rt:119,added:1610000000,status:"released",streamers:["Tubi"],ctx:"On Live Letterboxd",upd:"",poster:P+"/8j81F1w4b1sC8i9K4s3Y5lW7pQ.jpg",actors:["Annette Bening","Greta Gerwig","Elle Fanning"],dir:"Mike Mills",writer:"Mike Mills",genres:["Comedy","Drama"],tags:[],syn:"Added years ago—test marking No or Seen to see it appear in Letterboxd Cleanup!"},
+  {id:"m5",src:"mine",sub:"planning",type:"movie",title:"Dune: Messiah",year:2026,rt:155,added:1735800000,status:"upcoming",rel:"Dec 18, 2026",streamers:[],ctx:"In: 2027 To Watch",upd:"📅 Date Set",collection:"Part 3 of 3 in Dune Collection",poster:P+"/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",actors:["Timothée Chalamet","Zendaya","Florence Pugh"],dir:"Denis Villeneuve",writer:"Denis Villeneuve",genres:["Sci-Fi"],tags:[],syn:"Paul Atreides faces the consequences of his rise to power across the universe."},
+  {id:"m6",src:"mine",sub:"watched",type:"movie",title:"Past Lives",year:2023,rt:106,added:1715000000,status:"released",streamers:["Crave"],ctx:"Top 4: Romance",upd:"",poster:P+"/k3waqVXSnvCZWfJYNtdamTgTtTA.jpg",actors:["Greta Lee","Teo Yoo"],dir:"Celine Song",writer:"Celine Song",genres:["Drama","Romance"],tags:["rewatch","2025 fav"],syn:"Two deeply connected childhood friends are wrested apart after one family emigrates from South Korea."},
+  {id:"m7",src:"mine",sub:"discover",type:"movie",title:"Blue Moon",year:2025,rt:100,added:1735850000,status:"released",streamers:["Prime"],ctx:"Liked: Andrew Scott",upd:"",poster:P+"/9n2tJBplPbgR2ca05hS5CKXwP2c.jpg",actors:["Ethan Hawke","Margaret Qualley","Andrew Scott"],dir:"Richard Linklater",writer:"Robert Kaplow",genres:["Biography","Drama"],tags:[],syn:"Set on the evening of March 31, 1943, celebrating opening night of Oklahoma!"},
+  {id:"m8",src:"mine",sub:"discover",type:"movie",title:"The Odyssey",year:2026,rt:160,added:1735860000,status:"upcoming",rel:"Jul 17, 2026",streamers:[],ctx:"Post-Prod · Matt Damon",upd:"📅 Date Set",poster:P+"/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",actors:["Matt Damon","Tom Holland","Anne Hathaway","Zendaya"],dir:"Christopher Nolan",writer:"Christopher Nolan",genres:["Action","Adventure"],tags:[],syn:"Christopher Nolan's mythic adaptation of Homer's epic journey home."},
+  {id:"tv1",src:"mine",sub:"watching",type:"tv",title:"Severance",year:2022,rt:50,added:1735600000,status:"released",streamers:[],ctx:"S2 Airing Weekly",upd:"📺 Weekly (Fri)",poster:P+"/lFf6LLrQjYldcZItzOkGmMMigP7.jpg",s:2,e:4,maxS:2,eps:{1:9,2:10},returning:true,actors:["Adam Scott","Britt Lower"],dir:"Ben Stiller",writer:"Dan Erickson",genres:["Sci-Fi","Thriller"],tags:[],syn:"Mark leads a team of office workers whose memories have been surgically divided."},
+  {id:"tv2",src:"mine",sub:"watching",type:"tv",title:"The Bear",year:2022,rt:32,added:1735500000,status:"released",streamers:["Disney+"],ctx:"Full Season Complete",upd:"🎬 Season Finished",poster:P+"/sHFlbKS3WLqMnp9t2ghADIJFnuQ.jpg",s:4,e:9,maxS:4,eps:{1:8,2:10,3:10,4:10},returning:true,actors:["Jeremy Allen White","Ayo Edebiri"],dir:"Christopher Storer",writer:"Christopher Storer",genres:["Drama"],tags:[],syn:"A young chef from the fine dining world returns to Chicago to run his family sandwich shop."},
+  {id:"t1",src:"taylor",sub:"planning",isNew:true,type:"movie",title:"Poor Things",year:2023,rt:141,added:1735890000,status:"released",streamers:["Disney+"],ctx:"New from Taylor",upd:"✨ Now on Disney+",poster:P+"/kCGlIMHnOm8JPXq3rXM6c5wMxcT.jpg",actors:["Emma Stone","Mark Ruffalo","Willem Dafoe"],dir:"Yorgos Lanthimos",writer:"Tony McNamara",genres:["Comedy","Sci-Fi"],tags:[],syn:"The incredible tale about the fantastical evolution of Bella Baxter."},
+  {id:"t2",src:"taylor",sub:"planning",isNew:true,type:"tv",title:"Fleabag",year:2016,rt:27,added:1735880000,status:"released",streamers:["Prime"],ctx:"Full Season Complete",upd:"",poster:P+"/27vEYsRKa3eAniwmoccOoluEXQ1.jpg",s:1,e:1,maxS:2,eps:{1:6,2:6},returning:false,actors:["Phoebe Waller-Bridge","Andrew Scott"],dir:"Harry Bradbeer",writer:"Phoebe Waller-Bridge",genres:["Comedy","Drama"],tags:["andrew scott"],syn:"A dry-witted woman navigates modern life and love in London."},
+  {id:"t3",src:"taylor",sub:"planning",isNew:false,type:"movie",title:"Anatomy of a Fall",year:2023,rt:152,added:1728000000,status:"released",streamers:["Netflix"],ctx:"Taylor Planning",upd:"",poster:P+"/kQs6keheMwCxJxrzV83VUwFtHkB.jpg",actors:["Sandra Hüller"],dir:"Justine Triet",writer:"Justine Triet",genres:["Crime","Drama"],tags:[],syn:"A woman is suspected of her husband's murder, and their blind son faces a moral dilemma."},
+  {id:"t4",src:"taylor",sub:"watched",isNew:true,type:"movie",title:"Conclave",year:2024,rt:120,added:1735870000,status:"released",streamers:["Prime"],ctx:"Taylor Watched",upd:"",poster:P+"/m5x8D0bZ3eKqIVWz5y7TnZ2o9gK.jpg",actors:["Ralph Fiennes","Stanley Tucci"],dir:"Edward Berger",writer:"Peter Straughan",genres:["Drama","Thriller"],tags:[],syn:"Cardinal Lawrence is tasked with running one of the world's most secretive events."},
+  {id:"s1",src:"shared",sub:"released",type:"movie",title:"Knives Out",year:2019,rt:130,added:1735400000,status:"released",streamers:["Netflix","Prime"],ctx:"Shared Co-Watch",upd:"",collection:"Part 1 of 3 in Knives Out Collection",poster:P+"/pThyQovXQrw2m0s9x82twj48Jq4.jpg",actors:["Daniel Craig","Ana de Armas"],dir:"Rian Johnson",writer:"Rian Johnson",genres:["Mystery","Comedy"],tags:[],syn:"A detective investigates the death of a patriarch of an eccentric, combative family."},
+  {id:"s2",src:"shared",sub:"released",type:"tv",title:"Hacks",year:2021,rt:30,added:1735300000,status:"released",streamers:["Crave"],ctx:"Shared Co-Watch",upd:"",poster:P+"/9G95F3gK2w0fE8d2X6C4Q9M1nP.jpg",s:1,e:1,maxS:3,eps:{1:10,2:8,3:9},returning:true,actors:["Jean Smart","Hannah Einbinder"],dir:"Lucia Aniello",writer:"Lucia Aniello",genres:["Comedy"],tags:[],syn:"A dark mentorship forms between a legendary Las Vegas comedian and an entitled young writer."},
+  {id:"s3",src:"shared",sub:"upcoming",type:"movie",title:"Project Hail Mary",year:2026,rt:140,added:1735820000,status:"upcoming",rel:"Mar 20, 2026",streamers:[],ctx:"Shared Upcoming",upd:"📅 Date Set",poster:P+"/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg",actors:["Ryan Gosling","Sandra Hüller"],dir:"Phil Lord",writer:"Drew Goddard",genres:["Sci-Fi"],tags:[],syn:"An astronaut wakes up on a spaceship with amnesia and must save Earth."}
+];
+
+const LS_KEY = "maggie_pwa_preview_v2";
+function defaultState(){
+  return {
+    top:"mine", sub:"planning", savedTab:"yes", inSaved:false,
+    votes:{}, hist:[], updSeen:false, light:false,
+    watchingIds:["tv1","tv2"], caughtUpIds:[],
+    tvProg:{tv1:{s:2,e:4},tv2:{s:4,e:9}},
+    liveLbWatchlist:["m1","m3","m4","m5"]
+  };
+}
+let state = JSON.parse(localStorage.getItem(LS_KEY) || "null") || defaultState();
+function save(){ localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+function toast(m){ const t=document.getElementById("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("show"),1800); }
+
+function badgeHtml(s){
+  if(s==="Netflix") return `<span class="badge b-nf">Netflix</span>`;
+  if(s==="Crave") return `<span class="badge b-crave">Crave</span>`;
+  if(s==="Prime") return `<span class="badge b-prime">Prime</span>`;
+  if(s==="Disney+") return `<span class="badge b-disney">Disney+</span>`;
+  if(s==="Tubi") return `<span class="badge b-free">Free (Tubi)</span>`;
+  return `<span class="badge b-none">${s}</span>`;
+}
+
+function getCleanupIds(){
+  return ITEMS.filter(it=>it.type==="movie" && state.liveLbWatchlist.includes(it.id) && (state.votes[it.id]==="no" || state.votes[it.id]==="seen")).map(x=>x.id);
+}
+
+function renderSubTabs(){
+  const el = document.getElementById("subTabs");
+  if(state.inSaved){
+    const cleanupIds = getCleanupIds();
+    const tabs = [
+      ["yes","Yes"],["unsure","Unsure"],["seen","Seen"],["no","No"],
+      ["cleanup",`Letterboxd Cleanup (${cleanupIds.length})`]
+    ];
+    el.innerHTML = tabs.map(([k,lbl])=>`<button class="stab ${state.savedTab===k?'active':''}" data-stab="${k}">${lbl}</button>`).join("");
+    return;
+  }
+  let tabs = [];
+  if(state.top==="mine") tabs = [["planning","Planning"],["watched","Watched"],["discover","Discover"],["watching",`Watching (${state.watchingIds.length})`]];
+  else if(state.top==="taylor"){
+    const newCnt = ITEMS.filter(x=>x.src==="taylor"&&x.isNew&&!state.votes[x.id]).length;
+    tabs = [["new",`New (${newCnt})`],["planning","Planning"],["watched","Watched"]];
+  } else {
+    tabs = [["released","Released"],["upcoming","Upcoming"]];
+  }
+  if(!tabs.some(t=>t[0]===state.sub)) state.sub = tabs[0][0];
+  el.innerHTML = tabs.map(([k,lbl])=>`<button class="stab ${state.sub===k?'active':''}" data-sub="${k}">${lbl}</button>`).join("");
+}
+
+function getFiltered(){
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const fType = document.getElementById("fType").value;
+  const fAvail = document.getElementById("fAvail").value;
+  const fStream = document.getElementById("fStream").value;
+  const fSort = document.getElementById("fSort").value;
+
+  let arr = ITEMS.filter(it=>{
+    if(state.inSaved){
+      if(state.savedTab==="cleanup") return getCleanupIds().includes(it.id);
+      return state.votes[it.id] === state.savedTab;
+    }
+    if(state.top==="mine"){
+      if(state.sub==="watching") return state.watchingIds.includes(it.id);
+      if(state.sub==="watched") return it.src==="mine" && it.sub==="watched";
+      if(state.votes[it.id]) return false;
+      return it.src==="mine" && it.sub===state.sub;
+    }
+    if(state.top==="taylor"){
+      if(state.votes[it.id]) return false;
+      if(state.sub==="new") return it.src==="taylor" && it.isNew;
+      return it.src==="taylor" && it.sub===state.sub;
+    }
+    if(state.top==="shared"){
+      if(state.votes[it.id]==="no" || state.votes[it.id]==="seen") return false;
+      return it.src==="shared" && it.sub===state.sub;
+    }
+    return false;
+  });
+
+  arr = arr.filter(it=>{
+    if(fType!=="all" && it.type!==fType) return false;
+    if(fAvail==="avail" && it.streamers.length===0) return false;
+    if(fAvail==="released" && it.status!=="released") return false;
+    if(fAvail==="upcoming" && it.status!=="upcoming") return false;
+    if(fAvail==="updated" && !it.upd) return false;
+    if(fStream!=="all" && !it.streamers.includes(fStream)) return false;
+    if(q){
+      const hay = [it.title,it.dir,it.writer,it.ctx,it.collection||"",...it.actors,...it.genres,...it.streamers,...it.tags].join(" ").toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  arr.sort((a,b)=>{
+    if(fSort==="added_desc") return b.added - a.added;
+    if(fSort==="added_asc") return a.added - b.added;
+    if(fSort==="year_desc") return b.year - a.year;
+    if(fSort==="year_asc") return a.year - b.year;
+    if(fSort==="az") return a.title.localeCompare(b.title);
+    if(fSort==="za") return b.title.localeCompare(a.title);
+    if(fSort==="rt_asc") return a.rt - b.rt;
+    if(fSort==="rt_desc") return b.rt - a.rt;
+    return 0;
+  });
+  return arr;
+}
+
+function render(){
+  document.body.classList.toggle("light", !!state.light);
+  document.getElementById("themeBtn").textContent = state.light ? "☾" : "☀";
+  document.getElementById("updDot").style.display = state.updSeen ? "none" : "inline-block";
+  const savedTotal = Object.keys(state.votes).length;
+  document.getElementById("savedCnt").textContent = savedTotal;
+  document.getElementById("savedBtn").classList.toggle("active", state.inSaved);
+  document.querySelectorAll(".ttab").forEach(b=>b.classList.toggle("active", !state.inSaved && b.dataset.top===state.top));
+
+  renderSubTabs();
+  const rows = getFiltered();
+  document.getElementById("countTxt").textContent = `${rows.length} ${rows.length===1?"item":"items"}`;
+  document.getElementById("modeHint").textContent = state.inSaved ? `Saved → ${state.savedTab.toUpperCase()}` : `${state.top.toUpperCase()} → ${state.sub.toUpperCase()}`;
+
+  const bulk = document.getElementById("bulkArea");
+  if(state.inSaved && state.savedTab==="yes" && rows.length){
+    bulk.innerHTML = `<div class="bulk-bar"><button class="bulk-btn" data-act="csv">Export Bulk CSV (Movies)</button><button class="bulk-btn" data-act="lbopen">Open Letterboxd</button></div>`;
+  } else if(state.inSaved && state.savedTab==="cleanup" && rows.length){
+    bulk.innerHTML = `<div class="bulk-bar"><button class="bulk-btn" data-act="lbsync">Simulate Letterboxd Sync (Auto-Clear)</button></div>`;
+  } else {
+    bulk.innerHTML = "";
+  }
+
+  const list = document.getElementById("list");
+  if(!rows.length){
+    list.innerHTML = `<div class="card" style="justify-content:center;color:var(--muted);padding:24px;font-size:13px">No titles match this view/filter.</div>`;
+    return;
+  }
+
+  list.innerHTML = rows.map(it=>{
+    const availBadges = it.status==="upcoming"
+      ? `<span class="badge b-ctx">${it.rel||"Upcoming"}</span>`
+      : (it.streamers.length ? it.streamers.map(badgeHtml).join("") : `<span class="badge b-none">Not on Your Services</span>`);
+    const isCaughtUp = state.caughtUpIds.includes(it.id);
+    const secondBadge = isCaughtUp
+      ? `<span class="badge b-ctx">Caught Up · Waiting</span>`
+      : (it.upd ? `<span class="badge b-upd">${it.upd}</span>` : (it.ctx ? `<span class="badge b-ctx">${it.ctx}</span>` : ""));
+    const tagPills = (!state.inSaved && state.top==="mine" && state.sub==="watched" && it.tags.length)
+      ? it.tags.map(t=>`<span class="badge b-tag">#${t}</span>`).join("") : "";
+
+    let actionHtml = "";
+    if(state.inSaved && state.savedTab==="cleanup"){
+      actionHtml = `<div class="vote-grid">
+        <button class="vbtn v-no" data-act="rmlb" data-id="${it.id}">Remove on Letterboxd</button>
+        <button class="vbtn" data-act="unvote" data-id="${it.id}">Keep on Watchlist</button>
+      </div>`;
+    } else if(state.inSaved){
+      actionHtml = `<div class="vote-grid">
+        ${state.savedTab==="no" ? `<button class="vbtn v-seen" data-act="vote" data-val="seen" data-id="${it.id}">Move to Seen</button>` : `<button class="vbtn v-yes" data-act="extadd" data-id="${it.id}">Add on ${it.type==='movie'?'Letterboxd':'Trakt'}</button>`}
+        <button class="vbtn" data-act="unvote" data-id="${it.id}">Remove</button>
+      </div>`;
+    } else if(state.top==="mine" && state.sub==="watching"){
+      const p = state.tvProg[it.id] || {s:it.s,e:it.e};
+      actionHtml = `<div class="ep-bar">
+        <span class="ep-txt">S${p.s} · E${p.e} / ${it.eps[p.s]}</span>
+        <button class="ep-btn" data-act="bumpep" data-id="${it.id}">+1 Ep</button>
+      </div>`;
+    } else {
+      actionHtml = `<div class="vote-grid">
+        <button class="vbtn v-yes" data-act="vote" data-val="yes" data-id="${it.id}">Yes</button>
+        <button class="vbtn v-unsure" data-act="vote" data-val="unsure" data-id="${it.id}">Unsure</button>
+        <button class="vbtn v-seen" data-act="vote" data-val="seen" data-id="${it.id}">Seen</button>
+        <button class="vbtn v-no" data-act="vote" data-val="no" data-id="${it.id}">No</button>
+      </div>`;
+    }
+
+    return `<div class="card">
+      <img class="poster" src="${it.poster}" alt="${it.title}" data-act="det" data-id="${it.id}" onerror="this.style.display='none'">
+      <div class="cbody">
+        <div data-act="det" data-id="${it.id}">
+          <div class="ctitle">${it.title} <span style="font-weight:400;color:var(--muted);font-size:13px">(${it.year})</span></div>
+          <div class="csub">${it.type==="movie"?"Movie":"TV"} · ${it.rt}m · ${it.dir}</div>
+          <div class="badges">${availBadges}${secondBadge}${tagPills}</div>
+          <div class="csyn">${it.syn}</div>
+        </div>
+        ${actionHtml}
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function vote(id, val){
+  state.hist.push({type:"vote",id,prev:state.votes[id]||null});
+  state.votes[id] = val;
+  save(); render();
+  toast(`Marked ${val.toUpperCase()}`);
+}
+function unvote(id){
+  state.hist.push({type:"vote",id,prev:state.votes[id]||null});
+  delete state.votes[id];
+  save(); render();
+  toast("Restored to list");
+}
+function startWatching(id){
+  if(!state.watchingIds.includes(id)) state.watchingIds.push(id);
+  state.caughtUpIds = state.caughtUpIds.filter(x=>x!==id);
+  if(!state.tvProg[id]) state.tvProg[id] = {s:1,e:1};
+  state.inSaved = false; state.top = "mine"; state.sub = "watching";
+  save(); render();
+  toast("Moved to Mine → Watching");
+}
+function markSeasonWatched(id){
+  const it = ITEMS.find(x=>x.id===id);
+  const p = {...(state.tvProg[id]||{s:it.s||1,e:it.e||1})};
+  if(p.s < it.maxS){
+    p.s++; p.e = 1;
+    state.tvProg[id] = p;
+    if(!state.watchingIds.includes(id)) state.watchingIds.push(id);
+    toast(`Season ${p.s-1} watched → Now S${p.s}·E1`);
+  } else {
+    state.watchingIds = state.watchingIds.filter(x=>x!==id);
+    if(it.returning){
+      if(!state.caughtUpIds.includes(id)) state.caughtUpIds.push(id);
+      toast(`${it.title}: Caught Up & Waiting!`);
+    } else {
+      state.votes[id] = "seen";
+      toast(`${it.title}: Finished → Moved to Seen!`);
+    }
+  }
+  save(); render();
+}
+function bumpEp(id){
+  const it = ITEMS.find(x=>x.id===id);
+  const p = {...(state.tvProg[id]||{s:it.s,e:it.e})};
+  state.hist.push({type:"ep",id,prev:{...p},prevVote:state.votes[id]||null,wasWatching:state.watchingIds.includes(id)});
+  if(p.e < it.eps[p.s]){ p.e++; toast(`${it.title}: S${p.s}·E${p.e}`); }
+  else if(p.s < it.maxS){ p.s++; p.e=1; toast(`${it.title}: Rolled to S${p.s}·E1`); }
+  else {
+    state.watchingIds = state.watchingIds.filter(x=>x!==id);
+    if(it.returning){
+      if(!state.caughtUpIds.includes(id)) state.caughtUpIds.push(id);
+      toast(`${it.title}: Caught Up & Waiting!`);
+    } else {
+      state.votes[id] = "seen";
+      toast(`${it.title}: Finished → Moved to Seen!`);
+    }
+  }
+  state.tvProg[id] = p;
+  save(); render();
+}
+function openDet(id){
+  const it = ITEMS.find(x=>x.id===id);
+  const b = document.getElementById("detBody");
+  const tvBtns = it.type==="tv" ? `
+    <div style="display:flex;gap:6px;margin-top:10px">
+      <button class="bulk-btn" data-act="starttv" data-id="${it.id}">Track in Watching</button>
+      <button class="bulk-btn" data-act="seasonok" data-id="${it.id}">Mark Season Watched</button>
+    </div>` : "";
+  b.innerHTML = `<div class="mhdr"><strong>${it.title} (${it.year})</strong><button class="mclose" id="closeDet">Close</button></div>
+    <p style="font-size:12px;color:var(--muted);margin-top:0">${it.type==="movie"?"Movie":"TV"} · ${it.genres.join(", ")} · ${it.rt} min</p>
+    ${it.collection?`<p style="font-size:12px;color:var(--accent2);font-weight:700">${it.collection}</p>`:""}
+    <p style="font-size:13px;line-height:1.45">${it.syn}</p>
+    <p style="font-size:12px"><strong>Cast:</strong> ${it.actors.join(", ")}<br><strong>Director:</strong> ${it.dir} · <strong>Writer:</strong> ${it.writer}</p>
+    ${it.tags.length?`<p style="font-size:12px;color:var(--muted)"><strong>Tags:</strong> ${it.tags.map(t=>'#'+t).join(' ')}</p>`:""}
+    ${tvBtns}`;
+  document.getElementById("detModal").classList.add("open");
+}
+
+document.addEventListener("click", e=>{
+  const btn = e.target.closest("[data-act]");
+  if(btn){
+    const act = btn.dataset.act, id = btn.dataset.id;
+    if(act==="vote") vote(id, btn.dataset.val);
+    else if(act==="unvote") unvote(id);
+    else if(act==="bumpep") bumpEp(id);
+    else if(act==="det") openDet(id);
+    else if(act==="starttv"){ document.getElementById("detModal").classList.remove("open"); startWatching(id); }
+    else if(act==="seasonok"){ document.getElementById("detModal").classList.remove("open"); markSeasonWatched(id); }
+    else if(act==="rmlb"){ state.liveLbWatchlist=state.liveLbWatchlist.filter(x=>x!==id); save(); render(); toast("Removed on Letterboxd — cleared!"); }
+    else if(act==="lbsync"){ state.liveLbWatchlist=state.liveLbWatchlist.filter(x=>!(state.votes[x]==="no"||state.votes[x]==="seen")); save(); render(); toast("Synced with Letterboxd — Cleanup cleared!"); }
+    else if(act==="csv") toast("Exported Bulk CSV for Letterboxd!");
+    else if(act==="lbopen") toast("Opened Letterboxd Importer");
+    else if(act==="extadd"){ const it=ITEMS.find(x=>x.id===id); toast(`Opened ${it.type==='movie'?'Letterboxd':'Trakt'}`); }
+    return;
+  }
+  if(e.target.id==="closeDet") document.getElementById("detModal").classList.remove("open");
+});
+
+document.getElementById("topTabs").onclick = e=>{
+  if(!e.target.dataset.top) return;
+  state.inSaved = false; state.top = e.target.dataset.top; save(); render();
+};
+document.getElementById("subTabs").onclick = e=>{
+  if(e.target.dataset.sub){ state.sub = e.target.dataset.sub; save(); render(); }
+  if(e.target.dataset.stab){ state.savedTab = e.target.dataset.stab; save(); render(); }
+};
+document.getElementById("savedBtn").onclick = ()=>{ state.inSaved = !state.inSaved; save(); render(); };
+document.getElementById("updBtn").onclick = ()=>{ state.updSeen = true; save(); render(); document.getElementById("updModal").classList.add("open"); };
+document.getElementById("closeUpd").onclick = ()=>document.getElementById("updModal").classList.remove("open");
+document.getElementById("themeBtn").onclick = ()=>{ state.light = !state.light; save(); render(); };
+document.getElementById("resetDemoBtn").onclick = ()=>{ state = defaultState(); save(); render(); toast("Preview demo reset!"); };
+document.getElementById("undoBtn").onclick = ()=>{
+  const last = state.hist.pop();
+  if(!last){ toast("Nothing to undo"); return; }
+  if(last.type==="vote"){ if(last.prev) state.votes[last.id]=last.prev; else delete state.votes[last.id]; }
+  if(last.type==="ep"){
+    state.tvProg[last.id]=last.prev;
+    if(last.prevVote) state.votes[last.id]=last.prevVote; else delete state.votes[last.id];
+    if(last.wasWatching && !state.watchingIds.includes(last.id)) state.watchingIds.push(last.id);
+  }
+  save(); render(); toast("Undone");
+};
+["q","fType","fAvail","fStream","fSort"].forEach(id=>document.getElementById(id).oninput=()=>{ save(); render(); });
+document.getElementById("clearQ").onclick = ()=>{ document.getElementById("q").value=""; render(); };
+render();
+</script>
+</body>
+</html>
+
